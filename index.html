@@ -1305,9 +1305,9 @@
   <!-- ==================== TAB 2: FX & EXCHANGE ==================== -->
   <section id="tab-fx" class="hidden">
     <div class="callout-bar">
-      <strong>💱 오늘의 매매기준율 (2026-12-13 · 직전 영업일 고시 기준)</strong>
-      • 🇯🇵 엔화(100엔): <b>816.53원</b> (▼2.91) · 🇺🇸 달러(1$): <b>1,319.60원</b> (▼0.40)<br>
-      • 🇨🇳 위안(1¥): <b>197.73원</b> · 🇹🇼 대만(1TWD): <b>40.09원</b> · 🇹🇭 바트(1THB): <b>39.02원</b> · 🇻🇳 동(100VND): <b>5.09원</b>
+      <strong>💱 오늘의 매매기준율 (2026-12-14 · 하나은행 환전고시 08:46 기준)</strong>
+      • 🇯🇵 엔화(100엔): <b>821.82원</b> (▲5.29) · 🇺🇸 달러(1$): <b>1,326.50원</b> (▲6.90)<br>
+      • 🇨🇳 위안(1¥): <b>198.42원</b> · 🇹🇼 대만(1TWD): <b>40.12원</b> · 🇹🇭 바트(1THB): <b>39.07원</b> · 🇻🇳 동(100VND): <b>5.10원</b>
     </div>
 
     <!-- Quick FX Calculator -->
@@ -1315,12 +1315,12 @@
       <h2 class="card-title">🧮 빠른 환전 계산기 (우대 90% vs 창구)</h2>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <select id="fx-curr" class="btn" style="padding:8px 10px;">
-          <option value="JPY" data-rate="8.1653" data-spread="0.0175">🇯🇵 일본 엔 (100엔=816.53원)</option>
-          <option value="USD" data-rate="1319.60" data-spread="0.0175">🇺🇸 미국 달러 (1$=1,319.60원)</option>
-          <option value="CNY" data-rate="197.73" data-spread="0.06">🇨🇳 중국 위안 (1¥=197.73원)</option>
-          <option value="TWD" data-rate="40.09" data-spread="0.11">🇹🇼 대만 달러 (1$=40.09원)</option>
-          <option value="THB" data-rate="39.02" data-spread="0.06">🇹🇭 태국 바트 (1฿=39.02원)</option>
-          <option value="VND" data-rate="0.0509" data-spread="0.12">🇻🇳 베트남 동 (100₫=5.09원)</option>
+          <option value="JPY" data-rate="8.2182" data-spread="0.0175">🇯🇵 일본 엔 (100엔=821.82원)</option>
+          <option value="USD" data-rate="1326.50" data-spread="0.0175">🇺🇸 미국 달러 (1$=1,326.50원)</option>
+          <option value="CNY" data-rate="198.42" data-spread="0.06">🇨🇳 중국 위안 (1¥=198.42원)</option>
+          <option value="TWD" data-rate="40.12" data-spread="0.11">🇹🇼 대만 달러 (1$=40.12원)</option>
+          <option value="THB" data-rate="39.07" data-spread="0.06">🇹🇭 태국 바트 (1฿=39.07원)</option>
+          <option value="VND" data-rate="0.0510" data-spread="0.12">🇻🇳 베트남 동 (100₫=5.10원)</option>
         </select>
         <input id="fx-amt" type="number" value="100000" min="1" class="btn" style="width:130px; text-align:right; font-family:'JetBrains Mono',monospace;" placeholder="외화 금액">
       </div>
@@ -3198,7 +3198,7 @@
 
   /* ==== 2027년 1~3월 5개 날짜창 실검증 매트릭스 (naver_research/flight_dates_matrix.json) ==== */
   const MX_META = {
-    collected: '2026-12-13~14 KST',
+    collected: '2026-12-13~14 KST (12-14 09:05 청주→제주·서울→도쿄·서울→상하이 재확인)',
     basis: '성인 1인 이코노미 왕복 총액(세금·수수료 포함)'
   };
   const MX_WINDOWS = [

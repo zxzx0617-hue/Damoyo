@@ -586,6 +586,21 @@
   .mx-th-sub { font-size: 9px; color: var(--accent); }
   .mx-src { font-size: 10.5px; color: var(--muted); margin-top: 6px; }
 
+  /* ==== 항공권 카드 ↔ 상단 파인더 연결 (2027 1~3월 실검증) ==== */
+  .tag.verified { background: var(--teal-soft); color: var(--teal); }
+  .card[data-dep] { cursor: pointer; }
+  .card[data-dep]:hover { border-color: var(--accent); }
+  .card[data-dep]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .finder-box.flash { animation: finderPulse 1.1s ease-out 1; }
+  .finder-box { scroll-margin-top: 12px; }
+  @keyframes finderPulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 72, 38, 0.5); }
+    100% { box-shadow: 0 0 0 14px rgba(217, 72, 38, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finder-box.flash { animation: none; }
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -596,7 +611,7 @@
       <div class="brand-kicker">남들과 다른 당신의 모든여행,</div>
       <h1 class="brand-title">다모여</h1>
     </div>
-    <span class="updated-badge">2026.12.13 실검증</span>
+    <span class="updated-badge">2027 1~3월 실검증</span>
   </header>
 
   <nav class="nav-tabs" role="tablist">
@@ -612,7 +627,7 @@
       <strong>💡 연계 할인 &amp; 최저가 체크 포인트</strong>
       • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
       • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
-      • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈 직접 예매가 2배 가까이 저렴!
+      • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!
     </div>
 
     <div class="finder-box">
@@ -645,17 +660,17 @@
         </div>
         <div class="finder-field">
           <label for="f-out">가는 날</label>
-          <input type="date" id="f-out" value="2026-12-22" min="2026-12-13">
+          <input type="date" id="f-out" value="2027-01-19" min="2026-12-13">
         </div>
         <div class="finder-field">
           <label for="f-in">오는 날</label>
-          <input type="date" id="f-in" value="2026-12-24" min="2026-12-22">
+          <input type="date" id="f-in" value="2027-01-21" min="2027-01-19">
         </div>
       </div>
       <div class="btn-row">
         <button class="btn primary" type="button" id="f-compare-btn" style="width:100%;">🔍 최저가 비교하기</button>
       </div>
-      <div id="f-result-box" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);">
+      <div id="f-result-box" class="hidden" aria-live="polite" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);">
         <div id="f-result-summary" style="font-size:12.5px;line-height:1.5;margin-bottom:8px;"></div>
         <div id="f-matrix-main"></div>
         <div class="btn-row" style="margin-top:10px;">
@@ -670,98 +685,111 @@
 
     <div class="finder-box" style="border-color:var(--line);">
       <div class="finder-title">
-        <span>📊 노선별 평균 시세 vs 오늘 최저가</span>
+        <span>📊 노선별 1~3월 평균 시세 vs 실검증 최저가</span>
         <span style="font-size:11px;color:var(--muted);font-weight:600;">왕복 총액(만원) · 성인 1인</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-        <span style="display:inline-block;width:10px;height:10px;background:var(--line);border-radius:2px;margin-right:4px;"></span>평소 왕복 평균대(참고)
-        <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin:0 4px 0 10px;"></span>오늘 확인 최저가
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5;">
+        <span style="display:inline-block;width:10px;height:10px;background:var(--line);border-radius:2px;margin-right:4px;"></span>2027년 1~3월 5개 날짜창 평균
+        <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin:0 4px 0 10px;"></span>실검증 최저가(직항 왕복)
       </div>
-      <svg viewBox="0 0 360 195" style="width:100%;height:auto;display:block;" aria-label="노선별 항공권 평균 시세와 최저가 비교 그래프">
-        <!-- Grid lines -->
-        <line x1="72" y1="15" x2="345" y2="15" stroke="currentColor" stroke-opacity="0.08"/>
-        <line x1="72" y1="175" x2="345" y2="175" stroke="currentColor" stroke-opacity="0.15"/>
-        <!-- 제주 (청주) -->
-        <text x="4" y="28" font-size="11" font-weight="700" fill="currentColor">청주→제주</text>
-        <rect x="72" y="16" width="46" height="8" rx="3" fill="currentColor" fill-opacity="0.18"/>
-        <text x="123" y="24" font-size="10" fill="currentColor" fill-opacity="0.6">평균 8.5만</text>
-        <rect x="72" y="26" width="24" height="9" rx="3" fill="#d94826"/>
-        <text x="101" y="34" font-size="10.5" font-weight="700" fill="#d94826">4.4만 (48%↓)</text>
+      <svg viewBox="0 0 400 226" style="width:100%;height:auto;display:block;" role="img" aria-label="노선별 2027년 1~3월 평균 시세와 실검증 최저가 비교 막대 그래프">
+        <!-- 눈금: 0 · 20만 · 40만 · 60만 -->
+        <g stroke="currentColor" stroke-opacity="0.10" stroke-width="1">
+          <line x1="88" y1="6" x2="88" y2="204"/>
+          <line x1="180" y1="6" x2="180" y2="204"/>
+          <line x1="272" y1="6" x2="272" y2="204"/>
+          <line x1="364" y1="6" x2="364" y2="204"/>
+        </g>
+        <g font-size="8.5" fill="currentColor" fill-opacity="0.45" text-anchor="middle">
+          <text x="88" y="216">0</text>
+          <text x="180" y="216">20만</text>
+          <text x="272" y="216">40만</text>
+          <text x="364" y="216">60만</text>
+        </g>
 
-        <!-- 후쿠오카 (청주) -->
-        <text x="4" y="60" font-size="11" font-weight="700" fill="currentColor">청주→후쿠오카</text>
-        <rect x="72" y="48" width="180" height="8" rx="3" fill="currentColor" fill-opacity="0.18"/>
-        <text x="257" y="56" font-size="10" fill="currentColor" fill-opacity="0.6">평균 34만</text>
-        <rect x="72" y="58" width="134" height="9" rx="3" fill="#d94826"/>
-        <text x="211" y="66" font-size="10.5" font-weight="700" fill="#d94826">25.3만 (26%↓)</text>
+        <!-- 청주→제주: 평균 13.3만 / 최저 6.6만 -->
+        <text x="4" y="23" font-size="10.5" font-weight="700" fill="currentColor">청주→제주</text>
+        <rect x="88" y="14" width="61" height="7" rx="3" fill="currentColor" fill-opacity="0.18"/>
+        <text x="153" y="21" font-size="9" fill="currentColor" fill-opacity="0.55">13.3만</text>
+        <rect x="88" y="23" width="30" height="8" rx="3" fill="#d94826"/>
+        <text x="122" y="31" font-size="9.5" font-weight="700" fill="#d94826">6.6만 (50%↓)</text>
 
-        <!-- 도쿄 (인천) -->
-        <text x="4" y="92" font-size="11" font-weight="700" fill="currentColor">인천→도쿄</text>
-        <rect x="72" y="80" width="222" height="8" rx="3" fill="currentColor" fill-opacity="0.18"/>
-        <text x="299" y="88" font-size="10" fill="currentColor" fill-opacity="0.6">평균 42만</text>
-        <rect x="72" y="90" width="158" height="9" rx="3" fill="#d94826"/>
-        <text x="235" y="98" font-size="10.5" font-weight="700" fill="#d94826">29.8만 (29%↓)</text>
+        <!-- 인천→상하이: 평균 41.1만 / 최저 35.9만 -->
+        <text x="4" y="65" font-size="10.5" font-weight="700" fill="currentColor">인천→상하이</text>
+        <rect x="88" y="56" width="189" height="7" rx="3" fill="currentColor" fill-opacity="0.18"/>
+        <text x="281" y="63" font-size="9" fill="currentColor" fill-opacity="0.55">41.1만</text>
+        <rect x="88" y="65" width="165" height="8" rx="3" fill="#d94826"/>
+        <text x="257" y="73" font-size="9.5" font-weight="700" fill="#d94826">35.9만 (13%↓)</text>
 
-        <!-- 오사카 (연말 12/26~30) -->
-        <text x="4" y="124" font-size="11" font-weight="700" fill="currentColor">청주→오사카</text>
-        <rect x="72" y="112" width="145" height="8" rx="3" fill="currentColor" fill-opacity="0.18"/>
-        <text x="222" y="120" font-size="10" fill="currentColor" fill-opacity="0.6">평소 27만</text>
-        <rect x="72" y="122" width="250" height="9" rx="3" fill="#b45309"/>
-        <text x="326" y="130" font-size="10" font-weight="700" fill="#b45309">51.2만</text>
+        <!-- 인천→도쿄: 평균 43.4만 / 최저 36.7만 -->
+        <text x="4" y="107" font-size="10.5" font-weight="700" fill="currentColor">인천→도쿄</text>
+        <rect x="88" y="98" width="200" height="7" rx="3" fill="currentColor" fill-opacity="0.18"/>
+        <text x="292" y="105" font-size="9" fill="currentColor" fill-opacity="0.55">43.4만</text>
+        <rect x="88" y="107" width="169" height="8" rx="3" fill="#d94826"/>
+        <text x="261" y="115" font-size="9.5" font-weight="700" fill="#d94826">36.7만 (15%↓)</text>
 
-        <!-- 상하이 -->
-        <text x="4" y="156" font-size="11" font-weight="700" fill="currentColor">인천→상하이</text>
-        <rect x="72" y="144" width="165" height="8" rx="3" fill="currentColor" fill-opacity="0.18"/>
-        <text x="242" y="152" font-size="10" fill="currentColor" fill-opacity="0.6">평균 31만</text>
-        <rect x="72" y="154" width="128" height="9" rx="3" fill="#0f766e"/>
-        <text x="205" y="162" font-size="10.5" font-weight="700" fill="#0f766e">24.1만 (22%↓)</text>
+        <!-- 청주→오사카: 평균 49.0만 / 최저 39.2만 -->
+        <text x="4" y="149" font-size="10.5" font-weight="700" fill="currentColor">청주→오사카</text>
+        <rect x="88" y="140" width="225" height="7" rx="3" fill="currentColor" fill-opacity="0.18"/>
+        <text x="317" y="147" font-size="9" fill="currentColor" fill-opacity="0.55">49.0만</text>
+        <rect x="88" y="149" width="180" height="8" rx="3" fill="#d94826"/>
+        <text x="272" y="157" font-size="9.5" font-weight="700" fill="#d94826">39.2만 (20%↓)</text>
+
+        <!-- 청주→후쿠오카: 평균 44.1만(3창) / 최저 43.3만 -->
+        <text x="4" y="191" font-size="10.5" font-weight="700" fill="currentColor">청주→후쿠오카</text>
+        <rect x="88" y="182" width="203" height="7" rx="3" fill="currentColor" fill-opacity="0.18"/>
+        <text x="295" y="189" font-size="9" fill="currentColor" fill-opacity="0.55">44.1만</text>
+        <rect x="88" y="191" width="199" height="8" rx="3" fill="#d94826"/>
+        <text x="291" y="199" font-size="9.5" font-weight="700" fill="#d94826">43.3만 (2%↓)</text>
       </svg>
-      <div style="font-size:11px;color:var(--muted);line-height:1.4;margin-top:4px;">
-        💡 오사카(12/26~30)처럼 연말 성수기는 평소보다 2배 가까이 올라요. 녹색·주황 막대를 보면 지금 사도 되는 날인지 바로 구분돼요!
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;">
+        💡 평균은 2027년 1~3월 5개 날짜창(설 연휴 2/6~9 포함)의 실검증 가격 평균이에요. 제주는 1/19~21이 6.6만으로 가장 싸고, 후쿠오카는 1/9·2/6 출발편이 매진이라 살 수 있는 3개 창 평균(44.1만)으로 계산했어요.
       </div>
     </div>
 
     <div class="chips" id="travel-chips">
-      <button class="chip active" data-filter="all">전체 (13)</button>
+      <button class="chip active" data-filter="all">전체 (15)</button>
       <button class="chip" data-filter="dom">국내 (4)</button>
-      <button class="chip" data-filter="jp">일본 (5)</button>
+      <button class="chip" data-filter="jp">일본 (7)</button>
       <button class="chip" data-filter="cn">중국·대만 (4)</button>
       <button class="chip" data-filter="car">🚗 렌터카 모아보기</button>
     </div>
 
     <div class="cards-grid" id="travel-list">
-      <!-- DOM: JEJU -->
-      <article class="card" data-region="dom">
+      <!-- DOM: JEJU · 2027 1~3월 실검증 -->
+      <article class="card" data-region="dom" data-dep="CJJ" data-arr="CJU" data-out="2027-01-19" data-in="2027-01-21">
         <div class="card-top">
           <div class="route-row">
             <span class="tag dom">국내</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
             <span class="tag">청주 CJJ → 제주 CJU</span>
           </div>
           <div class="price-box">
-            <div class="price-main">44,256원</div>
-            <div class="price-sub">항공+4성호텔 102,219원</div>
+            <div class="price-main">66,000원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
           </div>
         </div>
-        <h2 class="card-title">제주 2박 3일 · 이스타 직항</h2>
-        <div class="card-meta">12/22(화) 19:35~12/24(목) · 김포 58,800원 / 김해 62,000원</div>
+        <h2 class="card-title">제주 2박 3일 · 제주항공 직항</h2>
+        <div class="card-meta">2027/01/19(화) 19:15 출발 ~ 01/21(목) · 1월 평일 실검증 최저가 (5개 날짜창 중 최저)</div>
         <div class="bundle">
           <div class="bundle-item">
             <div class="bundle-item-info">
               <strong>🏨 제주 아이브 호텔 앤 리조트 (★4 · 8.2)</strong>
-              <span>서귀포 · 2박 57,963원 (세금 포함)</span>
+              <span>서귀포 · 이 일정(1/19~21) 숙소 최저가 조회</span>
             </div>
-            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%A0%9C%EC%A3%BC&checkin=2026-12-22&checkout=2026-12-24&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW">호텔</a>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%A0%9C%EC%A3%BC&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
           </div>
           <div class="bundle-item">
             <div class="bundle-item-info">
               <strong>🚗 제주공항 렌터카 최저가</strong>
-              <span>12/22~24 일정 비교 바로가기</span>
+              <span>1/19~21 일정 비교 바로가기</span>
             </div>
-            <a class="btn" href="https://www.skyscanner.co.kr/carhire">렌터카</a>
+            <a class="btn" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">렌터카</a>
           </div>
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20CJU%20on%202026-12-22%20through%202026-12-24&curr=KRW&hl=ko">항공권 예매</a>
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20CJU%20on%202027-01-19%20through%202027-01-21&curr=KRW&hl=ko" target="_blank" rel="noopener">구글 항공권</a>
         </div>
       </article>
 
@@ -813,7 +841,7 @@
           </div>
         </div>
         <h2 class="card-title">여수 2박 3일 · 진에어 직항</h2>
-        <div class="card-meta">12/22(화) 06:50~12/24(목)</div>
+        <div class="card-meta">2026/12/22(화) 06:50~12/24(목) · 2026년 12월 기준 조회가</div>
         <div class="bundle">
           <div class="bundle-item">
             <div class="bundle-item-info">
@@ -848,7 +876,7 @@
           </div>
         </div>
         <h2 class="card-title">울산 2박 3일 · 진에어 직항</h2>
-        <div class="card-meta">12/22(화) 12:55~12/24(목) · 최저가 탭 기준 149,751원</div>
+        <div class="card-meta">2026/12/22(화) 12:55~12/24(목) · 2026년 12월 기준 조회가(최저가 탭 149,751원)</div>
         <div class="bundle">
           <div class="bundle-item">
             <div class="bundle-item-info">
@@ -905,38 +933,114 @@
         </div>
       </article>
 
-      <!-- JP: FUKUOKA -->
-      <article class="card" data-region="jp">
+      <!-- JP: FUKUOKA · 2027 1~3월 실검증 -->
+      <article class="card" data-region="jp" data-dep="CJJ" data-arr="FUK" data-out="2027-03-19" data-in="2027-03-21">
         <div class="card-top">
           <div class="route-row">
             <span class="tag jp">일본</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
             <span class="tag">청주 CJJ → 후쿠오카 FUK</span>
           </div>
           <div class="price-box">
-            <div class="price-main">252,600원</div>
-            <div class="price-sub">항공+3성호텔 768,428원</div>
+            <div class="price-main">433,000원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
           </div>
         </div>
-        <h2 class="card-title">후쿠오카 4박 5일 · 에어로케이 직항</h2>
-        <div class="card-meta">2027/02/11~02/15 · 김해 출발 이스타 257,200원</div>
+        <h2 class="card-title">후쿠오카 2박 3일 · 에어로케이 직항</h2>
+        <div class="card-meta">2027/03/19(금) RF332 06:25 → 03/21(일) 복편 RF331 08:30 · Aero K 단독 직항 (1/9·2/6 출발편은 매진)</div>
         <div class="bundle">
           <div class="bundle-item">
             <div class="bundle-item-info">
               <strong>🏨 EN HOTEL Hakata (★3)</strong>
-              <span>4박 515,828원 (하카타역 1.1km)</span>
+              <span>하카타역 1.1km · 이 일정(3/19~21) 숙소 최저가 조회</span>
             </div>
-            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=Fukuoka&checkin=2027-02-11&checkout=2027-02-15&group_adults=1&no_rooms=1&nflt=ht_id%3D204%3Bclass%3D3%3Bclass%3D4%3Bclass%3D5&order=price&sb_price_type=total">호텔</a>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=Fukuoka&checkin=2027-03-19&checkout=2027-03-21&group_adults=1&no_rooms=1&nflt=ht_id%3D204%3Bclass%3D3%3Bclass%3D4%3Bclass%3D5&order=price&sb_price_type=total" target="_blank" rel="noopener">호텔</a>
           </div>
           <div class="bundle-item">
             <div class="bundle-item-info">
               <strong>🚗 후쿠오카공항 렌터카</strong>
-              <span>유후인·벳푸·아소산 당일치기용</span>
+              <span>3/19~21 유후인·벳푸·아소산 이동용</span>
             </div>
-            <a class="btn" href="https://www.skyscanner.co.kr/carhire">렌터카</a>
+            <a class="btn" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">렌터카</a>
           </div>
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="https://www.aerok.com/ko-KR/booking/flight/select-ticket?origin=%7B%22AirportCode%22%3A%22CJJ%22%7D&destination=%7B%22AirportCode%22%3A%22FUK%22%7D&departureDate=2027-02-11&returnDate=2027-02-15&adult=1&tripType=RT">에어로케이 예매</a>
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://www.aerok.com/ko-KR/booking/flight/select-ticket?origin=%7B%22AirportCode%22%3A%22CJJ%22%7D&destination=%7B%22AirportCode%22%3A%22FUK%22%7D&departureDate=2027-03-19&returnDate=2027-03-21&adult=1&tripType=RT" target="_blank" rel="noopener">에어로케이 예매</a>
+        </div>
+      </article>
+
+      <!-- JP: OSAKA · 2027 1~3월 실검증 -->
+      <article class="card" data-region="jp" data-dep="CJJ" data-arr="KIX" data-out="2027-02-23" data-in="2027-02-25">
+        <div class="card-top">
+          <div class="route-row">
+            <span class="tag jp">일본</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
+            <span class="tag">청주 CJJ → 오사카 KIX</span>
+          </div>
+          <div class="price-box">
+            <div class="price-main">392,400원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
+          </div>
+        </div>
+        <h2 class="card-title">오사카 2박 3일 · 에어로케이 직항</h2>
+        <div class="card-meta">2027/02/23(화) RF306 17:40 → 02/25(목) 복편 RF311 11:00 · 3/19~21도 같은 392,400원</div>
+        <div class="bundle">
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🏨 오사카 2박 숙소 최저가 (난바·우메다 3~4성)</strong>
+              <span>이 일정(2/23~25) 숙소 최저가 조회</span>
+            </div>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%98%A4%EC%82%AC%EC%B9%B4&checkin=2027-02-23&checkout=2027-02-25&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
+          </div>
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🚗 간사이공항 렌터카</strong>
+              <span>2/23~25 교토·고베 이동용</span>
+            </div>
+            <a class="btn" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">렌터카</a>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://www.aerok.com/ko-KR/booking/flight/select-ticket?origin=%7B%22AirportCode%22%3A%22CJJ%22%7D&destination=%7B%22AirportCode%22%3A%22KIX%22%7D&departureDate=2027-02-23&returnDate=2027-02-25&adult=1&tripType=RT" target="_blank" rel="noopener">에어로케이 예매</a>
+        </div>
+      </article>
+
+      <!-- JP: TOKYO · 2027 1~3월 실검증 -->
+      <article class="card" data-region="jp" data-dep="SEL" data-arr="TYO" data-out="2027-03-19" data-in="2027-03-21">
+        <div class="card-top">
+          <div class="route-row">
+            <span class="tag jp">일본</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
+            <span class="tag">인천·김포 SEL → 도쿄 TYO</span>
+          </div>
+          <div class="price-box">
+            <div class="price-main">367,495원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
+          </div>
+        </div>
+        <h2 class="card-title">도쿄 2박 3일 · ZIPAIR 직항</h2>
+        <div class="card-meta">2027/03/19(금) ICN 17:15 → NRT 19:40 · 에어프레미아 389,195원, 에어부산 406,395원</div>
+        <div class="bundle">
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🏨 도쿄 2박 숙소 최저가 (신주쿠·아사쿠사 3~4성)</strong>
+              <span>이 일정(3/19~21) 숙소 최저가 조회</span>
+            </div>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EB%8F%84%EC%BF%84&checkin=2027-03-19&checkout=2027-03-21&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
+          </div>
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🚗 나리타·하네다 렌터카</strong>
+              <span>3/19~21 하코네·닛코 이동용</span>
+            </div>
+            <a class="btn" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">렌터카</a>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20from%20SEL%20to%20TYO%20on%202027-03-19%20through%202027-03-21&curr=KRW&hl=ko" target="_blank" rel="noopener">구글 항공권</a>
         </div>
       </article>
 
@@ -1101,31 +1205,33 @@
         </div>
       </article>
 
-      <!-- CN: SHANGHAI -->
-      <article class="card" data-region="cn">
+      <!-- CN: SHANGHAI · 2027 1~3월 실검증 -->
+      <article class="card" data-region="cn" data-dep="SEL" data-arr="SHA" data-out="2027-01-19" data-in="2027-01-21">
         <div class="card-top">
           <div class="route-row">
             <span class="tag cn">중국</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
             <span class="tag">인천 ICN → 상하이 PVG</span>
           </div>
           <div class="price-box">
-            <div class="price-main">403,997원</div>
-            <div class="price-sub">항공+4성호텔 439,502원</div>
+            <div class="price-main">358,900원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
           </div>
         </div>
-        <h2 class="card-title">상하이 3박 4일 · 스프링항공 직항</h2>
-        <div class="card-meta">2027/01/12~01/15 · 이스타 419,696원 / 대한항공 497,728원</div>
+        <h2 class="card-title">상하이 2박 3일 · 중국남방 직항</h2>
+        <div class="card-meta">2027/01/19(화) ICN 21:00 → PVG 22:25 · 경유(산둥)는 306,500원부터, 6시간45분</div>
         <div class="bundle">
           <div class="bundle-item">
             <div class="bundle-item-info">
-              <strong>🏨 朱竹轻奢酒店 (★4 · 6.6) / Meego 징안 (8.0)</strong>
-              <span>공항인근 3박 35,505원 · 시내 105,203원</span>
+              <strong>🏨 상하이 2박 숙소 최저가 (푸둥·징안 3~4성)</strong>
+              <span>이 일정(1/19~21) 숙소 최저가 조회</span>
             </div>
-            <a class="btn" href="https://www.booking.com/hotel/cn/miyoo-design-shanghai-disney-resort-complimentary-shuttle-service.ko.html">호텔</a>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%83%81%ED%95%98%EC%9D%B4&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
           </div>
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTEyKABqBwgBEgNJQ05yBwgBEgNQVkcaIBIKMjAyNy0wMS0xNSgAagcIARIDUFZHcgcIARIDSUNOQAFIAXABggELCP___________wGYAQE&tfu=EgYIABAAGAA&hl=ko&gl=KR&curr=KRW">항공권 예매</a>
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20from%20SEL%20to%20SHA%20on%202027-01-19%20through%202027-01-21&curr=KRW&hl=ko" target="_blank" rel="noopener">구글 항공권</a>
         </div>
       </article>
 
@@ -3016,11 +3122,11 @@
   };
 
   const ROUTE_BENCHMARK = {
-    CJU: { name: '제주', low: '44,256원(청주 이스타)', avg: '8.5만원대', tip: '청주 출발이 김포/김해보다 1.5만원가량 저렴해요.' },
-    FUK: { name: '후쿠오카', low: '252,600원(청주 에어로케이)', avg: '34만원대', tip: '구글에 에어로케이가 안 떠서 공홈 직접 확인이 필수예요.' },
-    TYO: { name: '도쿄', low: '298,000원(인천/청주)', avg: '42만원대', tip: '연말엔 나리타보다 하네다·청주 노선 잔여석 비교가 유리해요.' },
-    KIX: { name: '오사카', low: '512,400원(12/26~30 청주 직항)', avg: '27만원대(평소)', tip: '12월 말 성수기는 평소보다 2배 가까이 올라서 화/수 귀국이 유리해요.' },
-    SHA: { name: '상하이', low: '241,000원대', avg: '31만원대', tip: '무비자 입국 가능, 푸동(PVG) 야간편이 저렴해요.' },
+    CJU: { name: '제주', low: '66,000원(1/19~21 청주 제주항공)', avg: '1~3월 5창 평균 13.3만원', tip: '청주 출발이 김포·김해보다 1.5만원가량 저렴해요.' },
+    FUK: { name: '후쿠오카', low: '433,000원(3/19~21 청주 Aero K)', avg: '1~3월 3창 평균 44.1만원', tip: 'Aero K 단독 직항이라 구글에 가격이 안 떠요. 공홈(aerok.com)에서 직접 확인하세요.' },
+    TYO: { name: '도쿄', low: '367,495원(3/19~21 ZIPAIR 직항)', avg: '1~3월 5창 평균 43.4만원', tip: '설 연휴(2/6~9)엔 2배까지 올라요. 3월 봄 주말(3/19~21)이 가장 저렴해요.' },
+    KIX: { name: '오사카', low: '392,400원(2/23~25·3/19~21 청주 Aero K)', avg: '1~3월 5창 평균 49.0만원', tip: 'Aero K 단독 직항. 2월 평일과 3월 주말이 같은 392,400원이에요.' },
+    SHA: { name: '상하이', low: '358,900원(1/19~21 중국남방 직항)', avg: '1~3월 5창 평균 41.1만원', tip: '경유(산둥항공)는 306,500원부터인데 6~17시간 걸려요.' },
     TAO: { name: '칭다오', low: '198,000원대', avg: '26만원대', tip: '청주·인천 모두 비행 1시간 반 내외로 가성비가 좋아요.' },
     TPE: { name: '타이베이', low: '320,000원대', avg: '39만원대', tip: '타오위안(TPE) LCC 특가 비교 추천.' },
     BKK: { name: '방콕', low: '380,000원대', avg: '48만원대', tip: '직항 외 경유 특가도 같이 뜨니 스카이스캐너 교차 확인 권장.' },
@@ -3230,7 +3336,7 @@
       });
       html += `</div>`;
     } else {
-      html += `<div class="mx-sub" style="margin-top:6px;">이 구간은 1~3월 실검증 매트릭스에 없어요. 참고 시세: <b>${info.low}</b> (평소 평균 ${info.avg})</div>`;
+      html += `<div class="mx-sub" style="margin-top:6px;">이 구간은 1~3월 실검증 매트릭스에 없어요. 참고 시세: <b>${info.low}</b> (${info.avg})</div>`;
     }
 
     html += `<div class="mx-sub" style="margin-top:8px;">💡 ${info.tip}</div>`;
@@ -3292,6 +3398,54 @@
   if (fCompareBtn) {
     fCompareBtn.addEventListener('click', runCompare);
   }
+
+  /* ==== 하단 항공권 카드 → 상단 파인더 원스톱 연결 ==== */
+  const finderAnchor = document.querySelector('#tab-travel .finder-box');
+
+  function selectOptionByCode(selectEl, code) {
+    if (!selectEl || !code) return false;
+    const opt = Array.from(selectEl.options).find(o => o.value.split('|')[0] === code);
+    if (!opt) return false;
+    selectEl.value = opt.value;
+    return true;
+  }
+
+  function applyCardToTopFinder(card) {
+    if (!card || !fDep || !fArr || !fOut || !fIn) return;
+    const dep = card.dataset.dep;
+    const arr = card.dataset.arr;
+    const outD = card.dataset.out;
+    const inD = card.dataset['in'];
+    if (!dep || !arr || !outD || !inD) return;
+    if (!selectOptionByCode(fDep, dep) || !selectOptionByCode(fArr, arr)) return;
+    fOut.value = outD;
+    fIn.min = outD;
+    fIn.value = inD;
+    // 상단 '최저가 비교하기' 버튼을 그대로 눌러 결과박스·예매 링크를 연다
+    if (fCompareBtn) fCompareBtn.click();
+    else runCompare();
+    if (finderAnchor) {
+      finderAnchor.classList.remove('flash');
+      void finderAnchor.offsetWidth;
+      finderAnchor.classList.add('flash');
+      finderAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => finderAnchor.classList.remove('flash'), 1400);
+    }
+  }
+
+  document.querySelectorAll('#travel-list .card[data-dep][data-arr]').forEach(card => {
+    card.addEventListener('click', ev => {
+      if (ev.target.closest('a, button')) return; // 카드 안 링크·버튼은 자기 일을 한다
+      applyCardToTopFinder(card);
+    });
+    const cmpBtn = card.querySelector('[data-compare]');
+    if (cmpBtn) {
+      cmpBtn.addEventListener('click', ev => {
+        ev.preventDefault();
+        applyCardToTopFinder(card);
+      });
+    }
+  });
 
 
   // Tab 1: Travel + Rental Car filter

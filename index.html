@@ -4088,7 +4088,9 @@
     if (!box) return;
     const overseas = !['CJU', 'PUS', 'RSU', 'USN'].includes(code);
     box.querySelectorAll('.bundle-gonggu-set').forEach(el => {
-      el.classList.toggle('hidden', el.dataset.set !== (overseas ? 'overseas' : 'domestic'));
+      const show = el.dataset.set === (overseas ? 'overseas' : 'domestic');
+      el.hidden = !show;
+      el.classList.toggle('hidden', !show);
     });
   }
 

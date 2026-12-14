@@ -395,7 +395,7 @@ window.DAMOYO_MAP = (function () {
   }
 
   document.addEventListener('toggle', function (e) {
-    if (e.target && e.target.id === 'route-map-details' && e.target.open) reveal();
+    if (e.target && (e.target.id === 'route-map-details' || e.target.id === 'route-map-card') && e.target.open) reveal();
   }, true);
 
   return { render: render, reveal: reveal, data: ROUTES };

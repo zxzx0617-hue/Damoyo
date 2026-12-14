@@ -316,24 +316,26 @@
     line-height: 1.55;
   }
 
-  /* Travel Bundle */
+  /* Travel Bundle — 부가 박스를 걷어내고 얇은 줄로 */
   .bundle {
     border-top: 1px dashed var(--line);
-    padding-top: 9px;
+    padding-top: 7px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
   }
   .bundle-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    background: var(--surface-2);
-    padding: 8px 10px;
-    border-radius: 10px;
+    background: transparent;
+    padding: 3px 0;
+    border-radius: 0;
     font-size: 12px;
   }
+  .bundle-item + .bundle-item { border-top: 1px dotted var(--line); padding-top: 7px; }
+  .bundle-item .btn { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
   .bundle-item-info { min-width: 0; }
   .bundle-item-info strong {
     display: block;
@@ -959,3 +961,133 @@
 }
 .notice-bar b { color: var(--ink); }
 .footer-bar a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+/* ==================== 초슬림 정리: 접이식 섹션·1줄 링크·더 보기 ==================== */
+/* 기본 접힌 아코디언 (카드 할인 팁, 시세 그래프·상세 페이지) */
+.fold {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0 0 10px;
+  overflow: hidden;
+}
+.fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fold > summary .fold-chev { font-size: 10px; color: var(--muted); transition: transform 0.15s ease; flex: 0 0 auto; }
+.fold[open] > summary { border-bottom: 1px dashed var(--line); }
+.fold[open] > summary .fold-chev { transform: rotate(180deg); }
+.fold-body { padding: 10px 12px 12px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.fold-body b { color: var(--ink); }
+.fold-sub-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 7px;
+}
+.fold-sub-title small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.route-nav-list + .fold-sub-title { margin-top: 12px; }
+.fold-body .route-nav-item { box-shadow: none; background: var(--surface-2); }
+.graph-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; color: var(--muted); margin: 0 0 6px; }
+.graph-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.graph-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.fold-note { font-size: 11px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+.fold-note b { color: var(--ink); }
+
+/* 영수증 안 1줄 안내 링크 (노선 맞춤 공구 → 핫딜·공구 탭) */
+.row-link {
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.row-link .rl-go { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+.row-link:active { background: var(--accent-soft); }
+
+/* 노선 카드 '전체 더 보기' */
+.more-row { margin-top: 10px; }
+.more-row.hidden { display: none; }
+.more-btn {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.more-btn .mb-chev { font-size: 10px; transition: transform 0.15s ease; }
+.more-btn[aria-expanded="true"] .mb-chev { transform: rotate(180deg); }
+
+/* 영수증 카드에 매끈하게 붙는 접이식 (호텔 리뷰·동선 지도) */
+.hotel-card.subfold,
+.map-card.subfold {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 5px;
+}
+.hotel-card.subfold > summary { padding: 8px 0 2px; font-size: 11.5px; font-weight: 800; color: var(--ink); }
+.hotel-card.subfold .hotel-body { padding-top: 6px; }
+.map-card.subfold > .map-toggle { padding: 8px 0 2px; font-size: 11.5px; }
+.map-card.subfold .map-body { padding: 8px 0 0; }
+.receipt-note { margin-top: 6px; }
+
+/* 모바일(390px) 여백·타이포 압축 */
+@media (max-width: 470px) {
+  .wrap { padding: 12px 12px calc(28px + env(safe-area-inset-bottom)); }
+  .masthead { padding-bottom: 10px; margin-bottom: 10px; }
+  .brand-title { font-size: 25px; }
+  .gonggu-hero { padding: 5px 8px 5px 10px; }
+  .finder-box { padding: 11px; border-radius: 14px; margin-bottom: 10px; }
+  .finder-title { font-size: 12.5px; margin-bottom: 8px; }
+  .finder-grid { gap: 7px; }
+  .card { padding: 13px; border-radius: 14px; gap: 9px; }
+  .card-title { font-size: 15px; }
+  .route-row { gap: 5px; }
+  .tag { font-size: 10.5px; padding: 2px 7px; }
+  .price-main { font-size: 17px; }
+  .bundle-item { padding: 7px 9px; }
+  .fold > summary { font-size: 11.5px; padding: 9px 11px; }
+  .fold-body { padding: 9px 11px 11px; }
+}

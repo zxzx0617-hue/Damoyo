@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214j">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261214k">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -46,13 +46,18 @@
 
   <!-- ==================== TAB 1: TRAVEL ==================== -->
   <section id="tab-travel">
-    <div class="callout-bar">
-      <strong>💡 연계 할인 &amp; 최저가 체크 포인트</strong>
-      • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
-      • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
-      • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!<br>
-      • 광주(KWJ) 출발: 제주 <b>63,200원</b>·김포 <b>108,700원</b>(2027-01-19~21 왕복 실검증) — 광주는 국내선이 이 2개 노선뿐!
-    </div>
+    <details class="fold" id="tips-fold">
+      <summary class="fold-sum">
+        <span>💡 카드 할인·공항별 팁 보기</span>
+        <span class="fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="fold-body">
+        • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
+        • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
+        • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!<br>
+        • 광주(KWJ) 출발: 제주 <b>63,200원</b>·김포 <b>108,700원</b>(2027-01-19~21 왕복 실검증) — 광주는 국내선이 이 2개 노선뿐!
+      </div>
+    </details>
 
     <div class="finder-box">
       <div class="finder-title">
@@ -152,53 +157,15 @@
         </span>
         <span class="ab-go">알림 신청</span>
       </a>
-      <div id="bundle-gonggu" style="margin-top:10px;">
-        <div class="bundle-gonggu-title">🔥 이 노선 맞춤 공구 <small>항공권과 함께 챙기면 한 번에</small></div>
-        <div class="bundle-gonggu-set" data-set="overseas">
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="전세계 멀티어댑터 (고속충전)">
-            <span class="gg-name">전세계 멀티어댑터</span>
-            <span class="gg-note">200개국 플러그 · PD 고속충전</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="RFID 차단 여권케이스 & 여행용 지갑">
-            <span class="gg-name">RFID 여권케이스·지갑</span>
-            <span class="gg-note">여권·카드 스키밍 차단</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="여행용 압축·메쉬 파우치 세트">
-            <span class="gg-name">압축·메쉬 파우치 세트</span>
-            <span class="gg-note">캐리어 부피 50%↓ · 짐 분리</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-        </div>
-        <div class="bundle-gonggu-set" data-set="domestic" hidden>
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수·신축 캐리어 커버">
-            <span class="gg-name">방수·신축 캐리어 커버</span>
-            <span class="gg-note">위탁 수하물 긁힘·비·오염 방지</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="항공용 골프백 항공커버">
-            <span class="gg-name">항공용 골프백 커버</span>
-            <span class="gg-note">골프여행 위탁 시 클럽·헤드 보호</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-          <a class="gg-card" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수 슬링백·크로스백 (소매치기 방지)">
-            <span class="gg-name">방수 슬링백·크로스백</span>
-            <span class="gg-note">여권·폰·지갑을 몸 앞에</span>
-            <span class="gg-go">신청 →</span>
-          </a>
-        </div>
-        <div class="gg-hint">카드를 누르면 신청 문구가 복사되고 오픈채팅이 열려요</div>
-      </div>
-      <details id="bundle-hotel-card" class="hotel-card">
+      <button class="row-link" type="button" id="bundle-gonggu-go">
+        <span>🔥 이 노선 맞춤 여행용품 공구 보기</span>
+        <span class="rl-go" aria-hidden="true">→</span>
+      </button>
+      <details id="bundle-hotel-card" class="hotel-card subfold">
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
       </details>
-      <div class="fxcalc-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 인원을 고르면 항공은 인원수×1인가, 호텔은 2인 1실(객실수 올림), 렌터카는 4인 이하 1대(대중교통은 인원수×운임)로 다시 계산하고 1인당 = 총액 ÷ 인원으로 표시합니다. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
-    </div>
-    <!-- 도착지 동선 지도: 공항 → 렌터카·교통 → 추천 호텔 (검색기 도착 도시와 연동) -->
-    <div class="finder-box map-card" id="route-map-card" style="border-color:var(--teal);">
-      <details id="route-map-details">
+      <details class="map-card subfold" id="route-map-card">
         <summary class="map-toggle">
           <span class="mt-left">🗺️ 공항 → 숙소 동선 지도</span>
           <span class="mt-right"><span id="route-map-title">눌러서 펼치기</span><span class="mt-chev" aria-hidden="true">▾</span></span>
@@ -215,31 +182,28 @@
           <div class="fxcalc-note" id="route-map-note"></div>
         </div>
       </details>
+      <div class="fxcalc-note receipt-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 인원을 고르면 항공은 인원수×1인가, 호텔은 2인 1실(객실수 올림), 렌터카는 4인 이하 1대(대중교통은 인원수×운임)로 다시 계산하고 1인당 = 총액 ÷ 인원으로 표시합니다. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
     </div>
-    <!-- 노선별 검색 유입 페이지 (내부 링크) -->
-    <div class="finder-box" style="border-color:var(--line);">
-      <div class="finder-title">
-        <span>🔍 노선별 항공권 최저가 페이지</span>
-        <span style="font-size:11px;color:var(--muted);font-weight:600;">2026-12-14 조회</span>
-      </div>
-      <div class="route-nav-list">
-        <a class="route-nav-item" href="routes/incheon-osaka.html"><b>인천 → 오사카</b><small>직항 352,100원 · 호텔·지하철까지 517,619원</small></a>
-        <a class="route-nav-item" href="routes/incheon-tokyo.html"><b>인천 → 도쿄</b><small>3월 봄 주말 나리타 직항 367,495원</small></a>
-        <a class="route-nav-item" href="routes/jeju.html"><b>제주</b><small>청주 66,000원 · 김포 58,800원 (인천 국내선 없음)</small></a>
-        <a class="route-nav-item" href="routes/incheon-danang.html"><b>인천 → 다낭</b><small>직항 477,100원 · 경유 402,800원</small></a>
-      </div>
-    </div>
-
-    <div class="finder-box" style="border-color:var(--line);">
-      <div class="finder-title">
-        <span>📊 노선별 1~3월 평균 시세 vs 실검증 최저가</span>
-        <span style="font-size:11px;color:var(--muted);font-weight:600;">왕복 총액(만원) · 성인 1인</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5;">
-        <span style="display:inline-block;width:10px;height:10px;background:var(--line);border-radius:2px;margin-right:4px;"></span>2027년 1~3월 5개 날짜창 평균
-        <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin:0 4px 0 10px;"></span>실검증 최저가(직항 왕복)
-      </div>
-      <svg viewBox="0 0 400 226" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto;" role="img" aria-label="노선별 2027년 1~3월 평균 시세와 실검증 최저가 비교 막대 그래프">
+    <!-- 노선별 시세 그래프 + 상세 페이지 (기본 접힘) -->
+    <details class="fold" id="trend-fold">
+      <summary class="fold-sum">
+        <span>📊 노선별 시세 그래프·상세 페이지 보기</span>
+        <span class="fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="fold-body">
+        <div class="fold-sub-title"><span>🔍 노선별 항공권 최저가 페이지</span><small>2026-12-14 조회</small></div>
+        <div class="route-nav-list">
+          <a class="route-nav-item" href="routes/incheon-osaka.html"><b>인천 → 오사카</b><small>직항 352,100원 · 호텔·지하철까지 517,619원</small></a>
+          <a class="route-nav-item" href="routes/incheon-tokyo.html"><b>인천 → 도쿄</b><small>3월 봄 주말 나리타 직항 367,495원</small></a>
+          <a class="route-nav-item" href="routes/jeju.html"><b>제주</b><small>청주 66,000원 · 김포 58,800원 (인천 국내선 없음)</small></a>
+          <a class="route-nav-item" href="routes/incheon-danang.html"><b>인천 → 다낭</b><small>직항 477,100원 · 경유 402,800원</small></a>
+        </div>
+        <div class="fold-sub-title"><span>📊 노선별 1~3월 평균 시세 vs 실검증 최저가</span><small>왕복 총액(만원) · 성인 1인</small></div>
+        <div class="graph-legend">
+          <span><i style="background:var(--line)"></i>2027년 1~3월 5개 날짜창 평균</span>
+          <span><i style="background:var(--accent)"></i>실검증 최저가(직항 왕복)</span>
+        </div>
+<svg viewBox="0 0 400 226" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto;" role="img" aria-label="노선별 2027년 1~3월 평균 시세와 실검증 최저가 비교 막대 그래프">
         <!-- 눈금: 0 · 20만 · 40만 · 60만 -->
         <g stroke="currentColor" stroke-opacity="0.10" stroke-width="1">
           <line x1="88" y1="6" x2="88" y2="204"/>
@@ -289,11 +253,12 @@
         <rect x="88" y="191" width="199" height="8" rx="3" fill="#d94826"/>
         <text x="291" y="199" font-size="9.5" font-weight="700" fill="#d94826">43.3만 (2%↓)</text>
       </svg>
-      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;">
-        💡 평균은 2027년 1~3월 5개 날짜창(설 연휴 2/6~9 포함)의 실검증 가격 평균이에요. 제주는 1/19~21이 6.6만으로 가장 싸고, 후쿠오카는 1/9·2/6 출발편이 매진이라 살 수 있는 3개 창 평균(44.1만)으로 계산했어요.<br>
-        ✈️ 광주(KWJ) 출발은 같은 5개 날짜창 평균이 제주 11.6만·김포 14.6만원이에요. 김포는 대한항공 단독(하루 2편)이라 설 연휴에 22.9만원까지 올라요.
+        <div class="fold-note">
+          💡 평균은 2027년 1~3월 5개 날짜창(설 연휴 2/6~9 포함)의 실검증 가격 평균이에요. 제주는 1/19~21이 6.6만으로 가장 싸고, 후쿠오카는 1/9·2/6 출발편이 매진이라 살 수 있는 3개 창 평균(44.1만)으로 계산했어요.<br>
+          ✈️ 광주(KWJ) 출발은 같은 5개 날짜창 평균이 제주 11.6만·김포 14.6만원이에요. 김포는 대한항공 단독(하루 2편)이라 설 연휴에 22.9만원까지 올라요.
+        </div>
       </div>
-    </div>
+    </details>
 
     <div class="chips" id="travel-chips">
       <button class="chip active" data-filter="all">전체 (17)</button>
@@ -891,6 +856,9 @@
           <a class="btn primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTEyKABqBwgBEgNJQ05yBwgBEgNUUEUaIBIKMjAyNy0wMS0xNSgAagcIARIDVFBFcgcIARIDSUNOQAFIAXABggELCP___________wGYAQE&tfu=EgYIABAAGAA&hl=ko&gl=KR&curr=KRW">항공권 예매</a>
         </div>
       </article>
+    </div>
+    <div class="more-row" id="travel-more-row">
+      <button class="more-btn" type="button" id="travel-more" aria-expanded="false">전체 17개 노선 더 보기 <span class="mb-chev" aria-hidden="true">▾</span></button>
     </div>
 
     <!-- RENTAL CAR DEDICATED VIEW -->
@@ -3316,7 +3284,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214j"></script>
+<script src="assets/damoyo-data.js?v=20261214k"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -3766,27 +3734,60 @@
   });
 
 
-  // Tab 1: Travel + Rental Car filter
+  // Tab 1: Travel + Rental Car filter (첫 화면엔 상위 6개만, '더 보기'로 전체 17개)
   const travelChips = document.querySelectorAll('#travel-chips .chip');
   const travelCards = document.querySelectorAll('#travel-list .card');
   const travelListEl = document.getElementById('travel-list');
   const rentalHubEl = document.getElementById('rental-hub');
+  const travelMoreRow = document.getElementById('travel-more-row');
+  const travelMoreBtn = document.getElementById('travel-more');
+  const TRAVEL_TOP_N = 6;
+  let travelFilter = 'all';
+  let travelExpanded = false;
+
+  function applyTravelFilter(val) {
+    travelFilter = val;
+    if (val === 'car') {
+      travelListEl.classList.add('hidden');
+      rentalHubEl.classList.remove('hidden');
+      if (travelMoreRow) travelMoreRow.classList.add('hidden');
+      return;
+    }
+    travelListEl.classList.remove('hidden');
+    rentalHubEl.classList.add('hidden');
+    let matched = 0;
+    travelCards.forEach(card => {
+      const match = val === 'all' || card.dataset.region === val;
+      let visible = match;
+      if (match) {
+        if (val === 'all' && !travelExpanded && matched >= TRAVEL_TOP_N) visible = false;
+        matched++;
+      }
+      card.classList.toggle('hidden', !visible);
+    });
+    if (travelMoreRow) {
+      travelMoreRow.classList.toggle('hidden', !(val === 'all' && matched > TRAVEL_TOP_N));
+      if (travelMoreBtn) travelMoreBtn.setAttribute('aria-expanded', travelExpanded ? 'true' : 'false');
+    }
+  }
+
   travelChips.forEach(c => {
     c.addEventListener('click', () => {
       const val = c.dataset.filter;
       travelChips.forEach(x => x.classList.toggle('active', x === c));
-      if (val === 'car') {
-        travelListEl.classList.add('hidden');
-        rentalHubEl.classList.remove('hidden');
-      } else {
-        travelListEl.classList.remove('hidden');
-        rentalHubEl.classList.add('hidden');
-        travelCards.forEach(card => {
-          card.classList.toggle('hidden', val !== 'all' && card.dataset.region !== val);
-        });
-      }
+      // 필터를 고르면 그 목록은 접지 않고 바로 다 보여 준다.
+      applyTravelFilter(val);
     });
   });
+
+  if (travelMoreBtn) {
+    travelMoreBtn.addEventListener('click', () => {
+      travelExpanded = !travelExpanded;
+      applyTravelFilter('all');
+      if (!travelExpanded && travelListEl) travelListEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  applyTravelFilter('all');
 
   // Tab 2: Food Domestic vs Overseas Segmented Switch
   const segBtns = document.querySelectorAll('[data-food-scope]');
@@ -3959,18 +3960,19 @@
     });
   }
 
-  // 상단 공구 스트랩 → 핫딜·공구 탭의 여행템 공구로 이동
-  const gongguGo = document.getElementById('gonggu-hero-go');
-  if (gongguGo) {
-    gongguGo.addEventListener('click', () => {
-      const dealsTab = document.querySelector('.nav-tab[data-tab="deals"]');
-      if (dealsTab) dealsTab.click();
-      const chip = document.querySelector('#deal-chips .chip[data-filter="gonggu"]');
-      if (chip) chip.click();
-      const sec = document.getElementById('tab-deals');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  // 상단 공구 스트랩·영수증의 공구 링크 → 핫딜·공구 탭의 여행템 공구로 이동
+  function goDealsGonggu() {
+    const dealsTab = document.querySelector('.nav-tab[data-tab="deals"]');
+    if (dealsTab) dealsTab.click();
+    const chip = document.querySelector('#deal-chips .chip[data-filter="gonggu"]');
+    if (chip) chip.click();
+    const sec = document.getElementById('tab-deals');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  const gongguGo = document.getElementById('gonggu-hero-go');
+  if (gongguGo) gongguGo.addEventListener('click', goDealsGonggu);
+  const bundleGongguGo = document.getElementById('bundle-gonggu-go');
+  if (bundleGongguGo) bundleGongguGo.addEventListener('click', goDealsGonggu);
 
   // All-in-one bundle receipt: 항공 + 호텔 + 렌터카·교통 (일정별 예상 합계)
   const BUNDLE = window.DAMOYO_BUNDLE;

@@ -3258,7 +3258,7 @@
 
     html += `<div class="mx-sub" style="margin-top:8px;">💡 ${info.tip}</div>`;
 
-    html += `<details class="mx-all"><summary>5개 구간 × 5개 날짜창 전체 실검증 매트릭스 보기</summary>`;
+    html += `<details class="mx-all"><summary>${MX_ROUTES.length}개 구간 × 5개 날짜창 전체 실검증 매트릭스 보기</summary>`;
     html += `<div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>구간</th>`;
     MX_WINDOWS.forEach(w => {
       html += `<th${w.id === win.id ? ' class="hl"' : ''}>${shortWin(w)}${w.id === 'W3' ? '<br><span class="mx-th-sub">설 연휴</span>' : ''}</th>`;

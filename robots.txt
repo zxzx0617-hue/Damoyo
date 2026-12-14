@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zxzx0617-hue.github.io/Damoyo/sitemap.xml

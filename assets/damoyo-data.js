@@ -1,0 +1,303 @@
+/* 다모여 공용 데이터 — 항공+호텔+렌터카 묶음 데이터와 동선 지도 좌표.
+   index.html과 4개 노선 페이지가 이 파일 하나를 같이 씁니다(값이 서로 틀어지지 않게).
+   값을 고칠 때는 이 파일만 고치면 모든 페이지에 반영됩니다. */
+window.DAMOYO_BUNDLE = {
+    CJU: {
+      city: '제주', cityEn: 'Jeju', dep: '청주', flight: 66000, flightNote: '청주→제주 제주항공 직항 실검증(2027-01-19~21)',
+      hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
+        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
+        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
+      car: { perDay: 22250, label: '렌터카 경차(24시간)', note: '2026-12-14 조회' }
+    },
+    PUS: {
+      city: '부산', cityEn: 'Busan', dep: '김포', flight: 72400, flightNote: '김포→김해 제주항공 직항(2027-01-13~15)',
+      hotel: { name: '더쉼호텔 부산역점 / 스테이A 광안', perNight: 35978, priceNote: '2박 71,956원 실검증', rating: '', count: '', subs: '위치 부산역·광안리',
+        pos: [], neg: [] },
+      car: { perDay: 6000, label: '시내버스·지하철(1일)', note: '교통카드 기준' }
+    },
+    KIX: {
+      city: '오사카', cityEn: 'Osaka', dep: '청주', flight: 392400, flightNote: '청주→간사이 에어로케이 직항(2/23~25·3/19~21)',
+      hotel: { name: '소테츠 프레사 인 오사카-난바', perNight: 72651, priceNote: '트립닷컴 최저가 표시', rating: '9.3', count: '1,985', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
+        pos: ['난바역·라피트역 도보, 도톤보리 10분', '1층 편의점, 셀프 체크인에 한국어 응대', '욕실까지 물자국 없이 깔끔하다는 후기'],
+        neg: ['객실이 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적', '지하철 출구에 에스컬레이터 없음'] },
+      car: { perDay: 6739, label: '오사카 지하철 1일권', note: '¥820 기준 환산' }
+    },
+    TYO: {
+      city: '도쿄', cityEn: 'Tokyo', dep: '인천', flight: 367495, flightNote: '인천→나리타 ZIPAIR 직항(2027-03-19~21)',
+      hotel: { name: '호텔 그레이서리 신주쿠', perNight: 150000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.9', count: '3,094', subs: '위치 9.4 · 청결 9.0 · 서비스 8.8 · 시설 8.5',
+        pos: ['가부키초 한복판, 신주쿠역 도보 10분', '고질라 테마·전망, 직원 친절·짐 보관', '욕실 분리형에 욕조 있음'],
+        neg: ['스탠다드 더블 18㎡로 좁음', '밤거리가 소란하고 유료 조식·커피', '3박에 1회만 객실 청소'] },
+      car: { perDay: 5479, label: '도쿄 지하철 72시간권', note: '¥2,000 ÷ 3일 환산' }
+    },
+    FUK: {
+      city: '후쿠오카', cityEn: 'Fukuoka', dep: '청주', flight: 433000, flightNote: '청주→후쿠오카 에어로케이 직항(2027-03-19~21)',
+      hotel: { name: '호텔 오리엔탈 익스프레스 후쿠오카 나카스 카와바타', perNight: 110000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.5', count: '1,801', subs: '위치 8.6 · 청결 8.6 · 서비스 8.5 · 시설 8.1',
+        pos: ['나카스카와바타역 도보 3분, 하카타·텐진 이동 편함', '조식 해산물·오렌지주스 만족도 높음', '방음 양호, 짐 보관 친절'],
+        neg: ['카펫 먼지·욕실 냄새 지적', '객실이 좁아 캐리어 펼치기 빠듯', '연박 시 청소가 소홀했다는 후기'] },
+      car: { perDay: 5095, label: '후쿠오카 지하철 1일권', note: '¥620 기준 환산' }
+    },
+    SHA: {
+      city: '상하이', cityEn: 'Shanghai', dep: '인천', flight: 358900, flightNote: '인천→푸둥 중국남방 직항(2027-01-19~21)',
+      hotel: { name: '푸둥·징안 3~4성 (예: 진장인 화동사범대점)', perNight: 60000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '', count: '', subs: '푸둥·징안 3~4성 시세',
+        pos: [], neg: [] },
+      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+    },
+    TAO: {
+      city: '칭다오', cityEn: 'Qingdao', dep: '인천', flight: 241900, flightNote: '인천→칭다오 진에어 직항(2027-01-12~15)',
+      hotel: { name: 'Qingdao Elegance Hotel 라오산', perNight: 15599, priceNote: '3박 46,798원 실검증', rating: '', count: '', subs: '라오산 4성 · 3박 기준',
+        pos: [], neg: [] },
+      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+    },
+    TPE: {
+      city: '타이베이', cityEn: 'Taipei', dep: '인천', flight: 511905, flightNote: '인천→타오위안 스쿳항공 직항(2027-01-12~15)',
+      hotel: { name: '워커 호텔 젱이 / 요크 호텔', perNight: 35437, priceNote: '3박 106,311원 실검증', rating: '', count: '', subs: '시먼·타이베이역 인근',
+        pos: [], neg: [] },
+      car: { perDay: 5000, label: 'MRT·버스(1일)', note: '이지카드 기준' }
+    }
+  };
+
+
+/* 항공+호텔+렌터카 묶음 합계 계산 — index.html과 노선 페이지가 같은 함수를 씁니다.
+   호텔 1박가 × 숙박일 + 렌터카·교통 1일가 × 일수 + 항공 왕복 총액 */
+window.DAMOYO_CALC = function (opt) {
+  var a = new Date(opt.outD + 'T00:00:00'), b = new Date(opt.inD + 'T00:00:00');
+  var nights = Math.round((b - a) / 86400000);
+  if (!(nights > 0)) nights = 1;
+  var days = nights + 1;
+  var hotelTotal = Math.round((opt.hotelPerNight || 0) * nights);
+  var carTotal = Math.round((opt.carPerDay || 0) * days);
+  var total = (opt.flight || 0) + hotelTotal + carTotal;
+  return { nights: nights, days: days, hotelTotal: hotelTotal, carTotal: carTotal, total: total };
+};
+
+/* 다모여 동선 지도 — Leaflet + OpenStreetMap(무료·API 키 없음)
+   공항 → 렌터카·교통 거점 → 추천 호텔을 점선 동선으로 잇고, 구간 거리·예상 시간을 계산합니다.
+   좌표 출처: OpenStreetMap(Nominatim) 지오코딩 결과와 공개된 지점 좌표. 숙소는 '주소 기준 지점'이며
+   실제 출입구와 수십 m 차이날 수 있습니다. 좌표를 확인하지 못한 지점은 지도에 찍지 않고 글로만 안내합니다. */
+window.DAMOYO_MAP = (function () {
+  'use strict';
+
+  var ROUTES = {
+    CJU: {
+      route: '청주 ↔ 제주',
+      airport: { label: '제주국제공항', lat: 33.50707, lng: 126.49164, note: '여객터미널' },
+      hub: null,
+      hubNote: '렌터카는 공항 셔틀(약 5분)로 렌터카하우스에서 받습니다. 렌터카하우스 정확한 좌표는 확인하지 못해 지도에는 찍지 않았습니다.',
+      hotel: { lat: 33.4859, lng: 126.4882, note: '제주시 노연로 56 (주소 기준 지점)' },
+      mode: 'driving'
+    },
+    PUS: {
+      route: '김포 ↔ 부산',
+      airport: { label: '김해국제공항', lat: 35.1795, lng: 128.9382, note: '국내선 터미널' },
+      hub: { label: '부산역', lat: 35.11555, lng: 129.04259, note: '공항철도·지하철 환승' },
+      hubNote: '',
+      hotel: { lat: 35.1137, lng: 129.04041, note: '중앙대로196번길 (주소 기준 지점)' },
+      mode: 'transit'
+    },
+    KIX: {
+      route: '인천 · 청주 ↔ 오사카',
+      airport: { label: '간사이국제공항', lat: 34.4342, lng: 135.2225, note: '제1터미널' },
+      hub: { label: '난바역', lat: 34.66366, lng: 135.50178, note: '난카이 라피트·공항리무진 도착' },
+      hubNote: '',
+      hotel: { lat: 34.66598, lng: 135.49965, note: '난바 4-1-2 (주소 블록 기준 지점)' },
+      mode: 'transit'
+    },
+    TYO: {
+      route: '인천 ↔ 도쿄',
+      airport: { label: '나리타국제공항', lat: 35.77295, lng: 140.38864, note: '제2터미널 기준' },
+      hub: { label: '신주쿠역', lat: 35.69218, lng: 139.6997, note: '스카이라이너 + 야마노테선 환승' },
+      hubNote: '',
+      hotel: { lat: 35.69556, lng: 139.70228, note: '가부키초 1-19-1 (호텔 지점)' },
+      mode: 'transit'
+    },
+    FUK: {
+      route: '청주 ↔ 후쿠오카',
+      airport: { label: '후쿠오카공항', lat: 33.5859, lng: 130.4506, note: '국제선 터미널' },
+      hub: { label: '하카타역', lat: 33.59004, lng: 130.4199, note: '지하철 2정거장' },
+      hubNote: '',
+      hotel: { lat: 33.59348, lng: 130.40562, note: '나카스 5-1-1 (주소 기준 지점)' },
+      mode: 'transit'
+    },
+    DAD: {
+      route: '인천 ↔ 다낭',
+      airport: { label: '다낭국제공항', lat: 16.04258, lng: 108.19716, note: '국제선 터미널' },
+      hub: null,
+      hubNote: '다낭은 시내 철도·지하철이 없어 공항에서 호텔까지 그랩·택시로 바로 갑니다. 중간 환승 거점이 없어 지도에는 공항과 호텔만 찍었습니다.',
+      hotel: { lat: 16.05457, lng: 108.24039, note: '192 Nguyễn Văn Thoại (주소 기준 지점)' },
+      mode: 'driving'
+    }
+  };
+
+  function bundleName(code) {
+    var b = window.DAMOYO_BUNDLE && window.DAMOYO_BUNDLE[code];
+    return b && b.hotel ? b.hotel.name : '';
+  }
+
+  function meter(a, b) {
+    var R = 6371000, toRad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * toRad, dLng = (b.lng - a.lng) * toRad;
+    var s = Math.sin(dLat / 2), t = Math.sin(dLng / 2);
+    var h = s * s + Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * t * t;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  // 직선거리 기준 예상 시간(도보 13분/km, 차·철도 36km/h). 실제 노선·환승에 따라 달라집니다.
+  function legInfo(a, b) {
+    var m = meter(a, b);
+    var km = m / 1000;
+    var walk = km <= 1.2;
+    var min = walk ? Math.max(3, Math.round(km * 13)) : Math.max(5, Math.round(m / 600));
+    return {
+      km: km,
+      walk: walk,
+      min: min,
+      text: '직선 ' + (km < 1 ? (Math.round(km * 1000) + 'm') : km.toFixed(1) + 'km') +
+            ' · ' + (walk ? '도보' : '차·철도') + ' 약 ' + min + '분(예상)'
+    };
+  }
+
+  function buildPoints(code) {
+    var r = ROUTES[code];
+    if (!r) return null;
+    var pts = [];
+    pts.push({ kind: 'airport', icon: '✈️', label: r.airport.label, lat: r.airport.lat, lng: r.airport.lng, note: r.airport.note });
+    if (r.hub) pts.push({ kind: 'hub', icon: '🚗', label: r.hub.label, lat: r.hub.lat, lng: r.hub.lng, note: r.hub.note });
+    if (r.hotel) pts.push({ kind: 'hotel', icon: '🏨', label: bundleName(code) || '추천 호텔', lat: r.hotel.lat, lng: r.hotel.lng, note: r.hotel.note });
+    return { route: r.route, pins: pts, mode: r.mode, hubNote: r.hubNote || '' };
+  }
+
+  var map = null, layer = null, currentCode = null;
+
+  function ensureMap(el) {
+    if (map) return map;
+    var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    map = L.map(el, {
+      scrollWheelZoom: false,
+      dragging: !isTouch,
+      touchZoom: !isTouch,
+      tap: false,
+      zoomControl: true,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+    }).addTo(map);
+    var unlock = document.getElementById(el.id + '-unlock');
+    if (isTouch && unlock) {
+      unlock.hidden = false;
+      unlock.addEventListener('click', function () {
+        map.dragging.enable();
+        map.touchZoom.enable();
+        unlock.hidden = true;
+      });
+    }
+    layer = L.layerGroup().addTo(map);
+    return map;
+  }
+
+  function pinIcon(p) {
+    return L.divIcon({
+      className: 'map-pin-wrap',
+      html: '<span class="map-pin map-pin-' + p.kind + '">' + p.icon + '</span>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 15]
+    });
+  }
+
+  function render(code, opts) {
+    opts = opts || {};
+    var el = document.getElementById(opts.mapId || 'route-map');
+    if (!el) return;
+    if (!window.L) {
+      var n0 = document.getElementById(opts.noteId || 'route-map-note');
+      if (n0) n0.textContent = '지도(OpenStreetMap)를 불러오지 못했습니다. 잠시 뒤 새로고침하거나 구글 지도 길찾기 버튼을 눌러 주세요.';
+      return;
+    }
+    var data = buildPoints(code);
+    var card = document.getElementById(opts.cardId || 'route-map-card');
+    var legs = document.getElementById(opts.legsId || 'route-map-legs');
+    var note = document.getElementById(opts.noteId || 'route-map-note');
+    var gmaps = document.getElementById(opts.gmapsId || 'route-map-gmaps');
+    var titleEl = document.getElementById(opts.titleId || 'route-map-title');
+
+    if (!data) {
+      if (card) card.classList.add('hidden');
+      return;
+    }
+    if (card) card.classList.remove('hidden');
+    if (titleEl) titleEl.textContent = data.route + ' · ' + data.pins.length + '개 지점';
+
+    var m = ensureMap(el);
+    layer.clearLayers();
+    var latlngs = [];
+    data.pins.forEach(function (p, i) {
+      var ll = [p.lat, p.lng];
+      latlngs.push(ll);
+      L.marker(ll, { icon: pinIcon(p), title: p.label, keyboard: false })
+        .bindPopup('<b>' + p.label + '</b><br>' + (p.note || ''))
+        .addTo(layer);
+    });
+    if (latlngs.length > 1) {
+      L.polyline(latlngs, {
+        color: '#0f766e', weight: 3, opacity: 0.85, dashArray: '7 7', lineJoin: 'round'
+      }).addTo(layer);
+    }
+    m.fitBounds(L.latLngBounds(latlngs), { padding: [34, 34] });
+    if (currentCode !== code) { m.setZoom(Math.min(m.getZoom(), 13)); currentCode = code; }
+    setTimeout(function () { m.invalidateSize(); m.fitBounds(L.latLngBounds(latlngs), { padding: [34, 34] }); }, 120);
+
+    if (legs) {
+      var rows = [];
+      for (var i = 1; i < data.pins.length; i++) {
+        var a = data.pins[i - 1], b = data.pins[i];
+        var info = legInfo(a, b);
+        rows.push(
+          '<div class="map-leg"><span class="map-leg-name">' + a.icon + ' ' + a.label + ' → ' + b.icon + ' ' + b.label + '</span>' +
+          '<span class="map-leg-meta">' + info.text + '</span></div>'
+        );
+      }
+      if (data.hubNote) rows.push('<div class="map-leg map-leg-note">ℹ️ ' + data.hubNote + '</div>');
+      legs.innerHTML = rows.join('');
+    }
+    if (note) {
+      note.textContent = '동선은 지도 서비스(OpenStreetMap) 좌표를 직선으로 이은 것이고, 거리·시간은 직선거리로 계산한 예상치입니다. 실제 도로·노선에 따라 더 길어질 수 있고, 숙소 핀은 주소 기준 지점이라 실제 출입구와 다를 수 있습니다.';
+    }
+    if (gmaps) {
+      var origin = data.pins[0];
+      var dest = data.pins[data.pins.length - 1];
+      var mid = data.pins.length > 2 ? data.pins.slice(1, -1).map(function (p) { return p.lat + ',' + p.lng; }).join('|') : '';
+      var url = 'https://www.google.com/maps/dir/?api=1&origin=' + origin.lat + ',' + origin.lng +
+        '&destination=' + dest.lat + ',' + dest.lng + '&travelmode=' + data.mode;
+      if (mid) url += '&waypoints=' + encodeURIComponent(mid);
+      gmaps.href = url;
+    }
+  }
+
+  return { render: render, data: ROUTES };
+})();
+
+/* 묶음 영수증 렌더 — index.html 영수증과 같은 계산·같은 표기를 노선 페이지에서도 씁니다. */
+window.DAMOYO_RECEIPT = {
+  render: function (el, o) {
+    if (!el) return;
+    var c = window.DAMOYO_CALC(o);
+    var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+    var line = function (icon, label, amount, note) {
+      return '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+        '<span>' + icon + ' ' + label + ' <span style="font-size:11px;color:var(--muted)">' + note + '</span></span>' +
+        '<b style="white-space:nowrap">' + won(amount) + '</b></div>';
+    };
+    el.innerHTML =
+      '<div style="font-weight:800;margin-bottom:6px;">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + o.outD + ' ~ ' + o.inD +
+      ' (' + c.nights + '박 ' + c.days + '일)</div>' +
+      line('✈️', '왕복 항공권', o.flight, o.flightNote || '실검증 최저가') +
+      line('🏨', '호텔 ' + c.nights + '박', c.hotelTotal, o.hotelNote || '') +
+      line('🚗', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일', c.carTotal, o.carNote || '') +
+      '<div style="border-top:1px dashed var(--line);margin:7px 0 6px;"></div>' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;"><b>합계 예상 경비</b>' +
+      '<b style="color:var(--accent)">' + won(c.total) + '</b></div>' +
+      '<div style="font-size:11.5px;color:var(--muted);margin-top:5px;">1인 기준 · ' + (o.totalNote || '') + '</div>';
+    return c;
+  }
+};

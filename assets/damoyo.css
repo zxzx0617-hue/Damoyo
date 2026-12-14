@@ -572,6 +572,9 @@
   .gg-card .gg-name { font-size: 11.5px; font-weight: 800; line-height: 1.35; }
   .gg-card .gg-note { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
   .gg-card .gg-go { margin-top: 4px; font-size: 10.5px; font-weight: 800; color: var(--accent); }
+  @media (min-width: 640px) {
+    .bundle-gonggu-set .gg-card { flex: 1 1 148px; width: auto; }
+  }
   .gg-hint { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
   .bundle-gonggu-item {
     display: flex;

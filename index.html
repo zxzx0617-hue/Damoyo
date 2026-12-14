@@ -3497,6 +3497,18 @@
     KIX: { name: '오사카', low: '392,400원(2/23~25·3/19~21 청주 Aero K)', avg: '1~3월 5창 평균 49.0만원', tip: 'Aero K 단독 직항. 2월 평일과 3월 주말이 같은 392,400원이에요.' },
     SHA: { name: '상하이', low: '358,900원(1/19~21 중국남방 직항)', avg: '1~3월 5창 평균 41.1만원', tip: '경유(산둥항공)는 306,500원부터인데 6~17시간 걸려요.' },
     TAO: { name: '칭다오', low: '198,000원대', avg: '26만원대', tip: '청주·인천 모두 비행 1시간 반 내외로 가성비가 좋아요.' },
+    SHA: {
+      city: '상하이', cityEn: 'Shanghai', dep: '인천', flight: 358900, flightNote: '인천→푸둥 중국남방 직항(2027-01-19~21)',
+      hotel: { name: '푸둥·징안 3~4성 (예: 진장인 화동사범대점)', perNight: 60000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '', count: '', subs: '푸둥·징안 3~4성 시세',
+        pos: [], neg: [] },
+      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+    },
+    TAO: {
+      city: '칭다오', cityEn: 'Qingdao', dep: '인천', flight: 241900, flightNote: '인천→칭다오 진에어 직항(2027-01-12~15)',
+      hotel: { name: 'Qingdao Elegance Hotel 라오산', perNight: 15599, priceNote: '3박 46,798원 실검증', rating: '', count: '', subs: '라오산 4성 · 3박 기준',
+        pos: [], neg: [] },
+      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+    },
     TPE: { name: '타이베이', low: '320,000원대', avg: '39만원대', tip: '타오위안(TPE) LCC 특가 비교 추천.' },
     BKK: { name: '방콕', low: '380,000원대', avg: '48만원대', tip: '직항 외 경유 특가도 같이 뜨니 스카이스캐너 교차 확인 권장.' },
     DAD: { name: '다낭', low: '310,000원대', avg: '41만원대', tip: '야간 출발·새벽 도착 일정이 가장 저렴해요.' }
@@ -4114,7 +4126,15 @@
       renderBundle(code, outD, inD);
     }
     if (cmp) cmp.addEventListener('click', bundleFromFinder);
-    renderBundle('CJU', '2027-01-19', '2027-01-21');
+    if (arrSel) {
+      bundleFromFinder();
+      ['f-arr', 'f-out', 'f-in'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', bundleFromFinder);
+      });
+    } else {
+      renderBundle('CJU', '2027-01-19', '2027-01-21');
+    }
   }
 
   // Per-key localStorage for Food Favorites

@@ -184,10 +184,13 @@ window.DAMOYO_MAP = (function () {
     return { route: r.route, pins: pts, mode: r.mode, hubNote: r.hubNote || '' };
   }
 
-  var map = null, layer = null, currentCode = null;
+  var map = null, layer = null, currentCode = null, currentBounds = null;
+  var lastCode = null, lastOpts = null, lastEl = null;
 
   function ensureMap(el) {
     if (map) return map;
+    // 접힌 <details> 안에서는 크기가 0이라 Leaflet이 잘못된 크기로 깔린다. 보일 때만 만든다.
+    if (!el || !el.offsetParent) return null;
     var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     map = L.map(el, {
       scrollWheelZoom: false,
@@ -225,8 +228,10 @@ window.DAMOYO_MAP = (function () {
 
   function render(code, opts) {
     opts = opts || {};
+    lastOpts = opts;
     var el = document.getElementById(opts.mapId || 'route-map');
     if (!el) return;
+    lastEl = el;
     if (!window.L) {
       var n0 = document.getElementById(opts.noteId || 'route-map-note');
       if (n0) n0.textContent = '지도(OpenStreetMap)를 불러오지 못했습니다. 잠시 뒤 새로고침하거나 구글 지도 길찾기 버튼을 눌러 주세요.';
@@ -241,12 +246,16 @@ window.DAMOYO_MAP = (function () {
 
     if (!data) {
       if (card) card.classList.add('hidden');
+      lastCode = null;
       return;
     }
     if (card) card.classList.remove('hidden');
     if (titleEl) titleEl.textContent = data.route + ' · ' + data.pins.length + '개 지점';
 
+    // 지도 카드는 기본이 접힘 — 지도는 펼칠 때(reveal) 그린다. 구간·링크 안내는 접힌 상태에서도 채워 둔다.
+    lastCode = code;
     var m = ensureMap(el);
+    if (!m) return;
     layer.clearLayers();
     var latlngs = [];
     data.pins.forEach(function (p, i) {
@@ -261,9 +270,10 @@ window.DAMOYO_MAP = (function () {
         color: '#0f766e', weight: 3, opacity: 0.85, dashArray: '7 7', lineJoin: 'round'
       }).addTo(layer);
     }
-    m.fitBounds(L.latLngBounds(latlngs), { padding: [34, 34] });
+    currentBounds = L.latLngBounds(latlngs);
+    m.fitBounds(currentBounds, { padding: [34, 34] });
     if (currentCode !== code) { m.setZoom(Math.min(m.getZoom(), 13)); currentCode = code; }
-    setTimeout(function () { m.invalidateSize(); m.fitBounds(L.latLngBounds(latlngs), { padding: [34, 34] }); }, 120);
+    setTimeout(function () { m.invalidateSize(); m.fitBounds(currentBounds, { padding: [34, 34] }); }, 120);
 
     if (legs) {
       var rows = [];
@@ -292,7 +302,23 @@ window.DAMOYO_MAP = (function () {
     }
   }
 
-  return { render: render, data: ROUTES };
+  // 접힌 지도 카드를 펼치면 그때 지도를 그리고, 크기를 다시 계산한다.
+  function reveal() {
+    if (!lastCode) return;
+    render(lastCode, lastOpts);
+    if (map) {
+      setTimeout(function () {
+        map.invalidateSize();
+        if (currentBounds) map.fitBounds(currentBounds, { padding: [34, 34] });
+      }, 80);
+    }
+  }
+
+  document.addEventListener('toggle', function (e) {
+    if (e.target && e.target.id === 'route-map-details' && e.target.open) reveal();
+  }, true);
+
+  return { render: render, reveal: reveal, data: ROUTES };
 })();
 
 /* 묶음 영수증 렌더 — index.html 영수증과 같은 계산·같은 표기를 노선 페이지에서도 씁니다. */
@@ -301,21 +327,20 @@ window.DAMOYO_RECEIPT = {
     if (!el) return;
     var c = window.DAMOYO_CALC(o);
     var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
-    var line = function (icon, label, amount, note) {
-      return '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
-        '<span>' + icon + ' ' + label + ' <span style="font-size:11px;color:var(--muted)">' + note + '</span></span>' +
-        '<b style="white-space:nowrap">' + won(amount) + '</b></div>';
+    var short = function (s) { return s ? parseInt(s.slice(5, 7), 10) + '/' + parseInt(s.slice(8, 10), 10) : ''; };
+    var row = function (icon, label, amount, note) {
+      return '<div class="receipt-row"><span class="rr-label">' + icon + ' ' + label +
+        (note ? '<span class="rr-note">' + note + '</span>' : '') +
+        '</span><b>' + won(amount) + '</b></div>';
     };
     el.innerHTML =
-      '<div style="font-weight:800;margin-bottom:6px;">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + o.outD + ' ~ ' + o.inD +
+      '<div class="receipt-head">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + short(o.outD) + '~' + short(o.inD) +
       ' (' + c.nights + '박 ' + c.days + '일)</div>' +
-      line('✈️', '왕복 항공권', o.flight, o.flightNote || '실검증 최저가') +
-      line('🏨', '호텔 ' + c.nights + '박', c.hotelTotal, o.hotelNote || '') +
-      line('🚗', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일', c.carTotal, o.carNote || '') +
-      '<div style="border-top:1px dashed var(--line);margin:7px 0 6px;"></div>' +
-      '<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;"><b>합계 예상 경비</b>' +
-      '<b style="color:var(--accent)">' + won(c.total) + '</b></div>' +
-      '<div style="font-size:11.5px;color:var(--muted);margin-top:5px;">1인 기준 · ' + (o.totalNote || '') + '</div>';
+      row('✈️', '왕복 항공권', o.flight, o.flightNote || '실검증 최저가') +
+      row('🏨', '호텔 ' + c.nights + '박', c.hotelTotal, o.hotelNote || '') +
+      row('🚗', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일', c.carTotal, o.carNote || '') +
+      '<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">' + won(c.total) + '</span></div>' +
+      '<div class="receipt-foot">1인 기준 · ' + (o.totalNote || '') + '</div>';
     return c;
   }
 };

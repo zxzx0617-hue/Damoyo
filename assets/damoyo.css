@@ -433,6 +433,10 @@
     flex-wrap: wrap;
     margin: 0 0 10px 70px;
   }
+  /* 묶음 영수증 일정 빠른 선택 — 한 줄 가로 스크롤 */
+  #bundle-quick { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+  #bundle-quick::-webkit-scrollbar { display: none; }
+  #bundle-quick .btn { flex: 0 0 auto; padding: 5px 9px; font-size: 11px; }
   .fxcalc-note {
     margin-top: 8px;
     font-size: 11px;
@@ -440,18 +444,18 @@
     color: var(--muted);
   }
   .hotel-card {
-    margin-top: 10px;
+    margin-top: 9px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 11px;
     background: var(--surface);
   }
   .hotel-card summary {
     cursor: pointer;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--ink);
-    line-height: 1.5;
+    line-height: 1.45;
   }
   .hotel-body { margin-top: 9px; }
   .hotel-head {
@@ -486,45 +490,98 @@
   .hotel-rev-grid h5 { margin: 0; font-size: 13px; font-weight: 800; }
   .hotel-rev-grid .h-good h5 { color: var(--teal); }
   .hotel-rev-grid .h-bad h5 { color: var(--accent); }
+  /* 상단 공구 스트랩 — 얇은 1줄 바 (예전 큰 배너를 줄임) */
   .gonggu-hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
     margin: 0 0 10px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #ff5a3c, #ff8a3c);
+    padding: 6px 9px 6px 11px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #ff6a3d, #ff9147);
     color: #fff;
-    box-shadow: 0 6px 18px rgba(255, 90, 60, 0.28);
+    box-shadow: 0 2px 8px rgba(255, 90, 60, 0.18);
   }
-  .gonggu-hero .gh-left { flex: 1 1 260px; min-width: 0; }
-  .gonggu-hero .gh-left b { display: block; font-size: 15.5px; letter-spacing: -0.2px; margin-bottom: 2px; }
-  .gonggu-hero .gh-left span { font-size: 12px; opacity: 0.96; line-height: 1.5; }
-  .gonggu-hero .gh-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .gonggu-hero .btn { background: #fff; color: #cf3418; border: none; font-weight: 800; }
+  .gonggu-hero .gh-left { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 7px; overflow: hidden; }
+  .gonggu-hero .gh-left b { display: block; font-size: 11.5px; letter-spacing: -0.01em; white-space: nowrap; }
+  .gonggu-hero .gh-left span { font-size: 11px; opacity: 0.92; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gonggu-hero .gh-actions { display: flex; gap: 5px; flex: 0 0 auto; }
+  .gonggu-hero .btn { padding: 4px 9px; font-size: 10.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: #c9350f; border: none; font-weight: 800; }
   .gonggu-hero .gh-kakao { background: #ffe08a; color: #6b3b00; }
+  @media (max-width: 560px) {
+    .gonggu-hero .gh-left span { display: none; }
+  }
+
+  /* 묶음 영수증 — 줄 간격을 좁혀 한 화면에 들어오게 */
+  .receipt { font-variant-numeric: tabular-nums; }
+  .receipt-head { font-weight: 800; font-size: 12.5px; line-height: 1.4; margin-bottom: 5px; }
+  .receipt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; font-size: 12.5px; line-height: 1.35; }
+  .receipt-row .rr-label { min-width: 0; }
+  .receipt-row .rr-note { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+  .receipt-row b { white-space: nowrap; font-weight: 800; }
+  .receipt-total {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    border-top: 1px dashed var(--line); margin-top: 5px; padding-top: 6px;
+    font-size: 13.5px; font-weight: 800;
+  }
+  .receipt-total .rt-amount { color: var(--accent); font-size: 16px; letter-spacing: -0.2px; }
+  .receipt-foot { font-size: 10.5px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+
+  /* 예매 버튼 3종 — 한 줄 고정 폭 3열 */
+  .booking-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+  .booking-row .btn { padding: 8px 4px; font-size: 11.5px; border-radius: 9px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 가격 변동 카톡 알림 신청 — 1줄 액션 바 */
+  .alert-bar {
+    display: flex; align-items: center; gap: 9px;
+    margin-top: 8px; padding: 8px 10px;
+    border: 1px solid var(--teal); border-radius: 11px;
+    background: var(--teal-soft); color: var(--ink); text-decoration: none;
+  }
+  .alert-bar .ab-icon { font-size: 15px; line-height: 1; flex: 0 0 auto; }
+  .alert-bar .ab-body { min-width: 0; flex: 1 1 auto; }
+  .alert-bar .ab-title { display: block; font-size: 12px; font-weight: 800; line-height: 1.3; }
+  .alert-bar .ab-sub { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; margin-top: 1px; }
+  .alert-bar .ab-go {
+    flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #fff;
+    background: var(--teal); border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+  }
+  .alert-bar:active .ab-go { background: #0b5d57; }
+
   .bundle-gonggu-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     color: var(--accent);
   }
+  .bundle-gonggu-title small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  /* 노선 맞춤 공구 — 가로 스크롤 컴팩트 카드 */
+  .bundle-gonggu-set { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .bundle-gonggu-set::-webkit-scrollbar { display: none; }
+  .gg-card {
+    flex: 0 0 auto; width: 148px; display: flex; flex-direction: column; gap: 1px;
+    border: 1px solid var(--line); border-radius: 11px; padding: 8px 9px;
+    background: var(--surface); color: var(--ink); text-decoration: none;
+  }
+  .gg-card .gg-name { font-size: 11.5px; font-weight: 800; line-height: 1.35; }
+  .gg-card .gg-note { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+  .gg-card .gg-go { margin-top: 4px; font-size: 10.5px; font-weight: 800; color: var(--accent); }
+  .gg-hint { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
   .bundle-gonggu-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
     background: var(--surface-2);
-    border-radius: 10px;
-    padding: 9px 11px;
-    margin-bottom: 6px;
+    border-radius: 9px;
+    padding: 7px 9px;
+    margin-bottom: 5px;
   }
-  .bundle-gonggu-item .bi-name { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.45; }
-  .bundle-gonggu-item .bi-note { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-  .bundle-gonggu-item .bi-copy { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 3px; user-select: text; -webkit-user-select: text; }
+  .bundle-gonggu-item .bi-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .bundle-gonggu-item .bi-note { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+  .bundle-gonggu-item .bi-copy { display: none; }
+  .bundle-gonggu-item .btn { padding: 5px 9px; font-size: 10.5px; }
   .gonggu-hint {
     font-size: 11px;
     color: var(--muted);
@@ -754,10 +811,25 @@
   .hidden { display: none !important; }
 
 /* ==================== 동선 지도 (공항 → 렌터카·교통 → 숙소) ==================== */
+/* 카드 전체를 접기/펼치기로 — 기본은 접힘, 누를 때만 지도를 그립니다. */
+.map-card { padding: 0; }
+.map-card details { margin: 0; }
+.map-toggle {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 13px; font-size: 12.5px; font-weight: 800; color: var(--ink);
+}
+.map-toggle::-webkit-details-marker { display: none; }
+.map-toggle .mt-left { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-toggle .mt-right { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--teal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-toggle .mt-chev { font-size: 10px; color: var(--muted); transition: transform 0.15s ease; }
+.map-card details[open] .mt-chev { transform: rotate(180deg); }
+.map-card details[open] .map-toggle { border-bottom: 1px solid var(--line); }
+.map-body { padding: 11px 13px 12px; }
 .map-shell { position: relative; }
 .damoyo-map {
   width: 100%;
-  height: 260px;
+  height: 240px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);

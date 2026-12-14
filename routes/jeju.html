@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/damoyo.css?v=20261214c">
+<link rel="stylesheet" href="../assets/damoyo.css?v=20261214d">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script type="application/ld+json">
 [
@@ -119,28 +119,40 @@
     <div id="route-receipt" class="vibe-box" style="font-family:'JetBrains Mono','Pretendard',sans-serif;">
       <noscript>자바스크립트를 켜면 영수증이 자동 계산됩니다. 항공 66,000원 + 호텔 108,000원×2박 + 렌터카 경차 22,250원×3일 = 348,750원(1인·2박3일).</noscript>
     </div>
-    <div class="btn-row" style="margin-top:10px;">
-      <a class="btn accent" href="https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20CJU%20on%202027-01-19%20through%202027-01-21&curr=KRW&hl=ko" target="_blank" rel="noopener">✈️ 항공권 예매</a>
-      <a class="btn accent" href="https://www.booking.com/searchresults.ko.html?ss=Jeju&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&selected_currency=KRW&order=price" target="_blank" rel="noopener">🏨 호텔 최저가</a>
-      <a class="btn accent" href="https://www.rentalcars.com/" target="_blank" rel="noopener">🚗 렌터카 최저가</a>
+    <div class="booking-row">
+      <a class="btn accent" href="https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20CJU%20on%202027-01-19%20through%202027-01-21&curr=KRW&hl=ko" target="_blank" rel="noopener">✈️ 항공권</a>
+      <a class="btn accent" href="https://www.booking.com/searchresults.ko.html?ss=Jeju&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&selected_currency=KRW&order=price" target="_blank" rel="noopener">🏨 호텔</a>
+      <a class="btn accent" href="https://www.rentalcars.com/" target="_blank" rel="noopener">🚗 렌터카</a>
     </div>
+    <a class="alert-bar" id="price-alert" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">
+      <span class="ab-icon" aria-hidden="true">🔔</span>
+      <span class="ab-body">
+        <span class="ab-title" id="price-alert-title">이 일정 최저가가 떨어지면 카톡 알림</span>
+        <span class="ab-sub">누르면 신청 문구가 복사되고 카톡방이 열려요</span>
+      </span>
+      <span class="ab-go">알림 신청</span>
+    </a>
     <div class="fxcalc-note">영수증 = 실검증 항공 최저가 + 호텔 1박가×숙박일 + 렌터카 1일가×일수. 호텔·교통 금액은 조회 시점·객실·차종에 따라 달라지는 예상치이며, 결제 금액은 예약 화면이 기준입니다.</div>
   </div>
 
-  <div class="finder-box" id="route-map-card" style="border-color:var(--teal);">
-    <div class="finder-title">
-      <span>🗺️ 제주공항 → 렌터카 → 신라스테이 제주</span>
-      <span id="route-map-title" style="font-size:11px;color:var(--teal);font-weight:700;"></span>
-    </div>
-    <div class="map-shell">
-      <div id="route-map" class="damoyo-map" role="img" aria-label="제주공항 → 렌터카 → 신라스테이 제주 지도"></div>
-      <button type="button" class="map-unlock" id="route-map-unlock" hidden>✋ 지도 움직이기</button>
-    </div>
-    <div id="route-map-legs" class="map-legs"></div>
-    <div class="btn-row" style="margin-top:8px;">
-      <a class="btn" id="route-map-gmaps" href="https://www.google.com/maps" target="_blank" rel="noopener">🧭 구글 지도로 길찾기 열기</a>
-    </div>
-    <div class="fxcalc-note" id="route-map-note"></div>
+  <div class="finder-box map-card" id="route-map-card" style="border-color:var(--teal);">
+    <details id="route-map-details">
+      <summary class="map-toggle">
+        <span class="mt-left">🗺️ 공항 → 숙소 동선 지도</span>
+        <span class="mt-right"><span id="route-map-title">눌러서 펼치기</span><span class="mt-chev" aria-hidden="true">▾</span></span>
+      </summary>
+      <div class="map-body">
+        <div class="map-shell">
+          <div id="route-map" class="damoyo-map" role="img" aria-label="제주공항 → 렌터카 → 신라스테이 제주 지도"></div>
+          <button type="button" class="map-unlock" id="route-map-unlock" hidden>✋ 지도 움직이기</button>
+        </div>
+        <div id="route-map-legs" class="map-legs"></div>
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="btn" id="route-map-gmaps" href="https://www.google.com/maps" target="_blank" rel="noopener">🧭 구글 지도로 길찾기 열기</a>
+        </div>
+        <div class="fxcalc-note" id="route-map-note"></div>
+      </div>
+    </details>
   </div>
 
   <div class="finder-box">
@@ -148,7 +160,7 @@
       <span>🏨 실제 투숙객 리뷰 — 좋은 점 3 · 아쉬운 점 3</span>
       <span style="font-size:11px;color:var(--muted);font-weight:600;">트립닷컴 투숙객 리뷰 1,668개</span>
     </div>
-    <details class="hotel-card" open>
+    <details class="hotel-card">
       <summary>신라스테이 제주 — 리뷰 접기/펼치기</summary>
       <div class="hotel-body">
         <div class="hotel-head">
@@ -176,7 +188,7 @@
           <div class="bi-note">시중 최저가 8,900원 → 공구 목표가 <b>7,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 방수·신축 캐리어 커버”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수·신축 캐리어 커버">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수·신축 캐리어 커버">신청 →</a>
       </div>
       <div class="bundle-gonggu-item">
         <div>
@@ -184,7 +196,7 @@
           <div class="bi-note">시중 최저가 13,300원 → 공구 목표가 <b>11,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 여행용 압축·메쉬 파우치 세트”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="여행용 압축·메쉬 파우치 세트">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="여행용 압축·메쉬 파우치 세트">신청 →</a>
       </div>
       <div class="bundle-gonggu-item">
         <div>
@@ -192,7 +204,7 @@
           <div class="bi-note">시중 최저가 11,650원 → 공구 목표가 <b>9,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 기내용 세면·어메니티 7종”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="기내용 세면·어메니티 7종">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="기내용 세면·어메니티 7종">신청 →</a>
       </div>
     <div class="fxcalc-note">공구가는 2026-12-14 네이버 쇼핑 시중 최저가와 도매꾹 사입단가를 확인해 잡은 목표가입니다. 인원이 모인 뒤 업체 견적으로 최종 확정되며, 신청은 카카오톡 오픈채팅방에서 상품명을 말하면 됩니다.</div>
   </div>
@@ -233,7 +245,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="../assets/damoyo-data.js?v=20261214c"></script>
+<script src="../assets/damoyo-data.js?v=20261214d"></script>
 <script>
 (function () {
   var R = {"code": "CJU", "receipt": {"dep": "청주", "city": "제주", "outD": "2027-01-19", "inD": "2027-01-21", "flight": 66000, "flightNote": "제주항공 직항 (1/19~21)", "hotelPerNight": 108000, "hotelNote": "1박 최저가 조회", "carPerDay": 22250, "carLabel": "렌터카 경차(24시간)", "carNote": "2026-12-14 조회", "totalNote": "항공 제주항공 1/19~21, 신라스테이 제주, 렌터카 경차 기준"}};
@@ -263,6 +275,23 @@
   if (window.DAMOYO_RECEIPT) {
     window.DAMOYO_RECEIPT.render(document.getElementById('route-receipt'), R.receipt);
   }
+
+  // 가격 변동 카톡 알림 — 신청 문구(노선·날짜·현재가)를 복사한 뒤 오픈채팅방을 연다.
+  (function () {
+    var abort = document.getElementById('price-alert');
+    var R2 = R && R.receipt;
+    if (!abort || !R2) return;
+    var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+    var sh = function (s) { return parseInt(s.slice(5, 7), 10) + '/' + parseInt(s.slice(8, 10), 10); };
+    var t = document.getElementById('price-alert-title');
+    if (t) t.textContent = R2.dep + '↔' + R2.city + ' ' + sh(R2.outD) + '~' + sh(R2.inD) + ' · 현재 ' + won(R2.flight) + ' — 떨어지면 카톡 알림';
+    abort.dataset.alertText = '다모여 가격알림 신청: ' + R2.dep + '→' + R2.city + ' ' + R2.outD + '~' + R2.inD + ' (현재 항공 최저가 ' + won(R2.flight) + ')';
+    abort.addEventListener('click', function () {
+      if (abort.dataset.alertText) copyText(abort.dataset.alertText);
+      var sub = abort.querySelector('.ab-sub');
+      if (sub) sub.textContent = '신청 문구 복사됨 · 카톡방에 붙여넣기';
+    });
+  })();
   // 동선 지도
   if (window.DAMOYO_MAP) {
     try { window.DAMOYO_MAP.render(R.code); } catch (e) { console.warn('map', e); }

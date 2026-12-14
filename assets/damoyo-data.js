@@ -7,72 +7,72 @@ window.DAMOYO_BUNDLE = {
       hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
         pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
         neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
-      car: { perDay: 22250, label: '렌터카 경차(24시간)', note: '2026-12-14 조회' }
+      car: { perDay: 22250, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '2026-12-14 조회' }
     },
     PUS: {
       city: '부산', cityEn: 'Busan', dep: '김포', flight: 72400, flightNote: '김포→김해 제주항공 직항(2027-01-13~15)',
       hotel: { name: '더쉼호텔 부산역점 / 스테이A 광안', perNight: 35978, priceNote: '2박 71,956원 실검증', rating: '', count: '', subs: '위치 부산역·광안리',
         pos: [], neg: [] },
-      car: { perDay: 6000, label: '시내버스·지하철(1일)', note: '교통카드 기준' }
+      car: { perDay: 6000, label: '시내버스·지하철(1일)', kind: 'person', note: '교통카드 기준' }
     },
     KIX: {
       city: '오사카', cityEn: 'Osaka', dep: '청주', flight: 392400, flightNote: '청주→간사이 에어로케이 직항(2/23~25·3/19~21)',
       hotel: { name: '소테츠 프레사 인 오사카-난바', perNight: 72651, priceNote: '트립닷컴 최저가 표시', rating: '9.3', count: '1,985', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
         pos: ['난바역·라피트역 도보, 도톤보리 10분', '1층 편의점, 셀프 체크인에 한국어 응대', '욕실까지 물자국 없이 깔끔하다는 후기'],
         neg: ['객실이 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적', '지하철 출구에 에스컬레이터 없음'] },
-      car: { perDay: 6739, label: '오사카 지하철 1일권', note: '¥820 기준 환산' }
+      car: { perDay: 6739, label: '오사카 지하철 1일권', kind: 'person', note: '¥820 기준 환산' }
     },
     TYO: {
       city: '도쿄', cityEn: 'Tokyo', dep: '인천', flight: 367495, flightNote: '인천→나리타 ZIPAIR 직항(2027-03-19~21)',
       hotel: { name: '호텔 그레이서리 신주쿠', perNight: 150000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.9', count: '3,094', subs: '위치 9.4 · 청결 9.0 · 서비스 8.8 · 시설 8.5',
         pos: ['가부키초 한복판, 신주쿠역 도보 10분', '고질라 테마·전망, 직원 친절·짐 보관', '욕실 분리형에 욕조 있음'],
         neg: ['스탠다드 더블 18㎡로 좁음', '밤거리가 소란하고 유료 조식·커피', '3박에 1회만 객실 청소'] },
-      car: { perDay: 5479, label: '도쿄 지하철 72시간권', note: '¥2,000 ÷ 3일 환산' }
+      car: { perDay: 5479, label: '도쿄 지하철 72시간권', kind: 'person', note: '¥2,000 ÷ 3일 환산' }
     },
     FUK: {
       city: '후쿠오카', cityEn: 'Fukuoka', dep: '청주', flight: 433000, flightNote: '청주→후쿠오카 에어로케이 직항(2027-03-19~21)',
       hotel: { name: '호텔 오리엔탈 익스프레스 후쿠오카 나카스 카와바타', perNight: 110000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.5', count: '1,801', subs: '위치 8.6 · 청결 8.6 · 서비스 8.5 · 시설 8.1',
         pos: ['나카스카와바타역 도보 3분, 하카타·텐진 이동 편함', '조식 해산물·오렌지주스 만족도 높음', '방음 양호, 짐 보관 친절'],
         neg: ['카펫 먼지·욕실 냄새 지적', '객실이 좁아 캐리어 펼치기 빠듯', '연박 시 청소가 소홀했다는 후기'] },
-      car: { perDay: 5095, label: '후쿠오카 지하철 1일권', note: '¥620 기준 환산' }
+      car: { perDay: 5095, label: '후쿠오카 지하철 1일권', kind: 'person', note: '¥620 기준 환산' }
     },
     SHA: {
       city: '상하이', cityEn: 'Shanghai', dep: '인천', flight: 358900, flightNote: '인천→푸둥 중국남방 직항(2027-01-19~21)',
       hotel: { name: '푸둥·징안 3~4성 (예: 진장인 화동사범대점)', perNight: 60000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '', count: '', subs: '푸둥·징안 3~4성 시세',
         pos: [], neg: [] },
-      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+      car: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     TAO: {
       city: '칭다오', cityEn: 'Qingdao', dep: '인천', flight: 241900, flightNote: '인천→칭다오 진에어 직항(2027-01-12~15)',
       hotel: { name: 'Qingdao Elegance Hotel 라오산', perNight: 15599, priceNote: '3박 46,798원 실검증', rating: '', count: '', subs: '라오산 4성 · 3박 기준',
         pos: [], neg: [] },
-      car: { perDay: 5000, label: '지하철·버스(1일)', note: '교통카드 기준' }
+      car: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     DAD: {
       city: '다낭', cityEn: 'Da Nang', dep: '인천', flight: 477100, flightNote: '인천→다낭 에어서울 직항(2027-02-23~25)',
       hotel: { name: '코코리코 다낭 비치 호텔', perNight: 36406.5, priceNote: '부킹닷컴 2박 72,813원(세금 포함)', rating: '8.4', count: '537', subs: '위치 9.5 · 직원 8.8 · 가성비 8.8 · 청결 8.4 · 시설 8.1',
         pos: ['미케비치까지 150m, 주변 식당·편의점·마트가 도보권', '오션뷰 발코니로 무료 업그레이드해 줬다는 후기(한국 이용객)', '방이 넓고 깨끗하며 가성비가 좋다는 평가 다수'],
         neg: ['항목별 점수 중 시설이 8.1로 가장 낮음(직원·가성비 8.8)', '리셉션이 8층 건물의 7층 — 체크인 때 엘리베이터로 올라가야 함', '시내 중심(드래곤브리지 2.8km·한시장 3km)까지는 차로 이동해야 함'] },
-      car: { perDay: 15000, label: '공항·시내 그랩·택시(예상)', note: '예상 · 조회값 아님' }
+      car: { perDay: 15000, label: '공항·시내 그랩·택시(예상)', kind: 'vehicle', note: '예상 · 조회값 아님' }
     },
     KWJ_CJU: {
       city: '제주', cityEn: 'Jeju', dep: '광주', flight: 63200, flightNote: '광주→제주 제주항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'cju'],
       hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
         pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
         neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
-      car: { perDay: 22250, label: '렌터카 경차(24시간)', note: '2026-12-14 조회' }
+      car: { perDay: 22250, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '2026-12-14 조회' }
     },
     KWJ_GMP: {
       city: '서울·김포', cityEn: 'Seoul', dep: '광주', flight: 108700, flightNote: '광주→김포 대한항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'gmp'],
       hotel: { name: '부띠크 호텔 SB 여의도', perNight: 55747, priceNote: '2박 111,494원 실검증(부킹닷컴 3성)', rating: '7.0', count: '581', subs: '여의도 · 3성 · 김포공항에서 지하철 20분',
         pos: [], neg: [] },
-      car: { perDay: 5500, label: '서울 지하철·버스(1일)', note: '교통카드 기준' }
+      car: { perDay: 5500, label: '서울 지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     TPE: {
       city: '타이베이', cityEn: 'Taipei', dep: '인천', flight: 511905, flightNote: '인천→타오위안 스쿳항공 직항(2027-01-12~15)',
       hotel: { name: '워커 호텔 젱이 / 요크 호텔', perNight: 35437, priceNote: '3박 106,311원 실검증', rating: '', count: '', subs: '시먼·타이베이역 인근',
         pos: [], neg: [] },
-      car: { perDay: 5000, label: 'MRT·버스(1일)', note: '이지카드 기준' }
+      car: { perDay: 5000, label: 'MRT·버스(1일)', kind: 'person', note: '이지카드 기준' }
     }
   };
 
@@ -88,6 +88,65 @@ window.DAMOYO_CALC = function (opt) {
   var carTotal = Math.round((opt.carPerDay || 0) * days);
   var total = (opt.flight || 0) + hotelTotal + carTotal;
   return { nights: nights, days: days, hotelTotal: hotelTotal, carTotal: carTotal, total: total };
+};
+
+/* 인원수별 예상 경비 — 영수증의 인원 선택이 쓰는 계산.
+   항공권 = 1인 항공가 × 인원수 / 호텔 = 2인 1실이므로 객실수(Math.ceil(인원/2)) × 1박가 × 숙박일
+   렌터카 = 4인 이하 1대(Math.ceil(인원/4)) × 1일가 × 일수 / 대중교통 = 인원수 × 1일 운임 × 일수
+   1인당 = 총액 ÷ 인원수 (원 단위 반올림). */
+window.DAMOYO_PEOPLE_COST = function (opt, people) {
+  var p = Math.round(Number(people) || 1);
+  if (!(p >= 1)) p = 1;
+  if (p > 10) p = 10;
+  var base = window.DAMOYO_CALC(opt);
+  var kind = opt.carKind || (/렌터카|렌트|택시|그랩/.test(opt.carLabel || '') ? 'vehicle' : 'person');
+  var rooms = Math.ceil(p / 2);
+  var cars = Math.ceil(p / 4);
+  var flightTotal = Math.round((opt.flight || 0) * p);
+  var hotelTotal = Math.round((opt.hotelPerNight || 0) * base.nights * rooms);
+  var carTotal = Math.round((opt.carPerDay || 0) * base.days * (kind === 'vehicle' ? cars : p));
+  var total = flightTotal + hotelTotal + carTotal;
+  return {
+    people: p, kind: kind, nights: base.nights, days: base.days, rooms: rooms,
+    cars: kind === 'vehicle' ? cars : 0,
+    flightTotal: flightTotal, hotelTotal: hotelTotal, carTotal: carTotal,
+    total: total, perPerson: Math.round(total / p)
+  };
+};
+
+/* 견적 공유 문구 — 카톡·문자에 그대로 붙여넣는 글. 다모여 공개 주소가 늘 들어갑니다. */
+window.DAMOYO_SHARE = {
+  SITE: 'https://zxzx0617-hue.github.io/Damoyo/',
+  won: function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; },
+  dateText: function (outD, inD) {
+    var a = String(outD || '').split('-'), b = String(inD || '').split('-');
+    if (a.length < 3 || b.length < 3) return '';
+    var head = a[0] + '.' + Number(a[1]) + '.' + Number(a[2]);
+    var tail = (a[1] === b[1]) ? String(Number(b[2])) : (Number(b[1]) + '.' + Number(b[2]));
+    return head + '~' + tail;
+  },
+  text: function (o, people) {
+    var c = window.DAMOYO_PEOPLE_COST(o, people);
+    var won = window.DAMOYO_SHARE.won;
+    var carIcon = c.kind === 'vehicle' ? '🚗' : '🚌';
+    var carUnit = c.kind === 'vehicle' ? (c.cars + '대') : (c.people + '인');
+    var lines = [
+      '[다모여] 여행 경비 견적',
+      o.dep + ' ↔ ' + o.city + ' · ' + window.DAMOYO_SHARE.dateText(o.outD, o.inD) +
+        ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명',
+      '✈️ 왕복 항공권 ' + won(c.flightTotal) + ' (1인 ' + won(o.flight) + ')',
+      '🏨 호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal),
+      carIcon + ' ' + (o.carLabel || '렌터카·교통') + ' ' + c.days + '일 · ' + carUnit + ' ' + won(c.carTotal),
+      '합계 ' + won(c.total) + ' · 1인당 ' + won(c.perPerson),
+      '기준: 성인 ' + c.people + '명 · 2인 1실' +
+        (c.kind === 'vehicle'
+          ? (c.people <= 4 ? ' · 렌터카 4인 이하 1대' : ' · 렌터카 4인 1대(' + c.cars + '대)')
+          : ' · 대중교통 인원수×운임'),
+      '남들과 다른 당신의 모든여행, 다모여',
+      window.DAMOYO_SHARE.SITE
+    ];
+    return lines.join('\n');
+  }
 };
 
 /* 다모여 동선 지도 — Leaflet + OpenStreetMap(무료·API 키 없음)
@@ -342,11 +401,72 @@ window.DAMOYO_MAP = (function () {
   return { render: render, reveal: reveal, data: ROUTES };
 })();
 
-/* 묶음 영수증 렌더 — index.html 영수증과 같은 계산·같은 표기를 노선 페이지에서도 씁니다. */
+/* 화면 아래 짧은 안내(toast) — 페이지에 #toast 가 있으면 그걸 씁니다. */
+window.DAMOYO_TOAST = (function () {
+  var timer = null;
+  return function (msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(function () { el.hidden = true; }, 2800);
+  };
+})();
+
+/* 인원 선택 줄 — 누를 때마다 같은 영수증을 인원만 바꾸어 다시 그립니다. */
+window.DAMOYO_MOUNT_PEOPLE = function (rowEl, receiptEl, o) {
+  if (!rowEl || !receiptEl || !window.DAMOYO_RECEIPT) return;
+  var max = 6;
+  var cur = Math.max(1, Math.min(max, Math.round(Number(o.people) || 1)));
+  var html = '<span class="people-label">👥 인원</span><div class="people-opts" role="group" aria-label="여행 인원 선택">';
+  for (var i = 1; i <= max; i++) {
+    html += '<button class="btn' + (i === cur ? ' on' : '') + '" type="button" data-people="' + i +
+      '" aria-pressed="' + (i === cur ? 'true' : 'false') + '">' + i + '명</button>';
+  }
+  rowEl.classList.add('people-row');
+  rowEl.innerHTML = html + '</div>';
+  var opts = rowEl.querySelector('.people-opts');
+  opts.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-people]') : null;
+    if (!b) return;
+    o.people = Number(b.dataset.people) || 1;
+    Array.prototype.forEach.call(opts.querySelectorAll('[data-people]'), function (x) {
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    window.DAMOYO_RECEIPT.render(receiptEl, o);
+  });
+};
+
+/* 견적 공유 버튼 — 모바일은 시스템 공유 시트(카톡 포함), 안 되면 문구 복사 + 안내. */
+window.DAMOYO_MOUNT_SHARE = function (btnEl, getOpt, copyFn) {
+  if (!btnEl) return;
+  btnEl.addEventListener('click', function () {
+    var o = getOpt && getOpt();
+    if (!o || !window.DAMOYO_SHARE) return;
+    var text = window.DAMOYO_SHARE.text(o, o.people || 1);
+    var fallback = function (err) {
+      if (err && err.name === 'AbortError') return;
+      var ok = copyFn ? copyFn(text) : false;
+      window.DAMOYO_TOAST(ok ? '견적 문구를 복사했어요 · 카톡에 붙여넣기' : '공유가 막혀 있어요 · 견적을 길게 눌러 복사해 주세요');
+    };
+    if (navigator.share) {
+      try { navigator.share({ title: '다모여 여행 경비 견적', text: text }).catch(fallback); return; }
+      catch (e) { fallback(e); return; }
+    }
+    fallback(null);
+  });
+};
+
+/* 묶음 영수증 렌더 — index.html·노선 페이지·미니앱이 같은 계산·같은 표기를 씁니다.
+   o.people(인원수, 기본 1명)를 주면 항공은 인원수만큼, 호텔은 2인 1실 객실수만큼,
+   렌터카는 4인 1대·대중교통은 인원수만큼 계산해 합계와 1인당을 함께 보여 줍니다. */
 window.DAMOYO_RECEIPT = {
   render: function (el, o) {
     if (!el) return;
-    var c = window.DAMOYO_CALC(o);
+    var c = window.DAMOYO_PEOPLE_COST(o, o.people || 1);
     var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
     var short = function (s) { return s ? parseInt(s.slice(5, 7), 10) + '/' + parseInt(s.slice(8, 10), 10) : ''; };
     var row = function (icon, label, amount, note) {
@@ -354,14 +474,23 @@ window.DAMOYO_RECEIPT = {
         (note ? '<span class="rr-note">' + note + '</span>' : '') +
         '</span><b>' + won(amount) + '</b></div>';
     };
+    var carUnit = c.kind === 'vehicle' ? (' · ' + c.cars + '대') : '';
+    var carBasis = c.kind === 'vehicle'
+      ? (c.people <= 4 ? '렌터카 4인 이하 1대' : '렌터카 4인 1대(' + c.cars + '대)')
+      : '대중교통 인원수×운임';
+    var flightNote = '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '');
+    var hotelNote = o.hotelNote || '';
+    var carNote = o.carNote || '';
     el.innerHTML =
       '<div class="receipt-head">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + short(o.outD) + '~' + short(o.inD) +
-      ' (' + c.nights + '박 ' + c.days + '일)</div>' +
-      row('✈️', '왕복 항공권', o.flight, o.flightNote || '실검증 최저가') +
-      row('🏨', '호텔 ' + c.nights + '박', c.hotelTotal, o.hotelNote || '') +
-      row('🚗', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일', c.carTotal, o.carNote || '') +
+      ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명</div>' +
+      row('✈️', '왕복 항공권 ×' + c.people, c.flightTotal, flightNote) +
+      row('🏨', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelNote) +
+      row(c.kind === 'vehicle' ? '🚗' : '🚌', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일' + carUnit, c.carTotal, carNote) +
       '<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">' + won(c.total) + '</span></div>' +
-      '<div class="receipt-foot">1인 기준 · ' + (o.totalNote || '') + '</div>';
+      '<div class="receipt-perperson"><span>1인당 예상 경비 <small>합계 ÷ ' + c.people + '명</small></span><b>' + won(c.perPerson) + '</b></div>' +
+      '<div class="receipt-foot">계산 기준: 성인 ' + c.people + '명 · 2인 1실(' + c.rooms + '객실) · ' + carBasis +
+      (o.totalNote ? ' · ' + o.totalNote : '') + '</div>';
     return c;
   }
 };

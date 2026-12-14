@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214h">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261214j">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -126,7 +126,19 @@
         <button class="btn" type="button" data-bundle="TPE|2027-01-12|2027-01-15">인천↔타이베이 1/12~15</button>
         <button class="btn" type="button" data-bundle="DAD|2027-02-23|2027-02-25">인천↔다낭 2/23~25</button>
       </div>
+      <div class="people-row">
+        <span class="people-label">👥 인원</span>
+        <div class="people-opts" id="bundle-people" role="group" aria-label="여행 인원 선택">
+          <button class="btn on" type="button" data-people="1" aria-pressed="true">1명</button>
+          <button class="btn" type="button" data-people="2" aria-pressed="false">2명</button>
+          <button class="btn" type="button" data-people="3" aria-pressed="false">3명</button>
+          <button class="btn" type="button" data-people="4" aria-pressed="false">4명</button>
+          <button class="btn" type="button" data-people="5" aria-pressed="false">5명</button>
+          <button class="btn" type="button" data-people="6" aria-pressed="false">6명</button>
+        </div>
+      </div>
       <div id="bundle-receipt" class="vibe-box receipt" style="font-family:'JetBrains Mono','Pretendard',sans-serif;"></div>
+      <button class="btn share-btn" type="button" id="bundle-share">📤 친구에게 이 견적 공유하기</button>
       <div class="booking-row">
         <a class="btn accent" id="bundle-link-air" href="https://kr.trip.com/flights/" target="_blank" rel="noopener" title="항공권 예매">✈️ 항공권</a>
         <a class="btn accent" id="bundle-link-hotel" href="https://www.booking.com" target="_blank" rel="noopener" title="호텔 최저가">🏨 호텔</a>
@@ -182,7 +194,7 @@
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
       </details>
-      <div class="fxcalc-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
+      <div class="fxcalc-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 인원을 고르면 항공은 인원수×1인가, 호텔은 2인 1실(객실수 올림), 렌터카는 4인 이하 1대(대중교통은 인원수×운임)로 다시 계산하고 1인당 = 총액 ÷ 인원으로 표시합니다. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
     </div>
     <!-- 도착지 동선 지도: 공항 → 렌터카·교통 → 추천 호텔 (검색기 도착 도시와 연동) -->
     <div class="finder-box map-card" id="route-map-card" style="border-color:var(--teal);">
@@ -2914,8 +2926,9 @@
   </footer>
 </div>
 
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214i"></script>
+<script src="assets/damoyo-data.js?v=20261214j"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -3551,6 +3564,8 @@
   const bundleBox = document.getElementById('bundle-box');
   const bundleQuick = document.getElementById('bundle-quick');
   const bundleReceipt = document.getElementById('bundle-receipt');
+  const bundlePeopleRow = document.getElementById('bundle-people');
+  const bundleShareBtn = document.getElementById('bundle-share');
   const bundleHotelCard = document.getElementById('bundle-hotel-card');
   const bundleHotelBody = document.getElementById('bundle-hotel-body');
   const bundleHotelSummary = document.getElementById('bundle-hotel-summary');
@@ -3567,42 +3582,59 @@
   }
   function bundleDays(outD, inD) { return bundleNights(outD, inD) + 1; }
 
+  // 영수증 인원 선택 — 항공은 인원수, 호텔은 2인 1실, 렌터카는 4인 1대, 대중교통은 인원수로 계산한다.
+  let bundlePeople = 1;
+  let bundleLast = null;     // 마지막 견적의 계산 입력(공유 문구에 그대로 씀)
+  let bundleLastKey = null;  // { code, outD, inD }
+
+  function bundleSetPeople(p) {
+    bundlePeople = Math.max(1, Math.min(10, Math.round(Number(p) || 1)));
+    if (bundlePeopleRow) {
+      bundlePeopleRow.querySelectorAll('[data-people]').forEach(b => {
+        const on = Number(b.dataset.people) === bundlePeople;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
+
+
   const priceAlert = document.getElementById('price-alert');
   const priceAlertTitle = document.getElementById('price-alert-title');
   const priceAlertSub = document.getElementById('price-alert-sub');
 
-  function renderBundle(code, outD, inD) {
+  function renderBundle(code, outD, inD, people) {
+    if (people !== undefined) bundleSetPeople(people);
     const d = BUNDLE[code];
     if (!d) {
+      bundleLast = null;
+      bundleLastKey = null;
       bundleReceipt.innerHTML = '이 노선은 3종 묶음 데이터를 아직 준비하지 못했어요. 위 🔍 최저가 비교하기 결과와 아래 예매 링크를 이용해 주세요.';
       bundleHotelCard.classList.add('hidden');
       if (priceAlert) priceAlert.classList.add('hidden');
+      if (bundleShareBtn) bundleShareBtn.classList.add('hidden');
       renderBundleGonggu(code);
       if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(code); } catch (e) {} }
       return;
     }
     if (priceAlert) priceAlert.classList.remove('hidden');
-    const nights = bundleNights(outD, inD);
-    const days = bundleDays(outD, inD);
-    const hotelTotal = d.hotel.perNight ? d.hotel.perNight * nights : 0;
-    const carTotal = d.car.perDay * days;
-    const total = d.flight + hotelTotal + carTotal;
-    const row = (icon, label, amount, note) =>
-      `<div class="receipt-row"><span class="rr-label">${icon} ${label}` +
-      (note ? `<span class="rr-note">${note}</span>` : '') +
-      `</span><b>${bundleWon(amount)}</b></div>`;
+    if (bundleShareBtn) bundleShareBtn.classList.remove('hidden');
 
-    bundleReceipt.innerHTML =
-      `<div class="receipt-head">🧾 ${d.dep} ↔ ${d.city} · ${bundleShort(outD)}~${bundleShort(inD)} (${nights}박 ${days}일)</div>` +
-      row('✈️', '왕복 항공권', d.flight, '실검증 최저가') +
-      row('🏨', `호텔 ${nights}박`, hotelTotal, d.hotel.priceNote) +
-      row('🚗', `${d.car.label} ${days}일`, carTotal, d.car.note) +
-      `<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">${bundleWon(total)}</span></div>` +
-      `<div class="receipt-foot">1인 기준 · ${d.flightNote}</div>`;
+    const opt = {
+      dep: d.dep, city: d.city, outD: outD, inD: inD,
+      flight: d.flight, flightNote: d.flightNote,
+      hotelPerNight: d.hotel.perNight, hotelNote: d.hotel.priceNote, hotelName: d.hotel.name,
+      carPerDay: d.car.perDay, carLabel: d.car.label, carNote: d.car.note, carKind: d.car.kind,
+      people: bundlePeople
+    };
+    const c = window.DAMOYO_RECEIPT.render(bundleReceipt, opt);
+    bundleLast = opt;
+    bundleLastKey = { code: code, outD: outD, inD: inD };
+    const nights = c.nights, days = c.days;
 
     if (priceAlert) {
       if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)}`;
-      if (priceAlertSub) priceAlertSub.textContent = `${bundleWon(d.flight)} · 떨어지면 카톡 알림`;
+      if (priceAlertSub) priceAlertSub.textContent = `${bundleWon(d.flight)} · 1인 기준 · 떨어지면 카톡 알림`;
       priceAlert.dataset.alertText = `다모여 가격알림 신청: ${d.dep}→${d.city} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
     }
 
@@ -3624,9 +3656,9 @@
     }
 
     bundleAir.href = d.airCodes
-      ? `https://kr.trip.com/flights/showfarefirst?dcity=${d.airCodes[0]}&acity=${d.airCodes[1]}&ddate=${outD}&rdate=${inD}&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW`
+      ? `https://kr.trip.com/flights/showfarefirst?dcity=${d.airCodes[0]}&acity=${d.airCodes[1]}&ddate=${outD}&rdate=${inD}&triptype=rt&class=y&quantity=${c.people}&locale=ko-KR&curr=KRW`
       : 'https://kr.trip.com/flights/';
-    bundleHotel.href = `https://www.booking.com/searchresults.ko.html?ss=${encodeURIComponent(d.cityEn)}&checkin=${outD}&checkout=${inD}&group_adults=1&no_rooms=1&selected_currency=KRW&order=price`;
+    bundleHotel.href = `https://www.booking.com/searchresults.ko.html?ss=${encodeURIComponent(d.cityEn)}&checkin=${outD}&checkout=${inD}&group_adults=${c.people}&no_rooms=${c.rooms}&selected_currency=KRW&order=price`;
     const isCarRoute = ['CJU', 'PUS', 'KWJ_CJU'].includes(code);
     bundleCar.href = isCarRoute ? 'https://www.rentalcars.com/' : 'https://www.klook.com/ko/';
     bundleCar.textContent = isCarRoute ? '🚗 렌터카' : '🎫 교통패스';
@@ -3655,6 +3687,17 @@
         renderBundle(code, outD, inD);
       });
     });
+    if (bundlePeopleRow) {
+      bundlePeopleRow.querySelectorAll('[data-people]').forEach(b => {
+        b.addEventListener('click', () => {
+          bundleSetPeople(b.dataset.people);
+          if (bundleLastKey) renderBundle(bundleLastKey.code, bundleLastKey.outD, bundleLastKey.inD);
+        });
+      });
+    }
+    if (bundleShareBtn) {
+      window.DAMOYO_MOUNT_SHARE(bundleShareBtn, () => (bundleLast ? Object.assign({}, bundleLast, { people: bundlePeople }) : null), copyGongguText);
+    }
     const arrSel = document.getElementById('f-arr');
     const outEl = document.getElementById('f-out');
     const inEl = document.getElementById('f-in');

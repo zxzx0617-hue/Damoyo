@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/damoyo.css?v=20261214h">
+<link rel="stylesheet" href="../assets/damoyo.css?v=20261214j">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script type="application/ld+json">
 [
@@ -116,9 +116,11 @@
       <span>🧾 올인원 3종 묶음 영수증 (항공+호텔+지하철)</span>
       <span style="font-size:11px;color:var(--teal);font-weight:700;">합계 예상</span>
     </div>
+    <div class="people-row" id="route-people"></div>
     <div id="route-receipt" class="vibe-box" style="font-family:'JetBrains Mono','Pretendard',sans-serif;">
       <noscript>자바스크립트를 켜면 영수증이 자동 계산됩니다. 항공 352,100원 + 호텔 72,651원×2박 + 지하철 1일권 6,739원×3일 = 517,619원(1인·2박3일).</noscript>
     </div>
+    <button class="btn share-btn" type="button" id="route-share">📤 친구에게 이 견적 공유하기</button>
     <div class="booking-row">
       <a class="btn accent" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&acity=kix&ddate=2027-02-23&rdate=2027-02-25&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">✈️ 항공권</a>
       <a class="btn accent" href="https://www.booking.com/searchresults.ko.html?ss=Osaka&checkin=2027-02-23&checkout=2027-02-25&group_adults=1&no_rooms=1&selected_currency=KRW&order=price" target="_blank" rel="noopener">🏨 호텔</a>
@@ -245,10 +247,10 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="../assets/damoyo-data.js?v=20261214i"></script>
+<script src="../assets/damoyo-data.js?v=20261214j"></script>
 <script>
 (function () {
-  var R = {"code": "KIX", "receipt": {"dep": "인천", "city": "오사카", "outD": "2027-02-23", "inD": "2027-02-25", "flight": 352100, "flightNote": "에어서울 직항 (2/23~25)", "hotelPerNight": 72651, "hotelNote": "트립닷컴 최저가 표시", "carPerDay": 6739, "carLabel": "오사카 지하철 1일권", "carNote": "¥820 환산", "totalNote": "항공 에어서울 직항 2/23~25, 호텔 소테츠 프레사 난바, 지하철 1일권 기준"}};
+  var R = {"code": "KIX", "receipt": {"dep": "인천", "city": "오사카", "outD": "2027-02-23", "inD": "2027-02-25", "flight": 352100, "flightNote": "에어서울 직항 (2/23~25)", "hotelPerNight": 72651, "hotelNote": "트립닷컴 최저가 표시", "carPerDay": 6739, "carLabel": "오사카 지하철 1일권", "carKind": "person", "carNote": "¥820 환산", "totalNote": "항공 에어서울 직항 2/23~25, 호텔 소테츠 프레사 난바, 지하철 1일권 기준"}};
 
   // 공구 신청: 상품명을 클립보드에 복사한 뒤 오픈채팅방을 연다 (첫 화면과 같은 방식).
   function copyText(t) {
@@ -271,10 +273,15 @@
     });
   });
 
-  // 3종 묶음 영수증 (첫 화면과 같은 계산 함수)
-  if (window.DAMOYO_RECEIPT) {
-    window.DAMOYO_RECEIPT.render(document.getElementById('route-receipt'), R.receipt);
-  }
+  // 3종 묶음 영수증 (첫 화면과 같은 계산 함수) + 인원 선택 + 견적 공유
+  (function () {
+    var receiptEl = document.getElementById('route-receipt');
+    if (!window.DAMOYO_RECEIPT || !receiptEl) return;
+    R.receipt.people = 1;
+    window.DAMOYO_RECEIPT.render(receiptEl, R.receipt);
+    window.DAMOYO_MOUNT_PEOPLE(document.getElementById('route-people'), receiptEl, R.receipt);
+    window.DAMOYO_MOUNT_SHARE(document.getElementById('route-share'), function () { return R.receipt; }, copyText);
+  })();
 
   // 가격 변동 카톡 알림 — 신청 문구(노선·날짜·현재가)를 복사한 뒤 오픈채팅방을 연다.
   (function () {
@@ -300,5 +307,6 @@
   }
 })();
 </script>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -4238,13 +4238,19 @@
         name = own || titleEl.textContent.trim();
       }
       name = name.replace(/^[\u{1F357}\u{1F35C}]\s*/u, '').trim();
+      // 방송·블루리본 같은 긴 꼬리표는 덜어 내고, 짧은 지점명 괄호는 남긴다.
+      name = name.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, m => (m.replace(/\s/g, '').length > 10 ? '' : m)).trim();
       const ratingEl = card.querySelector('.price-main');
       const subEl = card.querySelector('.price-sub');
       const menuEl = card.querySelector('.vibe-box');
+      // 평점이 있으면 ★배지 + 리뷰 수, 별점이 없으면 리뷰 수를 그대로 한 줄에 쓴다.
+      const rateRaw = ratingEl ? ratingEl.textContent.trim() : '';
+      const hasStar = rateRaw.indexOf('★') >= 0;
+      const subFirst = subEl ? (subEl.textContent.split(' · ')[0] || '').trim() : '';
       items.push({
         name: name,
-        rating: ratingEl ? ratingEl.textContent.replace('★', '').trim() : '',
-        sub: subEl ? (subEl.textContent.split(' · ')[0] || '').trim() : '',
+        rating: hasStar ? rateRaw.replace('★', '').trim() : '',
+        sub: hasStar ? subFirst : (rateRaw || subFirst),
         menu: menuEl ? menuEl.textContent.replace(/^[^\n:：]*[:：]\s*/, '').trim() : ''
       });
     });

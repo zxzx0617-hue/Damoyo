@@ -1006,8 +1006,8 @@
     <!-- ALL-IN-ONE BUNDLE RECEIPT (항공+호텔+렌터카·교통) -->
     <div class="finder-box" id="bundle-box" style="border-color:var(--teal);">
       <div class="finder-title">
-        <span>🧾 올인원 3종 묶음 영수증 (항공+호텔+렌터카·교통)</span>
-        <span style="font-size:11px;color:var(--teal);font-weight:700;">일정별 예상 합계</span>
+        <span>🧾 올인원 3종 영수증</span>
+        <span style="font-size:11px;color:var(--teal);font-weight:700;">항공+호텔+차 · 예상 합계</span>
       </div>
       <div class="fxcalc-quick" id="bundle-quick" style="margin:0 0 10px;">
         <button class="btn" type="button" data-bundle="CJU|2027-01-19|2027-01-21">청주↔제주 1/19~21</button>
@@ -1047,7 +1047,7 @@
         <span class="ab-body">
           <span class="ab-title">최저가 떨어지면 카톡 알림</span>
           <span class="ab-sub" id="price-alert-sub">이 일정 가격이 떨어지면 카톡으로 알려 드려요</span>
-          <span class="ab-hint">위 문구를 길게 눌러 복사 → 알림 신청 → 카톡방에 붙여넣기</span>
+          <span class="ab-hint">문구 길게 눌러 복사 → 카톡방에 붙여넣기</span>
         </span>
         <a class="ab-go" id="price-alert" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer">알림 신청</a>
       </div>
@@ -1059,7 +1059,7 @@
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
       </details>
-      <div class="fxcalc-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
+      <div class="fxcalc-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수의 예상치예요. 결제 금액은 예약 화면이 기준입니다.</div>
     </div>
     <details class="fold" id="trend-fold">
       <summary>
@@ -4597,7 +4597,7 @@
 
     if (priceAlert && priceAlertSub) {
       priceAlert.closest('.alert-bar').classList.remove('hidden');
-      priceAlertSub.textContent = `가격알림: ${d.dep}→${d.city} ${bundleShort(outD)}~${bundleShort(inD)} · ${bundleWon(d.flight)} (1인) · 떨어지면 카톡 알림`;
+      priceAlertSub.textContent = `가격알림: ${d.dep}→${d.city} ${bundleShort(outD)}~${bundleShort(inD)} · ${bundleWon(d.flight)} · 떨어지면 카톡`;
     }
 
     if (d.hotel.pos.length || d.hotel.neg.length) {

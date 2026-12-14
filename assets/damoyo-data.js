@@ -141,18 +141,29 @@ window.DAMOYO_MAP = (function () {
     return 2 * R * Math.asin(Math.sqrt(h));
   }
 
-  // 직선거리 기준 예상 시간(도보 13분/km, 차·철도 36km/h). 실제 노선·환승에 따라 달라집니다.
-  function legInfo(a, b) {
+  // 직선거리 기준 예상 시간 — 실제 도로·노선에 따라 더 길어집니다.
+  //   도보(직선 1.2km 이내): 13분/km · 차: 직선거리×1.35(도로 우회) ÷ 25km/h · 철도·공항철도: 직선거리 ÷ 55km/h
+  function legInfo(a, b, mode) {
     var m = meter(a, b);
     var km = m / 1000;
     var walk = km <= 1.2;
-    var min = walk ? Math.max(3, Math.round(km * 13)) : Math.max(5, Math.round(m / 600));
+    var min, how;
+    if (walk) {
+      how = '도보';
+      min = Math.max(3, Math.round(km * 13));
+    } else if (mode === 'transit') {
+      how = '철도·공항철도';
+      min = Math.max(8, Math.round(km / 55 * 60));
+    } else {
+      how = '차';
+      min = Math.max(6, Math.round(km * 1.35 / 25 * 60));
+    }
     return {
       km: km,
       walk: walk,
       min: min,
       text: '직선 ' + (km < 1 ? (Math.round(km * 1000) + 'm') : km.toFixed(1) + 'km') +
-            ' · ' + (walk ? '도보' : '차·철도') + ' 약 ' + min + '분(예상)'
+            ' · ' + how + ' 약 ' + min + '분(예상)'
     };
   }
 
@@ -251,7 +262,7 @@ window.DAMOYO_MAP = (function () {
       var rows = [];
       for (var i = 1; i < data.pins.length; i++) {
         var a = data.pins[i - 1], b = data.pins[i];
-        var info = legInfo(a, b);
+        var info = legInfo(a, b, data.mode);
         rows.push(
           '<div class="map-leg"><span class="map-leg-name">' + a.icon + ' ' + a.label + ' → ' + b.icon + ' ' + b.label + '</span>' +
           '<span class="map-leg-meta">' + info.text + '</span></div>'

@@ -123,7 +123,7 @@ window.DAMOYO_MAP = (function () {
       airport: { label: '다낭국제공항', lat: 16.04258, lng: 108.19716, note: '국제선 터미널' },
       hub: null,
       hubNote: '다낭은 시내 철도·지하철이 없어 공항에서 호텔까지 그랩·택시로 바로 갑니다. 중간 환승 거점이 없어 지도에는 공항과 호텔만 찍었습니다.',
-      hotel: { lat: 16.05457, lng: 108.24039, note: '192 Nguyễn Văn Thoại (주소 기준 지점)' },
+      hotel: { label: '코코리코 다낭 비치 호텔', lat: 16.05457, lng: 108.24039, note: '192 Nguyễn Văn Thoại (주소 기준 지점)' },
       mode: 'driving'
     }
   };
@@ -173,7 +173,7 @@ window.DAMOYO_MAP = (function () {
     var pts = [];
     pts.push({ kind: 'airport', icon: '✈️', label: r.airport.label, lat: r.airport.lat, lng: r.airport.lng, note: r.airport.note });
     if (r.hub) pts.push({ kind: 'hub', icon: '🚗', label: r.hub.label, lat: r.hub.lat, lng: r.hub.lng, note: r.hub.note });
-    if (r.hotel) pts.push({ kind: 'hotel', icon: '🏨', label: bundleName(code) || '추천 호텔', lat: r.hotel.lat, lng: r.hotel.lng, note: r.hotel.note });
+    if (r.hotel) pts.push({ kind: 'hotel', icon: '🏨', label: r.hotel.label || bundleName(code) || '추천 호텔', lat: r.hotel.lat, lng: r.hotel.lng, note: r.hotel.note });
     return { route: r.route, pins: pts, mode: r.mode, hubNote: r.hubNote || '' };
   }
 

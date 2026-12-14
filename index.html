@@ -388,6 +388,11 @@
     color: var(--teal);
     border-color: var(--teal);
   }
+  .gonggu-hint {
+    font-size: 11px;
+    color: var(--muted);
+    align-self: center;
+  }
 
   /* Selectable Coupon Code (no clipboard API) */
   .code-box {
@@ -3012,7 +3017,8 @@
         <h2 class="card-title">🧳 방수 투명·네오프렌 항공커버 (캐리어 커버)</h2>
         <div class="card-meta">위탁수하물 스크래치·비·오염 방지용 기내/수하물 사이즈별 항공커버. 인원 모이면 운영진이 직접 업체 컨택해 특가 공구 오픈!</div>
         <div class="btn-row">
-          <button class="btn accent" type="button" data-gonggu="cover" data-base="18">공구 참여 신청</button>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">💬 카톡 오픈채팅으로 신청</a>
+          <span class="gonggu-hint">상품명만 말씀해 주세요</span>
         </div>
       </article>
 
@@ -3027,7 +3033,8 @@
         <h2 class="card-title">🧴 기내반입 올인원 세안세트 (1+1 목표)</h2>
         <div class="card-meta">100ml 이하 기내반입 규격 클렌징·치약칫솔·미니 로션 파우치 세트. LCC 위탁수하물 없이 떠날 때 필수템!</div>
         <div class="btn-row">
-          <button class="btn accent" type="button" data-gonggu="washkit" data-base="14">공구 참여 신청</button>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">💬 카톡 오픈채팅으로 신청</a>
+          <span class="gonggu-hint">상품명만 말씀해 주세요</span>
         </div>
       </article>
 
@@ -3042,7 +3049,8 @@
         <h2 class="card-title">🎒 초경량 압축 파우치 6종 &amp; 멀티어댑터 세트</h2>
         <div class="card-meta">부피 50% 줄이는 이중 지퍼 압축 파우치 + 110V/220V 겸용 GaN 고속충전 어댑터.</div>
         <div class="btn-row">
-          <button class="btn accent" type="button" data-gonggu="pouch" data-base="11">공구 참여 신청</button>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">💬 카톡 오픈채팅으로 신청</a>
+          <span class="gonggu-hint">상품명만 말씀해 주세요</span>
         </div>
       </article>
     </div>
@@ -3058,7 +3066,8 @@
       📧 <b style="color:var(--ink);user-select:text;">zxzx0617@naver.com</b>
     </div>
     <div class="btn-row">
-      <span style="font-size:11.5px;color:var(--muted);">위 이메일을 길게 눌러 복사하거나 메일 앱에서 보내주세요.</span>
+      <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">💬 카톡 오픈채팅으로 문의</a>
+      <span style="font-size:11.5px;color:var(--muted);">오픈채팅이 빠르고, 이메일은 길게 눌러 복사해 보내주세요.</span>
     </div>
   </div>
 
@@ -3573,26 +3582,7 @@
     });
   });
 
-  // Per-key localStorage for Gonggu toggles
-  document.querySelectorAll('[data-gonggu]').forEach(btn => {
-    const id = btn.dataset.gonggu;
-    const base = parseInt(btn.dataset.base, 10);
-    const key = 'gonggu_' + id;
-    const cntEl = document.getElementById('cnt-' + id);
-    function render() {
-      const joined = localStorage.getItem(key) === '1';
-      btn.textContent = joined ? '✓ 참여 신청됨 (취소)' : '공구 참여 신청';
-      btn.classList.toggle('joined', joined);
-      btn.classList.toggle('accent', !joined);
-      if (cntEl) cntEl.textContent = String(joined ? base + 1 : base);
-    }
-    btn.addEventListener('click', () => {
-      const next = localStorage.getItem(key) === '1' ? '0' : '1';
-      localStorage.setItem(key, next);
-      render();
-    });
-    render();
-  });
+  // 공구 신청은 카카오톡 오픈채팅방(https://open.kakao.com/o/snUKyo1i)에서 접수한다.
 
   // Per-key localStorage for Food Favorites
   document.querySelectorAll('[data-fav]').forEach(btn => {

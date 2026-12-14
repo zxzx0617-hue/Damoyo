@@ -120,6 +120,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .nav-tab .nt-short { display: none; }
+  @media (max-width: 470px) {
+    .nav-tab .nt-full { display: none; }
+    .nav-tab .nt-short { display: inline; }
+  }
   .nav-tab.active {
     background: var(--ink);
     color: var(--bg);
@@ -669,7 +674,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 8px;
   }
+  .finder-title > span:last-child { white-space: nowrap; }
   .finder-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

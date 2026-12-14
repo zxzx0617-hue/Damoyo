@@ -38,7 +38,7 @@
 
 
   <nav class="nav-tabs" role="tablist">
-    <button class="nav-tab active" data-tab="travel">✈️ 항공·숙소·차</button>
+    <button class="nav-tab active" data-tab="travel"><span class="nt-full">✈️ 항공·숙소·차</span><span class="nt-short">✈️ 항공·숙소</span></button>
     <button class="nav-tab" data-tab="deals">🔥 핫딜·공구</button>
     <button class="nav-tab" data-tab="fx">💱 환율·환전</button>
     <button class="nav-tab" data-tab="food">🍜 맛집</button>
@@ -171,13 +171,13 @@
             <span class="gg-go">신청 →</span>
           </a>
         </div>
-        <div class="gg-hint">카드를 누르면 신청 문구가 복사되고 오픈채팅이 열려요 · 15% 절감 목표 선착순</div>
+        <div class="gg-hint">카드를 누르면 신청 문구가 복사되고 오픈채팅이 열려요</div>
       </div>
       <details id="bundle-hotel-card" class="hotel-card">
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
       </details>
-      <div class="fxcalc-note">영수증 = 실검증 항공 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 예상(1일 기준)×일수. 호텔·렌터카 금액은 조회 시점·객실·차종에 따라 달라지는 예상치이며, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 평점·요약입니다.</div>
+      <div class="fxcalc-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
     </div>
     <!-- 도착지 동선 지도: 공항 → 렌터카·교통 → 추천 호텔 (검색기 도착 도시와 연동) -->
     <div class="finder-box map-card" id="route-map-card" style="border-color:var(--teal);">
@@ -3505,8 +3505,8 @@
       `<div class="receipt-foot">1인 기준 · ${d.flightNote}</div>`;
 
     if (priceAlert) {
-      if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)} · 현재 ${bundleWon(d.flight)} — 떨어지면 카톡 알림`;
-      if (priceAlertSub) priceAlertSub.textContent = '누르면 신청 문구가 복사되고 카톡방이 열려요';
+      if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)} · ${bundleWon(d.flight)}`;
+      if (priceAlertSub) priceAlertSub.textContent = '가격이 떨어지면 카톡 알림 · 누르면 문구가 복사돼요';
       priceAlert.dataset.alertText = `다모여 가격알림 신청: ${d.dep}→${d.city} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
     }
 

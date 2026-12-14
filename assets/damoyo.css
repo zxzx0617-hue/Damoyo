@@ -1099,3 +1099,19 @@
 .hotel-card.subfold > summary::-webkit-details-marker { display: none; }
 .fold > summary::marker,
 .hotel-card.subfold > summary::marker { content: ''; }
+
+/* 호텔 리뷰 접이식: 직접 그린 화살표 + 열림 회전 */
+.hotel-card.subfold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hotel-card.subfold > summary::after {
+  content: '▾';
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.hotel-card.subfold[open] > summary::after { transform: rotate(180deg); }

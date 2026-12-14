@@ -4239,7 +4239,7 @@
       }
       name = name.replace(/^[\u{1F357}\u{1F35C}]\s*/u, '').trim();
       // 방송·블루리본 같은 긴 꼬리표는 덜어 내고, 짧은 지점명 괄호는 남긴다.
-      name = name.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, m => (m.replace(/\s/g, '').length > 10 ? '' : m)).trim();
+      name = name.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, m => (m.replace(/\s/g, '').length > 12 ? '' : m)).trim();
       const ratingEl = card.querySelector('.price-main');
       const subEl = card.querySelector('.price-sub');
       const menuEl = card.querySelector('.vibe-box');

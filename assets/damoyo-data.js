@@ -55,6 +55,19 @@ window.DAMOYO_BUNDLE = {
         neg: ['항목별 점수 중 시설이 8.1로 가장 낮음(직원·가성비 8.8)', '리셉션이 8층 건물의 7층 — 체크인 때 엘리베이터로 올라가야 함', '시내 중심(드래곤브리지 2.8km·한시장 3km)까지는 차로 이동해야 함'] },
       car: { perDay: 15000, label: '공항·시내 그랩·택시(예상)', note: '예상 · 조회값 아님' }
     },
+    KWJ_CJU: {
+      city: '제주', cityEn: 'Jeju', dep: '광주', flight: 63200, flightNote: '광주→제주 제주항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'cju'],
+      hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
+        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
+        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
+      car: { perDay: 22250, label: '렌터카 경차(24시간)', note: '2026-12-14 조회' }
+    },
+    KWJ_GMP: {
+      city: '서울·김포', cityEn: 'Seoul', dep: '광주', flight: 108700, flightNote: '광주→김포 대한항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'gmp'],
+      hotel: { name: '부띠크 호텔 SB 여의도', perNight: 55747, priceNote: '2박 111,494원 실검증(부킹닷컴 3성)', rating: '7.0', count: '581', subs: '여의도 · 3성 · 김포공항에서 지하철 20분',
+        pos: [], neg: [] },
+      car: { perDay: 5500, label: '서울 지하철·버스(1일)', note: '교통카드 기준' }
+    },
     TPE: {
       city: '타이베이', cityEn: 'Taipei', dep: '인천', flight: 511905, flightNote: '인천→타오위안 스쿳항공 직항(2027-01-12~15)',
       hotel: { name: '워커 호텔 젱이 / 요크 호텔', perNight: 35437, priceNote: '3박 106,311원 실검증', rating: '', count: '', subs: '시먼·타이베이역 인근',
@@ -124,6 +137,14 @@ window.DAMOYO_MAP = (function () {
       hubNote: '',
       hotel: { lat: 33.59348, lng: 130.40562, note: '나카스 5-1-1 (주소 기준 지점)' },
       mode: 'transit'
+    },
+    KWJ_CJU: {
+      route: '광주 ↔ 제주',
+      airport: { label: '제주국제공항', lat: 33.50707, lng: 126.49164, note: '여객터미널' },
+      hub: null,
+      hubNote: '렌터카는 공항 셔틀(약 5분)로 렌터카하우스에서 받습니다. 렌터카하우스 정확한 좌표는 확인하지 못해 지도에는 찍지 않았습니다.',
+      hotel: { lat: 33.4859, lng: 126.4882, note: '제주시 노연로 56 (주소 기준 지점)' },
+      mode: 'driving'
     },
     DAD: {
       route: '인천 ↔ 다낭',

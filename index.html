@@ -50,7 +50,8 @@
       <strong>💡 연계 할인 &amp; 최저가 체크 포인트</strong>
       • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
       • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
-      • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!
+      • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!<br>
+      • 광주(KWJ) 출발: 제주 <b>63,200원</b>·김포 <b>108,700원</b>(2027-01-19~21 왕복 실검증) — 광주는 국내선이 이 2개 노선뿐!
     </div>
 
     <div class="finder-box">
@@ -63,6 +64,7 @@
           <label for="f-dep">출발 공항</label>
           <select id="f-dep">
             <option value="CJJ|청주">청주 (CJJ)</option>
+            <option value="KWJ|광주">광주 (KWJ)</option>
             <option value="PUS|김해/부산">김해/부산 (PUS)</option>
             <option value="SEL|인천·김포">인천·김포 (SEL)</option>
           </select>
@@ -71,6 +73,7 @@
           <label for="f-arr">도착 도시</label>
           <select id="f-arr">
             <option value="CJU|제주">제주 (CJU)</option>
+            <option value="GMP|서울·김포">서울·김포 (GMP)</option>
             <option value="FUK|후쿠오카">후쿠오카 (FUK)</option>
             <option value="TYO|도쿄">도쿄 (TYO)</option>
             <option value="KIX|오사카">오사카 (KIX)</option>
@@ -114,6 +117,8 @@
       </div>
       <div class="fxcalc-quick" id="bundle-quick" style="margin:0 0 10px;">
         <button class="btn" type="button" data-bundle="CJU|2027-01-19|2027-01-21">청주↔제주 1/19~21</button>
+        <button class="btn" type="button" data-bundle="KWJ_CJU|2027-01-19|2027-01-21">광주↔제주 1/19~21</button>
+        <button class="btn" type="button" data-bundle="KWJ_GMP|2027-01-19|2027-01-21">광주↔김포 1/19~21</button>
         <button class="btn" type="button" data-bundle="PUS|2027-01-13|2027-01-15">김포↔부산 1/13~15</button>
         <button class="btn" type="button" data-bundle="KIX|2027-02-23|2027-02-25">청주↔오사카 2/23~25</button>
         <button class="btn" type="button" data-bundle="TYO|2027-03-19|2027-03-21">인천↔도쿄 3/19~21</button>
@@ -273,13 +278,14 @@
         <text x="291" y="199" font-size="9.5" font-weight="700" fill="#d94826">43.3만 (2%↓)</text>
       </svg>
       <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;">
-        💡 평균은 2027년 1~3월 5개 날짜창(설 연휴 2/6~9 포함)의 실검증 가격 평균이에요. 제주는 1/19~21이 6.6만으로 가장 싸고, 후쿠오카는 1/9·2/6 출발편이 매진이라 살 수 있는 3개 창 평균(44.1만)으로 계산했어요.
+        💡 평균은 2027년 1~3월 5개 날짜창(설 연휴 2/6~9 포함)의 실검증 가격 평균이에요. 제주는 1/19~21이 6.6만으로 가장 싸고, 후쿠오카는 1/9·2/6 출발편이 매진이라 살 수 있는 3개 창 평균(44.1만)으로 계산했어요.<br>
+        ✈️ 광주(KWJ) 출발은 같은 5개 날짜창 평균이 제주 11.6만·김포 14.6만원이에요. 김포는 대한항공 단독(하루 2편)이라 설 연휴에 22.9만원까지 올라요.
       </div>
     </div>
 
     <div class="chips" id="travel-chips">
-      <button class="chip active" data-filter="all">전체 (15)</button>
-      <button class="chip" data-filter="dom">국내 (4)</button>
+      <button class="chip active" data-filter="all">전체 (17)</button>
+      <button class="chip" data-filter="dom">국내 (6)</button>
       <button class="chip" data-filter="jp">일본 (7)</button>
       <button class="chip" data-filter="cn">중국·대만 (4)</button>
       <button class="chip" data-filter="car">🚗 렌터카 모아보기</button>
@@ -320,6 +326,80 @@
         <div class="btn-row">
           <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
           <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20CJU%20on%202027-01-19%20through%202027-01-21&curr=KRW&hl=ko" target="_blank" rel="noopener">구글 항공권</a>
+        </div>
+      </article>
+
+      <!-- DOM: GWANGJU → JEJU · 2027 1~3월 실검증 -->
+      <article class="card" data-region="dom" data-dep="KWJ" data-arr="CJU" data-out="2027-01-19" data-in="2027-01-21">
+        <div class="card-top">
+          <div class="route-row">
+            <span class="tag dom">국내</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
+            <span class="tag">광주 KWJ → 제주 CJU</span>
+          </div>
+          <div class="price-box">
+            <div class="price-main">63,200원</div>
+            <div class="price-sub">왕복 총액 · 세금 포함</div>
+          </div>
+        </div>
+        <h2 class="card-title">제주 2박 3일 · 광주 제주항공 직항(55분)</h2>
+        <div class="card-meta">2027/01/19(화) 18:15 출발 ~ 01/21(목) · 5개 날짜창 중 최저 (설 연휴 2/6~9는 206,200원)</div>
+        <div class="bundle">
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🏨 제주 숙소 최저가 (3~5성)</strong>
+              <span>1/19~21 · 부킹닷컴 가격순 정렬</span>
+            </div>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%A0%9C%EC%A3%BC&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4%3Bclass%3D5&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
+          </div>
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🚗 제주공항 렌터카 최저가</strong>
+              <span>1/19~21 일정 비교 바로가기</span>
+            </div>
+            <a class="btn" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">렌터카</a>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=kwj&acity=cju&ddate=2027-01-19&rdate=2027-01-21&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">트립닷컴 예매</a>
+        </div>
+      </article>
+
+      <!-- DOM: GWANGJU → GIMPO -->
+      <article class="card" data-region="dom" data-dep="KWJ" data-arr="GMP" data-out="2027-01-19" data-in="2027-01-21">
+        <div class="card-top">
+          <div class="route-row">
+            <span class="tag dom">국내</span>
+            <span class="tag verified">✅ 1~3월 실검증</span>
+            <span class="tag">광주 KWJ → 김포 GMP</span>
+          </div>
+          <div class="price-box">
+            <div class="price-main">108,700원</div>
+            <div class="price-sub">왕복 총액 · 위탁 20kg 포함</div>
+          </div>
+        </div>
+        <h2 class="card-title">서울 2박 3일 · 광주 대한항공 직항(1시간)</h2>
+        <div class="card-meta">2027/01/19(화) 10:45 출발 ~ 01/21(목) · 17:20편도 같은 값(108,700원) · 설 연휴는 228,800원</div>
+        <div class="bundle">
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🏨 부띠크 호텔 SB 여의도 (★3 · 7.0)</strong>
+              <span>2박 111,494원 실검증 (부킹닷컴, 세금 포함)</span>
+            </div>
+            <a class="btn" href="https://www.booking.com/searchresults.ko.html?ss=%EC%84%9C%EC%9A%B8&checkin=2027-01-19&checkout=2027-01-21&group_adults=1&no_rooms=1&nflt=class%3D3%3Bclass%3D4&order=price&selected_currency=KRW" target="_blank" rel="noopener">호텔</a>
+          </div>
+          <div class="bundle-item">
+            <div class="bundle-item-info">
+              <strong>🚇 김포공항 → 서울 도심</strong>
+              <span>지하철 5·9호선 · 교통카드 1일 5,500원</span>
+            </div>
+            <a class="btn" href="https://www.klook.com/ko/" target="_blank" rel="noopener">교통패스</a>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-compare>이 일정으로 예매·비교하기 ↑</button>
+          <a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=kwj&acity=gmp&ddate=2027-01-19&rdate=2027-01-21&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">트립닷컴 예매</a>
         </div>
       </article>
 
@@ -2951,7 +3031,9 @@
     TAO: { name: '칭다오', low: '198,000원대', avg: '26만원대', tip: '청주·인천 모두 비행 1시간 반 내외로 가성비가 좋아요.' },
     TPE: { name: '타이베이', low: '320,000원대', avg: '39만원대', tip: '타오위안(TPE) LCC 특가 비교 추천.' },
     BKK: { name: '방콕', low: '380,000원대', avg: '48만원대', tip: '직항 외 경유 특가도 같이 뜨니 스카이스캐너 교차 확인 권장.' },
-    DAD: { name: '다낭', low: '310,000원대', avg: '41만원대', tip: '야간 출발·새벽 도착 일정이 가장 저렴해요.' }
+    DAD: { name: '다낭', low: '310,000원대', avg: '41만원대', tip: '야간 출발·새벽 도착 일정이 가장 저렴해요.' },
+    'KWJ-CJU': { name: '제주(광주 출발)', low: '63,200원(1/19~21 광주 제주항공)', avg: '1~3월 5창 평균 11.6만원', tip: '광주 출발은 제주 노선이 김포행보다 훨씬 싸요. 제주항공·진에어·트리니티·대한항공이 하루 16편 띄웁니다.' },
+    'KWJ-GMP': { name: '서울·김포(광주 출발)', low: '108,700원(1/19~21 광주 대한항공)', avg: '1~3월 5창 평균 14.6만원', tip: '광주→김포는 대한항공 하루 2편(10:45·17:20)뿐이에요. 아시아나 2편은 구글·트립닷컴에 요금이 안 떠 확인하지 못했어요.' }
   };
 
   const fDep = document.getElementById('f-dep');
@@ -3019,7 +3101,7 @@
 
   /* ==== 2027년 1~3월 5개 날짜창 실검증 매트릭스 (naver_research/flight_dates_matrix.json) ==== */
   const MX_META = {
-    collected: '2026-12-13~14 KST (12-14 09:05 청주→제주·서울→도쿄·서울→상하이 재확인)',
+    collected: '2026-12-13~14 KST (12-14 09:05 청주→제주·서울→도쿄·서울→상하이 재확인, 12-14 16:29 광주→제주·광주→김포 트립닷컴 실검색)',
     basis: '성인 1인 이코노미 왕복 총액(세금·수수료 포함)'
   };
   const MX_WINDOWS = [
@@ -3065,6 +3147,20 @@
       W3: {p:563700, lo:310800, a:"중국남방항공", t:"ICN 21:00→PVG 22:25", n:"설 연휴. 직항 최저 남방 563,700(12:35편 657,500, 대한항공 665,900). 경유 최저 산둥 310,800(17시간20분)"},
       W4: {p:364400, lo:310800, a:"스프링항공", t:"ICN 17:40→PVG 18:55", n:"직항 최저 스프링 364,400(남방 21:00 400,900, 대한항공 410,900). 경유 최저 산둥 310,800(6시간5분)"},
       W5: {p:364266, lo:306500, a:"스프링항공", t:"ICN 17:40→PVG 18:55", n:"3월 봄 주말. 직항 최저 스프링 364,266(남방 400,900, 대한항공 420,900). 경유 최저 산둥 306,500(6시간45분)"}
+    } },
+    { dep: 'KWJ', arr: 'CJU', label: "광주 → 제주", cells: {
+      W1: {p:70100, a:"진에어", t:"KWJ 20:05→CJU 21:05", n:"광주 출발. 제주항공 18:15 72,600 / 대한항공 18:40 75,300"},
+      W2: {p:63200, a:"제주항공", t:"KWJ 18:15→CJU 19:10", n:"5개 날짜창 중 최저. 진에어 20:05 65,700 / 트리니티 16:35 70,200 / 대한항공 18:40 70,500"},
+      W3: {p:206200, a:"진에어", t:"KWJ 20:05→CJU 21:05", n:"설 연휴. 제주항공 18:15 208,000 / 대한항공 18:40 214,900 (트리니티는 이 날짜 미운항)"},
+      W4: {p:71400, a:"제주항공", t:"KWJ 18:15→CJU 19:10", n:"진에어 20:05 71,600 / 트리니티 16:35 84,000 / 대한항공 91,800"},
+      W5: {p:169100, a:"진에어", t:"KWJ 14:30→CJU 15:25", n:"3월 봄 주말. 트리니티 09:00·12:10·15:30·16:35 190,500 / 대한항공 14:30 191,400 / 제주항공 192,100"}
+    } },
+    { dep: 'KWJ', arr: 'GMP', label: "광주 → 김포", cells: {
+      W1: {p:125000, a:"대한항공", t:"KWJ 10:45→GMP 11:45", n:"잔여 9석 미만. 17:20편 128,000"},
+      W2: {p:108700, a:"대한항공", t:"KWJ 10:45→GMP 11:45", n:"17:20편도 동일가. 위탁 수하물 20kg 포함"},
+      W3: {p:228800, a:"대한항공", t:"KWJ 10:45→GMP 11:45", n:"설 연휴. 두 편 모두 228,800"},
+      W4: {p:132900, a:"대한항공", t:"KWJ 10:45→GMP 11:45", n:"두 편 모두 132,900"},
+      W5: {p:133600, a:"대한항공", t:"KWJ 10:45→GMP 11:45", n:"3월 봄 주말. 17:20편 172,600"}
     } }
   ];
   const fLinkGoogle = document.getElementById('f-link-google');
@@ -3119,7 +3215,7 @@
   function renderMatrix(sel) {
     if (!fMatrixMain) return;
     const route = findMxRoute(sel.depCode, sel.arrCode);
-    const info = ROUTE_BENCHMARK[sel.arrCode] || { low: '조회 필요', avg: '-', tip: '' };
+    const info = ROUTE_BENCHMARK[sel.depCode + '-' + sel.arrCode] || ROUTE_BENCHMARK[sel.arrCode] || { low: '조회 필요', avg: '-', tip: '' };
     const near = nearestWindowIdx(sel.outD);
     const win = MX_WINDOWS[near.idx];
     let html = '';
@@ -3527,11 +3623,14 @@
       bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${d.hotel.name}</b><span>${d.hotel.subs}</span><span>리뷰 요약은 준비 중입니다. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
     }
 
-    bundleAir.href = 'https://kr.trip.com/flights/';
+    bundleAir.href = d.airCodes
+      ? `https://kr.trip.com/flights/showfarefirst?dcity=${d.airCodes[0]}&acity=${d.airCodes[1]}&ddate=${outD}&rdate=${inD}&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW`
+      : 'https://kr.trip.com/flights/';
     bundleHotel.href = `https://www.booking.com/searchresults.ko.html?ss=${encodeURIComponent(d.cityEn)}&checkin=${outD}&checkout=${inD}&group_adults=1&no_rooms=1&selected_currency=KRW&order=price`;
-    bundleCar.href = (code === 'CJU' || code === 'PUS') ? 'https://www.rentalcars.com/' : 'https://www.klook.com/ko/';
-    bundleCar.textContent = (code === 'CJU' || code === 'PUS') ? '🚗 렌터카' : '🎫 교통패스';
-    bundleCar.title = (code === 'CJU' || code === 'PUS') ? '렌터카 최저가 보기' : '교통패스·투어 보기';
+    const isCarRoute = ['CJU', 'PUS', 'KWJ_CJU'].includes(code);
+    bundleCar.href = isCarRoute ? 'https://www.rentalcars.com/' : 'https://www.klook.com/ko/';
+    bundleCar.textContent = isCarRoute ? '🚗 렌터카' : '🎫 교통패스';
+    bundleCar.title = isCarRoute ? '렌터카 최저가 보기' : '교통패스·투어 보기';
     renderBundleGonggu(code);
     if (window.DAMOYO_MAP) {
       try { window.DAMOYO_MAP.render(code); } catch (e) { console.warn('map', e); }
@@ -3541,7 +3640,7 @@
   function renderBundleGonggu(code) {
     const box = document.getElementById('bundle-gonggu');
     if (!box) return;
-    const overseas = !['CJU', 'PUS', 'RSU', 'USN'].includes(code);
+    const overseas = !['CJU', 'PUS', 'RSU', 'USN'].includes(code.split('_').pop());
     box.querySelectorAll('.bundle-gonggu-set').forEach(el => {
       const show = el.dataset.set === (overseas ? 'overseas' : 'domestic');
       el.hidden = !show;
@@ -3562,7 +3661,11 @@
     const cmp = document.getElementById('f-compare-btn');
     function bundleFromFinder() {
       if (!arrSel) return;
-      const code = (arrSel.value || '').split('|')[0];
+      const arrCode0 = (arrSel.value || '').split('|')[0];
+      const depSel = document.getElementById('f-dep');
+      const depCode0 = ((depSel && depSel.value) || '').split('|')[0];
+      // 출발지별 묶음 데이터(광주 출발 KWJ_CJU·KWJ_GMP)가 있으면 그걸 쓴다.
+      const code = BUNDLE[depCode0 + '_' + arrCode0] ? depCode0 + '_' + arrCode0 : arrCode0;
       const outD = (outEl && outEl.value) || '2027-01-19';
       let inD = (inEl && inEl.value) || '2027-01-21';
       if (inD <= outD) inD = outD;
@@ -3571,7 +3674,7 @@
     if (cmp) cmp.addEventListener('click', bundleFromFinder);
     if (arrSel) {
       bundleFromFinder();
-      ['f-arr', 'f-out', 'f-in'].forEach(id => {
+      ['f-arr', 'f-out', 'f-in', 'f-dep'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', bundleFromFinder);
       });

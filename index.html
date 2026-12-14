@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214p">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261214q">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -3403,7 +3403,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214p"></script>
+<script src="assets/damoyo-data.js?v=20261214q"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4222,6 +4222,8 @@
   /* ✨ 원스톱 여행팩 — 도착 도시 기준으로 환전·맛집·공구·꿀팁을 한 카드에 다시 그립니다.
      맛집은 맛집 탭에 실제 등록된 카드에서 읽고(도시 추가하면 같이 늘어나요), 환율은 환전 계산기의 오늘 고시를 씁니다. */
   const PACK = window.DAMOYO_PACK || {};
+  // 데이터에 ggSet 이 없어도(옛 캐시·미니앱 사본) 지역으로 공구 세트를 고른다.
+  const GG_SET = { '일본': 'jp', '중국': 'cn', '대만': 'tw', '베트남': 'sea', '태국': 'sea', '국내': 'kr' };
   const packEl = document.getElementById('trip-pack');
   let packCurrent = null;
   let packLocalKrw = 0;
@@ -4341,7 +4343,7 @@
     const ggBox = document.getElementById('pack-gonggu');
     if (ggBox) {
       ggBox.querySelectorAll('.pk-gg-set').forEach(el => {
-        const on = el.dataset.ggSet === (cfg.ggSet || 'kr');
+        const on = el.dataset.ggSet === (cfg.ggSet || GG_SET[cfg.region] || 'kr');
         el.hidden = !on;
         el.classList.toggle('hidden', !on);
       });

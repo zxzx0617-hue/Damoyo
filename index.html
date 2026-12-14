@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214m">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261214n">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -157,10 +157,44 @@
         </span>
         <span class="ab-go">알림 신청</span>
       </a>
-      <button class="row-link" type="button" id="bundle-gonggu-go">
-        <span>🔥 이 노선 맞춤 여행용품 공구 보기</span>
-        <span class="rl-go" aria-hidden="true">→</span>
-      </button>
+      <!-- ✨ 원스톱 여행팩 — 도착 도시를 바꾸면 이 카드가 그 도시 기준으로 바로 바뀝니다 -->
+      <section class="pack" id="trip-pack" aria-live="polite" aria-label="선택한 여행지 원스톱 여행팩">
+        <div class="pack-head">
+          <span class="pk-title">✨ <b id="pack-city">오사카</b> 원스톱 여행팩</span>
+          <span class="pack-flag" id="pack-flag">🇯🇵 일본</span>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">💱 현지 통화 · 권장 환전</span>
+            <button class="pb-link" type="button" id="pack-fx-go">환전 계산기 →</button>
+          </div>
+          <div id="pack-fx"></div>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">🍜 이 도시 대표 맛집</span>
+            <button class="pb-link" type="button" id="pack-food-go">맛집 탭에서 전체 보기 →</button>
+          </div>
+          <ul class="pack-food" id="pack-food"></ul>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">🎒 이 여행지 맞춤 공구템</span>
+            <button class="pb-link" type="button" id="pack-gonggu-all">공구 7종 전체 →</button>
+          </div>
+          <div class="pack-gonggu" id="pack-gonggu"></div>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head"><span class="pb-title">📱 현지 필수 꿀팁</span></div>
+          <ul class="pack-tips" id="pack-tips"></ul>
+        </div>
+
+        <div class="pack-foot" id="pack-total"></div>
+      </section>
       <details id="bundle-hotel-card" class="hotel-card subfold">
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
@@ -2286,8 +2320,8 @@
     <!-- OVERSEAS FOOD HIERARCHY (Google Rating Sorted, Major Cities First) -->
     <div id="food-overseas-panel" class="hidden">
       <div class="chips" id="ov-lvl1">
-        <button class="chip active" data-country="all">전체 (19)</button>
-        <button class="chip" data-country="일본">🇯🇵 일본 (9)</button>
+        <button class="chip active" data-country="all">전체 (22)</button>
+        <button class="chip" data-country="일본">🇯🇵 일본 (12)</button>
         <button class="chip" data-country="중국">🇨🇳 중국 (4)</button>
         <button class="chip" data-country="대만">🇹🇼 대만 (2)</button>
         <button class="chip" data-country="태국">🇹🇭 태국 (2)</button>
@@ -2397,6 +2431,29 @@
           </div>
         </article>
 
+        <!-- TOKYO ★4.6 · 2026-12-14 구글 평점 검증 추가 -->
+        <article class="card" data-country="일본" data-city="도쿄">
+          <img class="food-photo" src="img/overseas-tokyo-motamura.jpg" alt="규카츠 모토무라 신주쿠 남쪽출구점 매장 내부 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 도쿄</span>
+              <span class="tag">규카츠</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.6</div>
+              <div class="price-sub">구글 리뷰 7,560개</div>
+            </div>
+          </div>
+          <h2 class="card-title">규카츠 모토무라 신주쿠 남쪽출구점</h2>
+          <div class="card-meta">도쿄 신주쿠구 신주쿠 3-32-2 모토빌 B1F · 매일 11:00~22:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격대</b>: 규카츠 정식(규카츠·보리밥·토로로) · 구글 가격대 '보통' · 저녁엔 줄이 긴 편</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=10259173076433349501" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-o32">찜하기</button>
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">좋은 점·아쉬운 점 3+3 리뷰 요약은 순차 보강 중입니다(현재는 구글 평점·리뷰 수 기준).</div>
+        </article>
+
         <!-- OSAKA ★4.2 -->
         <article class="card" data-country="일본" data-city="오사카">
           <img class="food-photo" src="img/overseas-osaka-kiji.jpg" alt="오코노미야키 키지 우메다스카이빌딩점 음식 사진" loading="lazy">
@@ -2445,6 +2502,29 @@
           </div>
         </article>
 
+        <!-- OSAKA ★4.1 · 2026-12-14 구글 평점 검증 추가 -->
+        <article class="card" data-country="일본" data-city="오사카">
+          <img class="food-photo" src="img/overseas-osaka-daruma.jpg" alt="쿠시카츠 다루마 신세카이 총본점 가게 앞 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 오사카</span>
+              <span class="tag">쿠시카츠</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.1</div>
+              <div class="price-sub">구글 리뷰 2,216개</div>
+            </div>
+          </div>
+          <h2 class="card-title">쿠시카츠 다루마 신세카이 총본점</h2>
+          <div class="card-meta">오사카 니시나리구 에비스히가시 2-3-9 (신세카이) · 월~금 11:00~22:30, 토·일 10:30~22:30</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격대</b>: 쿠시카츠 모둠·단품 꼬치(구글 가격대 '저렴') · 공용 소스는 한 번만 찍는 규칙</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=17209588581346616951" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-o31">찜하기</button>
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">좋은 점·아쉬운 점 3+3 리뷰 요약은 순차 보강 중입니다(현재는 구글 평점·리뷰 수 기준).</div>
+        </article>
+
         <!-- FUKUOKA ★4.5 -->
         <article class="card" data-country="일본" data-city="후쿠오카">
           <img class="food-photo" src="img/overseas-fukuoka-oyama.jpg" alt="하카타 모츠나베 오오야마 본점 음식 사진" loading="lazy">
@@ -2491,6 +2571,29 @@
             <a class="btn primary" href="https://www.google.com/maps?cid=10946781410584731017">Google 지도</a>
             <button class="btn" type="button" data-fav="food-o3">찜하기</button>
           </div>
+        </article>
+
+        <!-- FUKUOKA ★4.3 · 2026-12-14 구글 평점 검증 추가 -->
+        <article class="card" data-country="일본" data-city="후쿠오카">
+          <img class="food-photo" src="img/overseas-fukuoka-shinshin.jpg" alt="신신라멘 텐진본점 라멘 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 후쿠오카</span>
+              <span class="tag">돈코츠 라멘</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.3</div>
+              <div class="price-sub">구글 리뷰 8,139개</div>
+            </div>
+          </div>
+          <h2 class="card-title">신신라멘 텐진본점</h2>
+          <div class="card-meta">후쿠오카 주오구 텐진 3-2-19 · 영업시간은 구글 지도에서 확인</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격대</b>: 돈코츠 라멘(기본·차슈 추가) · 구글 가격대 '보통' · 하카타 명물 라멘</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=7588674618156966490" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-o33">찜하기</button>
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">좋은 점·아쉬운 점 3+3 리뷰 요약은 순차 보강 중입니다(현재는 구글 평점·리뷰 수 기준).</div>
         </article>
 
         <!-- MATSUYAMA ★4.6 -->
@@ -3274,7 +3377,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214m"></script>
+<script src="assets/damoyo-data.js?v=20261214n"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4022,6 +4125,7 @@
       if (priceAlert) priceAlert.classList.add('hidden');
       if (bundleShareBtn) bundleShareBtn.classList.add('hidden');
       renderBundleGonggu(code);
+      renderPack(code, outD, inD, 0);
       if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(code); } catch (e) {} }
       return;
     }
@@ -4072,6 +4176,7 @@
     bundleCar.textContent = isCarRoute ? '🚗 렌터카' : '🎫 교통패스';
     bundleCar.title = isCarRoute ? '렌터카 최저가 보기' : '교통패스·투어 보기';
     renderBundleGonggu(code);
+    renderPack(code, outD, inD, c.perPerson);
     if (window.DAMOYO_MAP) {
       try { window.DAMOYO_MAP.render(code); } catch (e) { console.warn('map', e); }
     }
@@ -4086,6 +4191,199 @@
       el.hidden = !show;
       el.classList.toggle('hidden', !show);
     });
+  }
+
+  /* ✨ 원스톱 여행팩 — 도착 도시 기준으로 환전·맛집·공구·꿀팁을 한 카드에 다시 그립니다.
+     맛집은 맛집 탭에 실제 등록된 카드에서 읽고(도시 추가하면 같이 늘어나요), 환율은 환전 계산기의 오늘 고시를 씁니다. */
+  const PACK = window.DAMOYO_PACK || {};
+  const packEl = document.getElementById('trip-pack');
+  let packCurrent = null;
+  let packLocalKrw = 0;
+
+  function packWon(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function packNum(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function packEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  // 광주 출발(KWJ_CJU) 같은 묶음 코드는 도착 도시 코드로 바꿔 팩을 찾는다.
+  function packCfgFor(code) {
+    if (!code) return null;
+    if (PACK[code]) return PACK[code];
+    return PACK[String(code).split('_').pop()] || null;
+  }
+
+  // 오늘 환율 — 환전 계산기 통화 선택의 data-rate(원/1단위)를 그대로 쓴다.
+  function packRate(cur) {
+    const sel = document.getElementById('fx2-curr');
+    if (sel) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === cur) return parseFloat(sel.options[i].dataset.rate) || 0;
+      }
+    }
+    return { JPY: 8.2182, CNY: 198.42, TWD: 40.12, THB: 39.07, VND: 0.051 }[cur] || 0;
+  }
+
+  // 맛집 탭 카드에서 상호·평점·리뷰·대표메뉴 한 줄을 읽는다.
+  function packFoods(cfg) {
+    const items = [];
+    const sel = cfg.domSido ? '#food-dom-list .card' : '#food-ov-list .card';
+    document.querySelectorAll(sel).forEach(card => {
+      const hit = cfg.domSido ? card.dataset.sido === cfg.domSido : card.dataset.city === cfg.city;
+      if (!hit) return;
+      const titleEl = card.querySelector('.card-title');
+      let name = '';
+      if (titleEl) {
+        const own = Array.from(titleEl.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+        name = own || titleEl.textContent.trim();
+      }
+      name = name.replace(/^[\u{1F357}\u{1F35C}]\s*/u, '').trim();
+      const ratingEl = card.querySelector('.price-main');
+      const subEl = card.querySelector('.price-sub');
+      const menuEl = card.querySelector('.vibe-box');
+      items.push({
+        name: name,
+        rating: ratingEl ? ratingEl.textContent.replace('★', '').trim() : '',
+        sub: subEl ? (subEl.textContent.split(' · ')[0] || '').trim() : '',
+        menu: menuEl ? menuEl.textContent.replace(/^[^\n:：]*[:：]\s*/, '').trim() : ''
+      });
+    });
+    return items.slice(0, 3);
+  }
+
+  function renderPack(code, outD, inD, perPerson) {
+    if (!packEl) return;
+    const cfg = packCfgFor(code);
+    if (!cfg) { packEl.classList.add('hidden'); return; }
+    packEl.classList.remove('hidden');
+    packCurrent = cfg;
+
+    const nights = bundleNights(outD || '2027-01-19', inD || '2027-01-21');
+    const days = nights + 1;
+
+    // ① 현지 통화·권장 환전 — 1인 하루 경비 × 일수
+    let localTxt = '', krw = 0, rateTxt = '';
+    if (cfg.cur === 'KRW') {
+      krw = Math.round(cfg.perDayKrw * days / 1000) * 1000;
+    } else {
+      const rate = packRate(cfg.cur);
+      const local = Math.round(cfg.perDay * days / cfg.step) * cfg.step;
+      krw = Math.round(local * rate);
+      localTxt = packNum(local) + cfg.unit;
+      rateTxt = cfg.rate100
+        ? '100' + cfg.unit + ' = ' + (rate * 100).toFixed(2) + '원'
+        : '1' + cfg.unit + ' = ' + rate.toFixed(2) + '원';
+    }
+    packLocalKrw = krw;
+
+    const cityEl = document.getElementById('pack-city');
+    if (cityEl) cityEl.textContent = cfg.city;
+    const flagEl = document.getElementById('pack-flag');
+    if (flagEl) flagEl.textContent = cfg.flag + ' ' + cfg.region;
+
+    const fxBox = document.getElementById('pack-fx');
+    if (fxBox) {
+      fxBox.innerHTML = cfg.cur === 'KRW'
+        ? '<div class="pk-line">' + packEsc(cfg.flag + ' ' + cfg.region) + ' · 원화 그대로 <span>환전 없이 카드·현금</span></div>' +
+          '<div class="pk-amt">1인 ' + nights + '박' + days + '일 식비·여비 <b>' + packWon(krw) + '</b> <small>숙소·항공 별도</small></div>'
+        : '<div class="pk-line">' + packEsc(rateTxt) + ' <span>하나은행 고시</span></div>' +
+          '<div class="pk-amt">1인 ' + nights + '박' + days + '일 현지경비 <b>' + packEsc(localTxt) + '</b> ≈ <b>' + packWon(krw) + '</b></div>';
+    }
+
+    // ② 이 도시 대표 맛집
+    const foods = packFoods(cfg);
+    const foodBox = document.getElementById('pack-food');
+    if (foodBox) {
+      foodBox.innerHTML = foods.length
+        ? foods.map(f =>
+            '<li><div class="pk-f-head"><span class="pk-f-name">' + packEsc(f.name) + '</span>' +
+            (f.rating ? '<span class="pk-star">★' + packEsc(f.rating) + '</span>' : '') + '</div>' +
+            '<div class="pk-f-meta">' + packEsc([f.sub, f.menu].filter(Boolean).join(' · ')) + '</div></li>'
+          ).join('')
+        : '<li class="pk-empty">이 도시 맛집은 아직 등록 전이에요 — 맛집 탭에서 다른 도시를 골라 주세요.</li>';
+    }
+    const foodGo = document.getElementById('pack-food-go');
+    if (foodGo) foodGo.textContent = (foods.length ? '이 도시 맛집 ' + foods.length + '곳 ' : '맛집 ') + '전체 보기 →';
+
+    // ③ 맞춤 공구템 — 누르면 상품명이 복사되고 오픈채팅방이 열린다
+    const ggBox = document.getElementById('pack-gonggu');
+    if (ggBox) {
+      ggBox.innerHTML = (cfg.gonggu || []).map(g =>
+        '<div class="pk-gg"><span class="pk-gg-txt"><b>' + packEsc(g[0]) + '</b><small>' + packEsc(g[1] || '') + '</small></span>' +
+        '<a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="' + packEsc(g[0]) + '">💬 신청</a></div>'
+      ).join('');
+    }
+
+    // ④ 현지 꿀팁
+    const tipBox = document.getElementById('pack-tips');
+    if (tipBox) tipBox.innerHTML = (cfg.tips || []).map(t => '<li>' + t + '</li>').join('');
+
+    // ⑤ 1인 총 경비 = 영수증 1인당 + 현지경비
+    const totalEl = document.getElementById('pack-total');
+    if (totalEl) {
+      totalEl.innerHTML = perPerson
+        ? '1인 총 예상 <b>' + packWon(perPerson + krw) + '</b> <small>항공·숙소·교통 ' + packWon(perPerson) + ' + 현지경비 ' + packWon(krw) + '</small>'
+        : '현지경비 1인 <b>' + packWon(krw) + '</b>';
+    }
+  }
+
+  // ① 환전 계산기로 — 통화를 팩 통화로 바꾸고 권장 원화를 계산해 둔다
+  function packGoFx() {
+    const cfg = packCurrent;
+    if (!cfg) return;
+    const tab = document.querySelector('.nav-tab[data-tab="fx"]');
+    if (tab) tab.click();
+    if (cfg.cur !== 'KRW') {
+      const sel = document.getElementById('fx2-curr');
+      if (sel) { sel.value = cfg.cur; sel.dispatchEvent(new Event('change')); }
+      const krwEl = document.getElementById('fx2-krw');
+      if (krwEl) { krwEl.value = String(packLocalKrw); krwEl.dispatchEvent(new Event('input')); }
+    }
+    const sec = document.getElementById('tab-fx');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ② 맛집 탭으로 — 이 도시 필터를 켜 둔 채로 넘어간다
+  function packGoFood() {
+    const cfg = packCurrent;
+    if (!cfg) return;
+    const tab = document.querySelector('.nav-tab[data-tab="food"]');
+    if (tab) tab.click();
+    const seg = document.querySelector('[data-food-scope="' + (cfg.domSido ? 'dom' : 'overseas') + '"]');
+    if (seg) seg.click();
+    if (cfg.domSido) {
+      const chip = Array.from(document.querySelectorAll('#dom-lvl1 .chip')).find(c => c.dataset.sido === cfg.domSido);
+      if (chip) chip.click();
+    } else {
+      const chip = Array.from(document.querySelectorAll('#ov-lvl1 .chip')).find(c => c.dataset.country === cfg.region);
+      if (chip) chip.click();
+      if (cfg.region === '일본') {
+        const sub = Array.from(document.querySelectorAll('#ov-lvl2 .sub-chip')).find(c => c.dataset.city === cfg.city);
+        if (sub) sub.click();
+      }
+    }
+    const sec = document.getElementById('tab-food');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  if (packEl) {
+    const packFxGo = document.getElementById('pack-fx-go');
+    if (packFxGo) packFxGo.addEventListener('click', packGoFx);
+    const packFoodGo = document.getElementById('pack-food-go');
+    if (packFoodGo) packFoodGo.addEventListener('click', packGoFood);
+    const packGgAll = document.getElementById('pack-gonggu-all');
+    if (packGgAll) packGgAll.addEventListener('click', goDealsGonggu);
+    const packGgBox = document.getElementById('pack-gonggu');
+    if (packGgBox) {
+      packGgBox.addEventListener('click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('[data-pack-item]') : null;
+        if (!a) return;
+        const ok = copyGongguText('다모여 공구 신청: ' + a.dataset.packItem);
+        if (window.DAMOYO_TOAST) {
+          window.DAMOYO_TOAST(ok ? '공구 신청 문구 복사됨 · 카톡방에 붙여넣기' : '카톡방에서 상품명을 말해 주세요');
+        }
+      });
+    }
   }
 
   if (bundleBox) {

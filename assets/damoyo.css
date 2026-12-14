@@ -1115,3 +1115,79 @@
   transition: transform 0.15s ease;
 }
 .hotel-card.subfold[open] > summary::after { transform: rotate(180deg); }
+
+/* ===== ✨ 원스톱 여행팩 — 영수증 바로 아래 통합 카드 (환전·맛집·공구·꿀팁) ===== */
+.pack {
+  margin-top: 10px;
+  padding: 10px 11px 9px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: linear-gradient(180deg, var(--teal-soft) 0%, transparent 46%);
+}
+.pack-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pack-head .pk-title {
+  min-width: 0; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pack-head .pk-title b { font-weight: 800; }
+.pack-flag {
+  flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--teal);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+}
+.pack-block { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); }
+.pack-head + .pack-block { margin-top: 6px; padding-top: 0; border-top: 0; }
+.pb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.pb-title { font-size: 11.5px; font-weight: 800; color: var(--ink); }
+.pb-link {
+  appearance: none; border: 0; background: none; padding: 0; margin: 0;
+  font-family: inherit; font-size: 10.5px; font-weight: 700; color: var(--teal);
+  cursor: pointer; white-space: nowrap;
+}
+.pk-line { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+.pk-line span { font-size: 10px; font-weight: 600; color: var(--muted); }
+.pk-amt { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.pk-amt b { color: var(--ink); font-weight: 800; }
+.pk-amt small { font-size: 10px; color: var(--muted); }
+.pack-food { list-style: none; margin: 0; padding: 0; }
+.pack-food li + li { margin-top: 4px; }
+.pk-f-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pk-f-name {
+  min-width: 0; font-size: 12px; font-weight: 800;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pk-star { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); }
+.pk-f-meta {
+  font-size: 10.5px; color: var(--muted); line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pk-empty { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.pk-gg { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pk-gg + .pk-gg { margin-top: 4px; }
+.pk-gg-txt { min-width: 0; }
+.pk-gg-txt b {
+  display: block; font-size: 11.5px; font-weight: 800; line-height: 1.3;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pk-gg-txt small {
+  display: block; font-size: 10px; color: var(--muted); line-height: 1.3;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pk-gg-go {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: #fff;
+  background: var(--teal); border-radius: 999px; padding: 4px 9px;
+  text-decoration: none; white-space: nowrap;
+}
+.pack-tips { margin: 0; padding-left: 15px; font-size: 11.5px; line-height: 1.45; color: var(--ink); }
+.pack-tips li + li { margin-top: 1px; }
+.pack-tips b { font-weight: 800; }
+.pack-foot {
+  margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--teal);
+  font-size: 11.5px; font-weight: 800; color: var(--teal); line-height: 1.35;
+}
+.pack-foot b { font-size: 12.5px; }
+.pack-foot small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); white-space: normal; }
+@media (max-width: 470px) {
+  .pack { padding: 9px 10px 8px; border-radius: 12px; }
+  .pk-f-name, .pk-gg-txt b { font-size: 11.5px; }
+}

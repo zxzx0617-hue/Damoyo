@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214e">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261214f">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -2835,7 +2835,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214e"></script>
+<script src="assets/damoyo-data.js?v=20261214f"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -3505,8 +3505,8 @@
       `<div class="receipt-foot">1인 기준 · ${d.flightNote}</div>`;
 
     if (priceAlert) {
-      if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)} · ${bundleWon(d.flight)}`;
-      if (priceAlertSub) priceAlertSub.textContent = '가격이 떨어지면 카톡 알림 · 누르면 문구가 복사돼요';
+      if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)}`;
+      if (priceAlertSub) priceAlertSub.textContent = `${bundleWon(d.flight)} · 떨어지면 카톡 알림`;
       priceAlert.dataset.alertText = `다모여 가격알림 신청: ${d.dep}→${d.city} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
     }
 

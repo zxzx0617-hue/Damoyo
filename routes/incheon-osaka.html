@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/damoyo.css?v=20261214e">
+<link rel="stylesheet" href="../assets/damoyo.css?v=20261214f">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script type="application/ld+json">
 [
@@ -128,7 +128,7 @@
       <span class="ab-icon" aria-hidden="true">🔔</span>
       <span class="ab-body">
         <span class="ab-title" id="price-alert-title">이 일정 최저가가 떨어지면 카톡 알림</span>
-        <span class="ab-sub">가격이 떨어지면 카톡 알림 · 누르면 문구가 복사돼요</span>
+        <span class="ab-sub" id="price-alert-sub">가격이 떨어지면 카톡 알림</span>
       </span>
       <span class="ab-go">알림 신청</span>
     </a>
@@ -245,7 +245,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="../assets/damoyo-data.js?v=20261214e"></script>
+<script src="../assets/damoyo-data.js?v=20261214f"></script>
 <script>
 (function () {
   var R = {"code": "KIX", "receipt": {"dep": "인천", "city": "오사카", "outD": "2027-02-23", "inD": "2027-02-25", "flight": 352100, "flightNote": "에어서울 직항 (2/23~25)", "hotelPerNight": 72651, "hotelNote": "트립닷컴 최저가 표시", "carPerDay": 6739, "carLabel": "오사카 지하철 1일권", "carNote": "¥820 환산", "totalNote": "항공 에어서울 직항 2/23~25, 호텔 소테츠 프레사 난바, 지하철 1일권 기준"}};
@@ -284,7 +284,9 @@
     var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
     var sh = function (s) { return parseInt(s.slice(5, 7), 10) + '/' + parseInt(s.slice(8, 10), 10); };
     var t = document.getElementById('price-alert-title');
-    if (t) t.textContent = R2.dep + '↔' + R2.city + ' ' + sh(R2.outD) + '~' + sh(R2.inD) + ' · ' + won(R2.flight);
+    if (t) t.textContent = R2.dep + '↔' + R2.city + ' ' + sh(R2.outD) + '~' + sh(R2.inD);
+    var sub0 = document.getElementById('price-alert-sub');
+    if (sub0) sub0.textContent = won(R2.flight) + ' · 떨어지면 카톡 알림';
     abort.dataset.alertText = '다모여 가격알림 신청: ' + R2.dep + '→' + R2.city + ' ' + R2.outD + '~' + R2.inD + ' (현재 항공 최저가 ' + won(R2.flight) + ')';
     abort.addEventListener('click', function () {
       if (abort.dataset.alertText) copyText(abort.dataset.alertText);

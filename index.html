@@ -117,8 +117,8 @@
     <!-- ALL-IN-ONE BUNDLE RECEIPT (항공+호텔+렌터카·교통) -->
     <div class="finder-box" id="bundle-box" style="border-color:var(--teal);">
       <div class="finder-title">
-        <span>🧾 올인원 3종 묶음 영수증 (항공+호텔+렌터카·교통)</span>
-        <span style="font-size:11px;color:var(--teal);font-weight:700;">일정별 예상 합계</span>
+        <span>🧾 올인원 3종 영수증</span>
+        <span style="font-size:11px;color:var(--teal);font-weight:700;">항공+호텔+차 · 예상 합계</span>
       </div>
       <div class="fxcalc-quick" id="bundle-quick" style="margin:0 0 10px;">
         <button class="btn" type="button" data-bundle="CJU|2027-01-19|2027-01-21">청주↔제주 1/19~21</button>
@@ -182,7 +182,7 @@
           <div class="fxcalc-note" id="route-map-note"></div>
         </div>
       </details>
-      <div class="fxcalc-note receipt-note">영수증 = 항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수. 인원을 고르면 항공은 인원수×1인가, 호텔은 2인 1실(객실수 올림), 렌터카는 4인 이하 1대(대중교통은 인원수×운임)로 다시 계산하고 1인당 = 총액 ÷ 인원으로 표시합니다. 호텔·렌터카는 조회 시점·객실·차종에 따라 달라지는 예상치이고, 결제 금액은 예약 화면이 기준입니다. 호텔 리뷰는 트립닷컴 실제 투숙객 리뷰 요약입니다.</div>
+      <div class="fxcalc-note receipt-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수의 예상치예요. 인원을 바꾸면 항공·객실·차량 대수를 다시 계산해 1인당까지 보여 드리고, 결제 금액은 예약 화면이 기준입니다.</div>
     </div>
     <!-- 노선별 시세 그래프 + 상세 페이지 (기본 접힘) -->
     <details class="fold" id="trend-fold">
@@ -858,7 +858,7 @@
       </article>
     </div>
     <div class="more-row" id="travel-more-row">
-      <button class="more-btn" type="button" id="travel-more" aria-expanded="false">전체 17개 노선 더 보기 <span class="mb-chev" aria-hidden="true">▾</span></button>
+      <button class="more-btn" type="button" id="travel-more" aria-expanded="false"><span id="travel-more-label">전체 17개 노선 더 보기</span><span class="mb-chev" aria-hidden="true">▾</span></button>
     </div>
 
     <!-- RENTAL CAR DEDICATED VIEW -->
@@ -3783,6 +3783,8 @@
   if (travelMoreBtn) {
     travelMoreBtn.addEventListener('click', () => {
       travelExpanded = !travelExpanded;
+      const lbl = document.getElementById('travel-more-label');
+      if (lbl) lbl.textContent = travelExpanded ? '전체 17개 노선 접기' : '전체 17개 노선 더 보기';
       applyTravelFilter('all');
       if (!travelExpanded && travelListEl) travelListEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

@@ -563,6 +563,7 @@
   .bundle-gonggu-title small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
   /* 노선 맞춤 공구 — 가로 스크롤 컴팩트 카드 */
   .bundle-gonggu-set { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .bundle-gonggu-set[hidden] { display: none !important; }
   .bundle-gonggu-set::-webkit-scrollbar { display: none; }
   .gg-card {
     flex: 0 0 auto; width: 148px; display: flex; flex-direction: column; gap: 1px;

@@ -38,7 +38,7 @@ window.DAMOYO_BUNDLE = {
     },
     SHA: {
       city: '상하이', cityEn: 'Shanghai', dep: '인천', flight: 358900, flightNote: '인천→푸둥 중국남방 직항(2027-01-19~21)',
-      hotel: { name: 'Jinglai Boutique Hotel 루자쭈이', stars: '4', area: '푸동 루자쭈이', access: '푸디안루역 도보 3분', key: '푸동공항 차 45분', perNight: 52408, priceNote: '부킹닷컴 2박 104,815원(세금 포함·창문 없는 객실)', rating: '8.8', count: '276', subs: '푸동 루자쭈이 · 4성 · 8.8/10',
+      hotel: { name: 'JL 호텔 상하이 루자쭈이(오리엔탈 펄)', stars: '4', area: '푸동 루자쭈이', access: '푸뎬루역 4번 출구 도보 5분', key: '푸동공항 차 45분', perNight: 51003, priceNote: '트립닷컴 1/19~21 2박 102,006원(세금 포함·2026-12-15 조회)', rating: '9.4', count: '2,563', subs: '푸동 루자쭈이 · 4성 · 9.4/10',
         pos: [], neg: [] },
       car: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
@@ -107,7 +107,8 @@ window.DAMOYO_HOTEL_ID = {
   DAD: '128915998',    /* 코코리코 다낭 비치 호텔 */
   TPE: '19830929',     /* 레드 캐빈 인(Red Cabin Inn) */
   KWJ_CJU: '1875914',
-  KWJ_GMP: '2031521'   /* 부띠크 호텔 SB 여의도 */
+  KWJ_GMP: '2031521',  /* 부띠크 호텔 SB 여의도 */
+  SHA: '2147597'       /* JL 호텔 상하이 루자쭈이 (옛 징라이 셀렉트 · 푸디안루역 500m) */
 };
 
 /* 렌터카 픽업지 — 트립닷컴 렌터카 목록 URL에 그대로 들어가는 값(2026-12-15 제주국제공항으로 실검증).
@@ -116,7 +117,29 @@ window.DAMOYO_CAR_PICK = {
   CJU: { pcode: 'CJU', paddress: '제주국제공항', pcity: 737, pcityname: '제주시',
     scountry: 42, countryname: '대한민국', lat: 33.506244, lon: 126.492902 },
   KWJ_CJU: { pcode: 'CJU', paddress: '제주국제공항', pcity: 737, pcityname: '제주시',
-    scountry: 42, countryname: '대한민국', lat: 33.506244, lon: 126.492902 }
+    scountry: 42, countryname: '대한민국', lat: 33.506244, lon: 126.492902 },
+  PUS: { pcode: 'PUS', paddress: '김해국제공항', pcity: 253, pcityname: '부산' },
+  RSU: { pcode: 'RSU', paddress: '여수공항', pcity: 4016, pcityname: '여수' },
+  USN: { pcode: 'USN', paddress: '울산공항', pcity: 0, pcityname: '울산' },
+  KKJ: { pcode: 'KKJ', paddress: '기타큐슈공항', pcity: 0, pcityname: '기타큐슈' },
+  FUK: { pcode: 'FUK', paddress: '후쿠오카 공항', pcity: 248, pcityname: '후쿠오카' },
+  KIX: { pcode: 'KIX', paddress: '간사이국제공항', pcity: 219, pcityname: '오사카' },
+  NRT: { pcode: 'NRT', paddress: '나리타 공항', pcity: 228, pcityname: '도쿄' },
+  TAK: { pcode: 'TAK', paddress: '다카마쓰 공항', pcity: 0, pcityname: '다카마쓰' },
+  MYJ: { pcode: 'MYJ', paddress: '마쓰야마 공항', pcity: 0, pcityname: '마쓰야마' },
+  OIT: { pcode: 'OIT', paddress: '오이타 공항', pcity: 0, pcityname: '오이타' },
+  TPE: { pcode: 'TPE', paddress: '타오위안 공항', pcity: 0, pcityname: '타이베이' },
+  OKA: { pcode: 'OKA', paddress: '나하 공항', pcity: 92573, pcityname: '나하' }
+};
+
+/* 교통패스·픽업 실제 상품 상세(things-to-do) — 2026-12-15 트립닷컴에서 하나씩 열어 확인한 상품 ID.
+   영수증의 🎫 교통패스 버튼이 검색 목록이 아니라 '그 상품'으로 바로 열립니다. */
+window.DAMOYO_TOUR_DETAIL = {
+  KIX: '48361291',   /* [공식 티켓] 오사카 주유패스 OSAKA AMAZING PASS */
+  TYO: '105043952',  /* [공식 티켓] 도쿄 지하철 24/48/72시간 QR 전자티켓 */
+  FUK: '53919882',   /* 후쿠오카 지하철 패스 1일권 */
+  DAD: '86994062',   /* 다낭 국제공항 픽업/하차 서비스 */
+  TPE: '49429117'    /* 타오위안 공항 MRT 티켓 */
 };
 
 /* 교통패스·투어 검색어 — 영수증의 교통 항목과 같은 상품이 첫 줄에 뜨는지 브라우저로 확인한 값.
@@ -163,21 +186,26 @@ window.DAMOYO_TRIP = (function () {
         '&checkin=' + enc(o.outD) + '&checkout=' + enc(o.inD) +
         '&adult=' + adult + '&crn=' + crn + '&' + tail();
     },
-    /* 렌터카: 픽업/반납 공항 + 가는 날·오는 날(10:00 기준) + 운전자 나이 30-60대 */
+    /* 렌터카: 픽업/반납 공항 + 가는 날·오는 날(10:00 기준) + 운전자 나이 30-60대.
+       scountry는 '운전면허 발급 국가'(대한민국=42)입니다 — 트립닷컴이 이 값으로 대여 가능 차량을 거릅니다. */
     carhire: function (o) {
       var p = (window.DAMOYO_CAR_PICK || {})[o.code] || null;
       if (!p) return 'https://kr.trip.com/carhire/?' + tail();
       function stamp(d) { return enc(String(d || '').replace(/-(\d\d)-(\d\d)$/, '/$1/$2') + ' 10:00'); }
-      return 'https://kr.trip.com/carhire/online/list?scountry=' + p.scountry +
-        '&fromPage=Home&pcity=' + p.pcity + '&pcityname=' + enc(p.pcityname) +
-        '&ptime=' + stamp(o.outD) + '&pcode=' + p.pcode + '&paddress=' + enc(p.paddress) + '&ptype=1' +
-        '&pcountryname=' + enc(p.countryname) + '&plat=' + p.lat + '&plon=' + p.lon +
-        '&rcity=' + p.pcity + '&rcityname=' + enc(p.pcityname) + '&rtime=' + stamp(o.inD) +
-        '&rcode=' + p.pcode + '&raddress=' + enc(p.paddress) + '&rtype=1' +
-        '&rcountryname=' + enc(p.countryname) + '&rlat=' + p.lat + '&rlon=' + p.lon + '&age=30-60&' + tail();
+      var q = 'https://kr.trip.com/carhire/online/list?scountry=' + (p.scountry || 42) +
+        '&fromPage=Home&ptime=' + stamp(o.outD) + '&pcode=' + p.pcode + '&paddress=' + enc(p.paddress) + '&ptype=1' +
+        '&rtime=' + stamp(o.inD) + '&rcode=' + p.pcode + '&raddress=' + enc(p.paddress) + '&rtype=1&age=30-60';
+      if (p.pcity) {
+        q += '&pcity=' + p.pcity + '&pcityname=' + enc(p.pcityname) +
+          '&rcity=' + p.pcity + '&rcityname=' + enc(p.pcityname);
+      }
+      if (p.lat) q += '&plat=' + p.lat + '&plon=' + p.lon + '&rlat=' + p.lat + '&rlon=' + p.lon;
+      return q + '&' + tail();
     },
-    /* 교통패스·투어 (렌터카가 필요 없는 도시) — 영수증에 적힌 패스 이름으로 검색 */
+    /* 교통패스·투어 (렌터카가 필요 없는 도시) — 확인된 상품은 그 상세로, 나머지는 패스 이름으로 검색 */
     tours: function (o) {
+      var id = (window.DAMOYO_TOUR_DETAIL || {})[o.code];
+      if (id) return 'https://kr.trip.com/things-to-do/detail/' + id + '/?' + tail();
       var kw = (window.DAMOYO_TOUR_KEYWORD || {})[o.code] || o.tourKeyword || o.city || o.cityEn || '';
       return 'https://kr.trip.com/things-to-do/list?keyword=' + enc(kw) + '&' + tail();
     }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>390px 확인용 임시 미리보기</title>
+<style>
+  html,body{margin:0;background:#3a3a3a;font-family:Pretendard,system-ui,sans-serif}
+  .wrap{padding:8px}
+  .phone-cap{color:#fff;font-size:11px;font-weight:700;margin:0 0 6px}
+  iframe{width:390px;height:760px;border:0;background:#fff;border-radius:10px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="phone-cap" id="cap">390 × 760</p>
+  <iframe id="f1"></iframe>
+</div>
+<script>
+  var CARD = Number(new URLSearchParams(location.search).get('card') || '0');
+  var MEASURE = new URLSearchParams(location.search).get('mode') === 'measure';
+  var f = document.getElementById('f1');
+  f.src = 'index.html?m390&t=' + Date.now();
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = f.contentDocument, w = f.contentWindow;
+      var deals = d.querySelector('.nav-tab[data-tab="deals"]'); if (deals) deals.click();
+      var chip = d.querySelector('#deal-chips .chip[data-filter="gonggu"]'); if (chip) chip.click();
+      setTimeout(function () {
+        if (CARD > 0) {
+          var jump = function () {
+            var cards = d.querySelectorAll('#deal-list .card');
+            var el = cards[CARD - 1] || cards[0];
+            w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+          };
+          jump();
+          setTimeout(jump, 900); setTimeout(jump, 1800); setTimeout(jump, 2600); setTimeout(jump, 3600);   // 지연 로딩 이미지로 위치가 밀리는 것 보정
+          document.getElementById('cap').textContent = '390 × 760 · 공구 카드 #' + CARD;
+        }
+        if (MEASURE) {
+          var vw = w.innerWidth, bad = [];
+          d.querySelectorAll('body *').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            var cs = w.getComputedStyle(el);
+            if (r.width > 0 && r.right > vw + 0.5 && cs.position !== 'fixed') {
+              var p = el.parentElement, scrollAncestor = false;
+              while (p) { var ps = w.getComputedStyle(p); if (ps.overflowX === 'auto' || ps.overflowX === 'scroll') { scrollAncestor = true; break; } p = p.parentElement; }
+              if (!scrollAncestor) bad.push((el.className || el.tagName) + '@' + Math.round(r.right));
+            }
+          });
+          var b = document.createElement('div');
+          b.id = 'res';
+          b.style.cssText = 'margin-top:8px;background:#fff;color:#111;font-size:11px;padding:8px;border-radius:8px;line-height:1.45';
+          b.textContent = 'vw=' + vw + ' docScroll=' + d.documentElement.scrollWidth + ' bodyScroll=' + d.body.scrollWidth +
+            ' pageOverflow=' + bad.length + (bad.length ? ' :: ' + bad.slice(0, 8).join(' | ') : '');
+          document.querySelector('.wrap').appendChild(b);
+        }
+      }, 1100);
+    }, 900);
+  });
+</script>
+</body>
+</html>

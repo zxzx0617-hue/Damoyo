@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261215food">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216china">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -1175,11 +1175,11 @@
 
     <div class="seg-switch">
       <button class="seg-btn active" data-food-scope="dom">🇰🇷 국내 맛집 (시·군·구)</button>
-      <button class="seg-btn" data-food-scope="overseas">🌏 해외 맛집·마사지 (구글 평점순)</button>
+      <button class="seg-btn" data-food-scope="overseas">🌏 해외 맛집·마사지 (평점순)</button>
     </div>
 
     <div class="warn-note" style="margin:10px 0 12px;border-color:#d94826;background:#fff6f4;">
-      🎯 <b>맛집·스파 선별 기준</b> — <b>리뷰 300개↑ · 평점 4.5★↑</b> · 국내는 <b>네이버 플레이스 방문자 리뷰</b>, 해외·마사지스파는 <b>구글 리뷰</b> 실제 수치로 판정했습니다. 기준 미달 매장은 모두 내렸고, 빈자리는 기준을 넘긴 곳으로 채웠습니다. (2026-12-15 확인)
+      🎯 <b>맛집·스파 선별 기준</b> — <b>평점 4.5★↑</b> · 국내는 <b>네이버 플레이스 방문자 리뷰 300개↑</b>, 해외는 <b>구글 리뷰 300개↑</b>, 중국(상하이·칭다오)은 구글 리뷰가 적어 <b>다엔핑(大众点评) 리뷰 100개↑</b>로 적용했습니다. 실제 수치로 판정했고, 기준 미달 매장은 모두 내렸습니다. (2026-12-16 확인)
     </div>
 
     <!-- DOMESTIC FOOD HIERARCHY -->
@@ -2656,16 +2656,18 @@
         <button class="chip" id="spa-only-chip" data-food-cat="마사지" aria-pressed="false" style="border-color:#3f3d9e;color:#3f3d9e;font-weight:700;">💆 마사지·스파만 보기 (6)</button>
       </div>
       <div class="chips" id="ov-lvl1">
-        <button class="chip active" data-country="all">전체 (40)</button>
+        <button class="chip active" data-country="all">전체 (46)</button>
         <button class="chip" data-country="일본">🇯🇵 일본 (20)</button>
         <button class="chip" data-country="대만">🇹🇼 대만 (4)</button>
+        <button class="chip" data-country="중국">🇨🇳 중국 (6)</button>
         <button class="chip" data-country="태국">🇹🇭 태국 (8)</button>
         <button class="chip" data-country="베트남">🇻🇳 베트남 (8)</button>
       </div>
       <div class="warn-note" style="margin-bottom:12px;">
         ✅ 해외 맛집·마사지는 <b>구글 평점·리뷰</b> 기준 — <b>리뷰 300건 이상 · 평점 4.5 이상</b>만 남겼습니다. (2026-12-15 확인)<br>
+        🇨🇳 <b>중국(상하이 3 · 칭다오 3)</b>은 구글 리뷰가 적어 <b>다엔핑(大众点评) 평점 4.5 이상 · 리뷰 100건 이상</b>으로 기준을 완화해 적용했습니다 — 카드마다 다엔핑·트립닷컴 리뷰 건수를 같이 적었고, 상하이는 생전바오·샤오롱바오·본방요리에서 다엔핑 4.5를 넘는 곳을 찾지 못해 그 칸은 비워 두었습니다. (2026-12-16 확인)<br>
         🚫 <b>기준 미달로 내린 곳</b>: 삿포로 가라쿠(4.3)·징기스칸 다루마(4.0), 도쿄 스시다이(4.4), 오사카 키지(4.2)·쿠시카츠 다루마(4.1), 후쿠오카 신신라멘(4.3), 기타큐슈 카레혼포(4.4), 다카마쓰 야마다야(4.3), 방콕 팁사마이(4.2)·란쩨오(4.1)·헬스랜드(4.2)·렛츠릴랙스(4.0), 다낭 분짜까(4.3)·반쎄오 바즈엉(4.3), 상하이 자자탕바오(4.3)·샤오양성젠(4.4), 칭다오 메이다얼(4.2·129건)·촨거(4.1·60건), 타이베이 푸항또우장(4.1)<br>
-        ℹ️ <b>중국(상하이·칭다오)은 구글 리뷰 300건·평점 4.5를 넘는 식당을 확인하지 못해</b> 목록에서 비웠습니다 — 리뷰가 쌓이면 다시 채웁니다.<br>
+        ℹ️ <b>중국(상하이·칭다오) 6곳은 2026-12-16 신규 추가</b> — 구글 리뷰 300건을 넘는 식당이 없어 다엔핑 기준으로 실측했습니다(위 설명). 상하이 양꼬치·훠궈·게장국수, 칭다오 생선·새우·해물 만두까지 여행자들이 실제로 가는 곳으로만 채웠습니다.<br>
         🆕 <b>2026-12-15 신규 검증 16곳 추가</b> — 오사카 츠케멘 시라이시 난바점·스시 구로몬수에히로·야키니쿠 고리짱 우메다 본점 / 도쿄 마루고 톤카츠·텐푸라 아사쿠사 사쿠라·쿠시야키 후쿠미미 신주쿠 / 후쿠오카 마구로토 고항 쿠로다한·히토쿠치 교자 타케토라 / 다낭 벱꾸온·목식당·반미&커피 나비엣 / 방콕 HAGOW·쏨땀더 타이티안·콧탈레 씨푸드 뷔페 / 타이베이 딤섬 키친 츤민스탕·这一锅 신이점.<br>
         ⚠️ <b>리뷰 이벤트 주의 표기</b> — 스시 구로몬수에히로(테이블 구글 리뷰 QR)와 고리짱(나갈 때 리뷰 작성 부탁 지적)은 평점이 부풀려졌을 가능성을 카드에 그대로 적었습니다. 텐푸라 사쿠라·쿠시야키 후쿠미미는 리뷰 원문 대신 공식 정보 기준이라 문구를 약하게 썼습니다.<br>
         💆 마사지·스파 6곳(다낭 3 · 방콕 3)은 공식 코스 안내와 구글 리뷰를 확인해 정리했고, 달러·동·밧 환산은 <b>100동=5.10원 · 1바트=38.88원</b> 기준입니다. 위의 <b>💆 마사지·스파만 보기</b> 칩으로 모아 볼 수 있어요.
@@ -2683,6 +2685,275 @@
       </div>
 
       <div class="cards-grid" id="food-ov-list">
+
+        <!-- 중국 · 상하이 很久以前羊肉串 南京路第一百货店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="상하이">
+          <img class="food-photo" src="img/china-shanghai-jiuyiqian.jpg" alt="헌지우이치엔 훌룬베이얼 양꼬치 구이 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 상하이</span>
+              <span class="tag">양꼬치</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">다엔핑 리뷰 7,273건 · 1인 99위안</div>
+            </div>
+          </div>
+          <h2 class="card-title">헌지우이치엔 양꼬치 南京路第一百货店 <span style="font-size:12px;color:#888;font-weight:400">很久以前羊肉串</span></h2>
+          <div class="card-meta">상하이 황푸구 난징둥루 830호 제일백화점 B관 6층(난징둥루역) · 11:00~01:00 입장 마감 · 평일 14:00~17:00 브레이크</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 훌룬베이얼 양꼬치 12개 <b>69.8위안</b>(6개 34.9) · 구운 부추 <b>9.9위안</b> · 오이무침 12~24위안 · 옥수수꼬치 1.8위안 · 생맥주 0.5L 28위안</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>어린 양만 써서 <b>잡내가 없다</b>는 평이 가장 많음 — 양고기 싫어하던 사람도 먹었다는 후기</li>
+                <li>테이블 불판이 돌아가며 익히고 <b>직원이 다 구워서 꺼내주며</b>, 탄 부분은 새 꼬치로 바꿔줌</li>
+                <li>양꼬치 외 소갈비살·베이컨부추말이·새우·옥수수꼬치 등 꼬치 종류가 다양</li>
+                <li>백김치·부추무침·팽이버섯구이 사이드가 느끼함을 잡아준다는 후기, 태국고추볶음밥도 인기</li>
+                <li>대기 중 팝콘, 나갈 때 <b>무료 아이스크림('훌룬베이얼의 눈')</b>, 앞치마·머리끈·아이스팩까지 챙겨줌</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li>본점(제일백화점)은 <b>대기 150~200팀</b>까지 늘어섬 — 웨이팅 없이 먹으려면 818광장·산시난루 지점</li>
+                <li>평일 14:00~17:00 브레이크타임, 조기 마감되는 날이 있음</li>
+                <li>알리페이로 <b>200위안 넘게 결제하면 3% 수수료</b> 붙음 — 분할 결제가 이득이라는 후기</li>
+                <li>냉면은 "별로 시원하지 않다"는 평, 고수가 든 메뉴는 주의</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>위챗 小程序 '很久以前羊肉串'에서 <b>번호표를 먼저 뽑아야</b> 함(현장 대기만 하면 1~2시간) · QR 주문 + 알리페이 · 대기 좌석 팝콘·음료 무료 · 매장마다 맛이 같으니 한산한 지점을 골라도 됨</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.9·리뷰 7,273건(2026-12-16 조회, 구글 4.5·80건), 메뉴 가격은 2026년 방문 후기 영수증과 매장 메뉴판에서 확인했습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/646163941" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn1">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 중국 · 상하이 重庆高老九火锅 上海旗舰店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="상하이">
+          <img class="food-photo" src="img/china-shanghai-gaolaojiu.jpg" alt="가오라오지우 훠궈 취이마오뚜(천엽) 접시 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 상하이</span>
+              <span class="tag">충칭 훠궈</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">다엔핑 리뷰 4.3만건 · 1인 110위안</div>
+            </div>
+          </div>
+          <h2 class="card-title">충칭 가오라오지우 훠궈 상하이기함점 <span style="font-size:12px;color:#888;font-weight:400">重庆高老九火锅</span></h2>
+          <div class="card-meta">상하이 황푸구 주장루 399호 화성대하 2층(난징둥루역 4번 출구 70m) · 매일 11:00~02:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 취이마오뚜(천엽) <b>49위안</b> · 위쯔샤화(새우완자) 39위안 · 훠궈싼바오 69위안 · 우화페이뉴 58위안 · 뉴러우쏸차이단차오판 26위안 · 소스·과일바 1인 7위안 포함</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>밤 10시에도 야채가 싱싱할 정도로 <b>재료 신선도</b>가 좋다는 평</li>
+                <li>야채·버섯 종류가 다양해 "하이디라오보다 낫다"는 후기</li>
+                <li>맑은탕·매운탕 <b>반반 주문</b>이 가능해 매운 음식 입문자도 편함</li>
+                <li>소스바에 과일·디저트까지 포함이고 테이블마다 칸막이가 있어 대화가 새지 않음</li>
+                <li>직원이 번역기로 메뉴를 추천하고 대신 주문까지 넣어줌, 육수가 줄면 계속 채워줌</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li>마라탕이 <b>본토 수준으로 매우 매움</b> — '덜 맵게(不太辣)'를 미리 요청해야 함</li>
+                <li>메뉴에 美蛙(개구리)·내장류가 많아 잘못 고르기 쉬움</li>
+                <li>점심 피크엔 만석, 웨이팅 발생</li>
+                <li>고기는 주문 후 실시간 손질이라 나오는 데 시간이 걸림, 纸巾은 유료</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>QR 주문(알리페이), 소스바 요금은 결제액에 자동 포함 · 21:30 이후엔 대기 없이 입장했다는 후기 · 2인은 1~2인용 냄비에 베이스 2개 고르기 · 예약 없이 방문</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.7·리뷰 4.3만건(2026-12-16 조회, 구글 4.6·132건), 메뉴 가격은 다엔핑 추천 메뉴 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/20916623" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn2">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 중국 · 상하이 蟹珍香·百年蟹黄面 外滩店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="상하이">
+          <img class="food-photo" src="img/china-shanghai-xiezhenxiang.jpg" alt="게진향 셰황진(게살·게알) 국수 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 상하이</span>
+              <span class="tag">게장국수</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">다엔핑 리뷰 10,853건 · 1인 90위안</div>
+            </div>
+          </div>
+          <h2 class="card-title">게진향 백년 게장국수 외탄점 <span style="font-size:12px;color:#888;font-weight:400">蟹珍香·百年蟹黄面</span></h2>
+          <div class="card-meta">상하이 황푸구 중산둥이로 391호(외탄 관광 플랫폼) · 매일 10:00~24:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 셰황진(게살·게알 국수) <b>130위안</b> · 셰펀셴러우샤오룽 58위안 · 셰펀샤런다훈툰 62위안 · 단즈따파이 28위안 · 양메이빙탕투안 20위안</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>게살·게알이 <b>면이 안 보일 만큼</b> 올라가고, 비리지 않고 진하다는 평</li>
+                <li>1인 90위안대로 외탄 게 요리 중 가성비가 좋다는 후기</li>
+                <li>면과 잘 비벼지고 게 식초를 <b>마오타이 병</b>에 담아 주는 재미</li>
+                <li>외탄 관광 플랫폼 안이라 야경 산책과 묶기 좋음, 상차림이 빠름</li>
+                <li>직원이 음료를 서비스로 주는 등 응대가 친절하다는 후기</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li>게 요리는 느끼해서 <b>샤오룽까지 같이 시키면 물린다</b>는 후기</li>
+                <li>외탄 관광지라 11:30~13:30 대기가 길다, 21시 이후가 한산</li>
+                <li>일반 국수(20~30위안)와 비교하면 여전히 비싼 한 끼</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>현장 대기(예약 없음) · 알리페이·위챗 결제 · 게 요리는 9~11월 제철이 가장 좋음 · 더 고급스러운 버전은 蟹家大院(외탄) 蟹黄金 360위안·蟹白玉 720위안, 면 리필 무료</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.7·리뷰 10,853건(2026-12-16 조회), 메뉴 가격은 다엔핑 추천 메뉴 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/1007573035" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn3">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 중국 · 칭다오 船歌·鱼水饺 闽江二路店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="칭다오">
+          <img class="food-photo" src="img/china-qingdao-chuange.jpg" alt="촨거 해물 삼색 물만두 한 접시 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 칭다오</span>
+              <span class="tag">생선 물만두</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.5</div>
+              <div class="price-sub">다엔핑 4.5 · 트립닷컴 리뷰 1,400건</div>
+            </div>
+          </div>
+          <h2 class="card-title">촨거 위수이자오 민장이루점 <span style="font-size:12px;color:#888;font-weight:400">船歌·鱼水饺 青岛菜</span></h2>
+          <div class="card-meta">칭다오 시난구 민장이루 57호(롄화각 찻집 맞은편) · 매일 10:00~22:00(구글 표기 10:30~22:30)</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 먹물오징어 만두 <b>49위안</b>/18개 · 조기 만두 46위안 · 삼치 만두 39위안 · 새우 만두 46위안 · 4대가 전가복 59위안/6개 · 해물 전가복 89위안/24개 · 해장라오판 79위안</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>계속 만두를 먹어봤지만 <b>"여기가 제일 맛있다"</b>는 후기 — 속이 알차고 양도 많음</li>
+                <li>4색 만두(흰 삼치·노랑 조기·초록 새우·검정 오징어)가 한 접시에 나와 사진이 잘 나옴</li>
+                <li>2009년 시작한 생선 물만두 전문점으로 《혀끝으로 만나는 중국》·상하이협력기구 만찬에 소개된 브랜드</li>
+                <li>매장이 깨끗하고 직원이 친절, 다엔핑 打卡(체크인)하면 작은 선물을 줌</li>
+                <li>만두 외에 칭다오 요리(해장라오판·매운 바지락)도 함께 시킬 수 있음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li>만두는 괜찮은데 <b>요리는 가격대가 있다</b>는 평(전복·해장 요리 70~90위안)</li>
+                <li>조기 만두엔 고수가 들어가 호불호가 갈림 — 뺄 수 있으니 주문 때 말하기</li>
+                <li>지점마다 맛·응대 편차가 있다는 후기, 구글 평점은 4.1(60건)로 낮은 편</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>인당 80~100위안 · 알리페이·위챗 결제 · 칭다오 시내 40여 개 지점(완샹청 B1·중산로·잔산점)이라 가까운 곳에서 먹어도 됨 · 점심 피크엔 10~20분 대기</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.5·인당 100위안, 트립닷컴 4.7·리뷰 1,400건(2026-12-16 조회). 메뉴 가격은 2025-10 지점 메뉴판 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/3686344" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn4">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 중국 · 칭다오 开海·红岛海鲜虾水饺 八大关店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="칭다오">
+          <img class="food-photo" src="img/china-qingdao-kaihai.jpg" alt="카이하이 간판 쌍새우 만두 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 칭다오</span>
+              <span class="tag">해산물 만두</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">다엔핑 리뷰 2만건 · 1인 116위안</div>
+            </div>
+          </div>
+          <h2 class="card-title">카이하이 홍다오 해물 새우만두 팔대관점 <span style="font-size:12px;color:#888;font-weight:400">开海·红岛海鲜虾水饺</span></h2>
+          <div class="card-meta">칭다오 시난구 신잔루 2호(옌안싼루역 A출구 420m) · 11:00~14:30 · 17:00~21:30</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 간판 쌍새우만두 <b>33위안</b> · 간판 새우만두 58위안 · 정품 전가복 만두 58위안 · 라차오홍다오화하(바지락볶음) 32위안 · 폭초샤오바오위(전복) 98위안 · 해장라오판 188위안</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>만두 하나에 <b>통새우</b>가 들어 있어 씹는 맛과 단맛이 살아 있다는 평</li>
+                <li>수조에서 직접 고른 해산물을 조리법까지 지정해 주문하는 재미, 신선도 만족</li>
+                <li>직원이 차를 계속 따라주고 그릇을 바꿔주는 등 응대가 좋다는 후기</li>
+                <li>팔대관·제2해수욕장과 가까워 관광 동선과 묶기 좋음, 아이 동반 편함</li>
+                <li>칭다오 현지인에게 "손님 모시기 좋은 집"으로 통한다는 후기, 콜키지 프리</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li><b>가격이 높다</b> — 2명이 1,000위안 넘게 나온 사례, 인당 200위안 후기도 있음</li>
+                <li>11시 오픈인데 10:50부터 주문이 시작되고 금방 만석 — 웨이팅 각오</li>
+                <li>간판 蝶鱼头 198위안은 "양이 적다"는 불만, 해산물은 시가·무게 확인 필요</li>
+                <li>1인당 茶位费 3위안이 붙음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>예약 가능(0532-8388-2777) · 오픈 직전 도착 권장 · 재료 선택 → 조리법 지정 → 개수 주문 순서 · 알리페이·위챗·카드 결제</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.8·리뷰 20,116건(2026-12-16 조회, 구글 4.7·15건), 메뉴 가격은 다엔핑 추천 메뉴 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/8461226" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn5">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 중국 · 칭다오 双合园·海鲜水饺 湛山店 · 2026-12-16 다엔핑 기준 -->
+        <article class="card" data-country="중국" data-city="칭다오">
+          <img class="food-photo" src="img/china-qingdao-shuangheyuan.jpg" alt="솽허위안 해물 물만두 단면 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">중국 · 칭다오</span>
+              <span class="tag">4색 해물만두</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">다엔핑 리뷰 5,287건 · 1인 73위안</div>
+            </div>
+          </div>
+          <h2 class="card-title">솽허위안 해물 만두 잔산점 <span style="font-size:12px;color:#888;font-weight:400">双合园·海鲜水饺 青岛菜</span></h2>
+          <div class="card-meta">칭다오 시난구 옌안싼루 109호 B2-15(즈취안루역) · 매일 11:00~21:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 해물 전가복 만두 <b>79위안</b> · 샹젠샤빙(새우전) 79위안 · 먹물 만두 49위안 · 삼치 만두 39위안 · 라오칭다오 다파이 65위안 · 칭다오 쏸라탕 12위안</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 리뷰 5</h4>
+              <ul>
+                <li>인당 73위안으로 <b>칭다오 만두집 중 가성비</b>가 좋다는 평</li>
+                <li>전가복 만두 20개가 4가지 색·4가지 속(삼치·먹물·조기·성게)으로 나오고 <b>성게 만두가 인기</b></li>
+                <li>대기할 때 팝콘·토마토를 주고, 나갈 때 팝콘을 선물로 챙겨줌</li>
+                <li>매장이 밝고 깨끗하며 직원 응대가 빨라 가족 식사에 좋다는 후기</li>
+                <li>1985년 시작한 칭다오 노포 브랜드(2001년 법인 설립)로 지점이 20여 곳</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 리뷰</h4>
+              <ul>
+                <li>주말 저녁엔 <b>1시간 넘게 대기</b>한다는 후기 — 오픈 시간에 맞춰 가는 편이 나음</li>
+                <li>메뉴가 만두 중심이라 요리 가짓수가 적음</li>
+                <li>잔산·즈취안루 쪽이라 팔대관·중산로 관광지에서는 조금 떨어짐</li>
+                <li>피크 시간엔 홀이 시끄럽다는 평</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·결제 팁</strong>입구 카운터에서 메뉴판 보고 주문 · 대기 시 팝콘·음료 무료 · 알리페이·위챗 결제 · 만두만 먹고 나오면 2인 150위안 안쪽</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 다엔핑 평점 4.8·리뷰 5,287건(2026-12-16 조회, 트립닷컴 4.9·293건), 메뉴 가격은 다엔핑 추천 메뉴 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.dianping.com/shop/3888121" target="_blank" rel="noopener">다엔핑 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-cn6">찜하기</button>
+          </div>
+        </article>
+
 
 
         <!-- 일본 · 삿포로 오쿠시바 쇼텐 에키마에 소세이지 · 2026-12-15 구글 기준 -->
@@ -4696,7 +4967,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261215sync"></script>
+<script src="assets/damoyo-data.js?v=20261216china"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');

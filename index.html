@@ -41,7 +41,7 @@
     <button class="nav-tab active" data-tab="travel"><span class="nt-full">✈️ 항공·숙소·차</span><span class="nt-short">✈️ 항공·숙소</span></button>
     <button class="nav-tab" data-tab="deals">🔥 핫딜·공구</button>
     <button class="nav-tab" data-tab="fx">💱 환율·환전</button>
-    <button class="nav-tab" data-tab="food">🍜 맛집</button>
+    <button class="nav-tab" data-tab="food">🍜 맛집·스파</button>
   </nav>
 
   <!-- ==================== TAB 1: TRAVEL ==================== -->
@@ -178,6 +178,13 @@
             <button class="pb-link" type="button" id="pack-food-go">맛집 탭에서 전체 보기 →</button>
           </div>
           <ul class="pack-food" id="pack-food"></ul>
+        </div>
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">💆 이 도시 마사지·스파</span>
+            <button class="pb-link" type="button" id="pack-spa-go">마사지 탭에서 전체 보기 →</button>
+          </div>
+          <ul class="pack-food" id="pack-spa"></ul>
         </div>
 
         <div class="pack-block">
@@ -1092,7 +1099,7 @@
 
     <div class="seg-switch">
       <button class="seg-btn active" data-food-scope="dom">🇰🇷 국내 맛집 (시·군·구)</button>
-      <button class="seg-btn" data-food-scope="overseas">🌏 해외 맛집 (구글 평점순)</button>
+      <button class="seg-btn" data-food-scope="overseas">🌏 해외 맛집·마사지 (구글 평점순)</button>
     </div>
 
     <!-- DOMESTIC FOOD HIERARCHY -->
@@ -2345,13 +2352,19 @@
 
     <!-- OVERSEAS FOOD HIERARCHY (Google Rating Sorted, Major Cities First) -->
     <div id="food-overseas-panel" class="hidden">
+      <div class="chips" id="spa-chips" style="margin-bottom:8px;">
+        <button class="chip" id="spa-only-chip" data-food-cat="마사지" aria-pressed="false" style="border-color:#3f3d9e;color:#3f3d9e;font-weight:700;">💆 마사지·스파만 보기 (6)</button>
+      </div>
       <div class="chips" id="ov-lvl1">
-        <button class="chip active" data-country="all">전체 (22)</button>
+        <button class="chip active" data-country="all">전체 (28)</button>
         <button class="chip" data-country="일본">🇯🇵 일본 (12)</button>
         <button class="chip" data-country="중국">🇨🇳 중국 (4)</button>
         <button class="chip" data-country="대만">🇹🇼 대만 (2)</button>
-        <button class="chip" data-country="태국">🇹🇭 태국 (2)</button>
-        <button class="chip" data-country="베트남">🇻🇳 베트남 (2)</button>
+        <button class="chip" data-country="태국">🇹🇭 태국 (5)</button>
+        <button class="chip" data-country="베트남">🇻🇳 베트남 (5)</button>
+      </div>
+      <div class="warn-note" style="margin-bottom:12px;">
+        ✅ 해외 맛집은 <b>구글 평점·리뷰</b> 기준으로 정리했어요. <br>💆 <b>마사지·스파 6곳 신규</b> — 다낭 퀸 스파 다낭 · 골든 로터스 스파 1호점 · 럭셔리 허벌 스파, 방콕 헬스랜드 아속점 · 렛츠릴랙스 터미널21 · 디바나 디바인 스파. 공식 가격표와 구글 리뷰를 <b>2026-12-15</b>에 직접 확인했고, 원화는 <b>100동=5.10원 · 1바트=38.88원</b> 기준입니다. 위의 <b>💆 마사지·스파만 보기</b> 칩으로 한 번에 모아 볼 수 있어요.
       </div>
       <div class="sub-chips hidden" id="ov-lvl2">
         <button class="sub-chip active" data-city="all">일본 전체</button>
@@ -3190,6 +3203,306 @@
             <button class="btn" type="button" data-fav="food-o17">찜하기</button>
           </div>
         </article>
+        <!-- ===== 💆 마사지·스파 6곳 (다낭 3 · 방콕 3) — 2026-12-15 공식 가격표·구글 리뷰 직접 확인, 광고·협찬 없음 ===== -->
+        <!-- 💆 다낭 1 · 퀸 스파 다낭 -->
+        <article class="card" data-country="베트남" data-city="다낭" data-cat="마사지" data-course="타이 오일 90분 750,000동(≈38,250원)">
+          <img class="food-photo" src="img/spa-danang-1-queenspa.jpg" alt="퀸 스파 다낭 핫스톤 마사지 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 2,730개</div>
+            </div>
+          </div>
+          <h2 class="card-title">퀸 스파 다낭 <span style="font-size:12px;color:#888;font-weight:400">Queen Spa Danang</span></h2>
+          <div class="card-meta">144 Phạm Cự Lượng, An Hải, Sơn Trà · 매일 08:30~22:00 · 한시장 그랩 5분(약 42,000동)</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 타이 오일 60분 500,000동(≈25,500원) · 90분 750,000동(≈38,250원) · 타이 마사지(Body Thai) 70분 650,000동(≈33,150원) · 대나무+오일 90분 800,000동(≈40,800원) · 발관리 60분 500,000동(≈25,500원) · 샤워실·짐 보관 무료</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>다낭에서 가장 오래된 스파 — 구글 4.8점·리뷰 2,700여 건, 예약은 카톡·와츠앱으로 한국어 응대</li>
+                <li>시술 전 설문지로 압 강도·집중 부위를 정하고, 중간중간 "괜찮아요?" 물으며 조절</li>
+                <li>대나무·캔들·핫스톤·허브백 등 특색 코스가 많고, 이집트·아랍·열대우림 테마 2인실/가족실 요청 가능</li>
+                <li>끝나고 코코넛 쿠키·푸딩·따뜻한 차 — 무료 샤워실과 짐 보관으로 출국 전 마지막 코스로 좋음</li>
+                <li>한시장·시내에서 그랩 5분 거리, 다낭 시내 첫 스파로 이름값 하는 곳</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>봉사료·팁 규정이 홈페이지에 없음 — "가격에 의무 팁이 포함"이라는 방문 후기도 있어 리셉션에 확인 필요</li>
+                <li>담당 테라피스트에 따라 압이 약하고 전문성이 떨어진다는 후기(핫스톤 시간이 짧았다는 지적)</li>
+                <li>오일 코스는 일회용 팬티까지 갈아입어야 해 첫 방문이면 당황할 수 있음</li>
+                <li>예약 없이 가면 대기 — 저녁 시간대는 만실인 경우가 잦음</li>
+                <li>한시장·시내 중심에서 강 건너편(1.6km)이라 도보보다 그랩 이동이 사실상 필수</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            카톡(queenspadn)·와츠앱(+84 932 429 429) 또는 홈페이지 예약 · 커플·가족은 2인실/패밀리룸 사전 요청 · 팁은 규정이 없어 리셉션 확인 · 마사지 후 샤워실 무료
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 가격표(queenspa.vn, 2026-12 확인)와 구글 리뷰를 그대로 옮겼습니다. 환율 100동 = 5.10원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=16.05976,108.23640" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://www.queenspadanang.vn/en/dich-vu-3/foot-massage/" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-q1">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 💆 다낭 2 · 골든 로터스 오리엔탈 오가닉 스파 1호점 -->
+        <article class="card" data-country="베트남" data-city="다낭" data-cat="마사지" data-course="아로마 오일 90분 490,000동(≈24,990원) + 봉사료">
+          <img class="food-photo" src="img/spa-danang-2-goldenlotus.jpg" alt="골든 로터스 오리엔탈 오가닉 스파 내부 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 13,468개</div>
+            </div>
+          </div>
+          <h2 class="card-title">골든 로터스 스파 1호점 <span style="font-size:12px;color:#888;font-weight:400">Golden Lotus Oriental Organic Spa</span></h2>
+          <div class="card-meta">209 Trần Phú, Phước Ninh, Hải Châu(다낭 대성당 도보) · 매일 09:00~22:00 · 3개 지점 운영</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 발마사지 60분 350,000동(≈17,850원) · 아로마 오일 90분 490,000동(≈24,990원) · 핫스톤 90분 530,000동(≈27,030원) · 몸+핫스톤 백 90분 590,000동(≈30,090원) · 허브볼 90분 650,000동(≈33,150원) · 표시가에 봉사료 별도(60분 약 7만동·90분 약 10만동)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>구글 4.9점·리뷰 13,000여 건으로 다낭 최다 리뷰, 다낭 대성당에서 도보권</li>
+                <li>카카오톡 채널로 한국어 예약·상담, 한국인 매니저 응대</li>
+                <li>남녀 분리 탈의실·개인 사물함·샤워실을 따로 운영해 위생적으로 깔끔</li>
+                <li>마사지 후 망고·생강차 등 애프터 서비스가 푸짐하고, 2인 이상 픽업·픽드랍 요청 가능</li>
+                <li>발마사지 60분 35만동(≈17,850원)부터 시작해 입문 코스가 부담 없음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>표시가에 봉사료(서비스차지)가 별도 — 60분 약 7만동·90분 약 10만동이 더 붙어 실제 결제액이 15~20% 높음</li>
+                <li>최대 코스가 90분 — 2시간 이상 받고 싶으면 다른 샵으로 가야 함</li>
+                <li>관광객 비중이 높아 인기 시간대는 예약 필수, 15분 이상 늦으면 노쇼 처리</li>
+                <li>페이셜 콤보는 "몸만 받는 게 낫다"는 후기가 있음(트러블·담당자 응대 불만)</li>
+                <li>지점이 3곳(1호점·미케 63 Hà Bổng·한시장 76 Hùng Vương)이라 예약한 지점을 꼭 확인해야 함</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            카카오톡 채널 '골든로터스 in 다낭스파'로 예약 · 현금 결제 위주(카드 수수료 있을 수 있음) · 픽업·픽드랍은 2인 이상 1회 제공(거리 조건 확인) · 예약 시간 15분 전 도착 권장
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 메뉴(gloospa.com)·방문 후기·구글 리뷰를 그대로 옮겼습니다. 환율 100동 = 5.10원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=16.064703,108.223642" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://gloospa.com/" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-q2">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 💆 다낭 3 · 럭셔리 허벌 스파 -->
+        <article class="card" data-country="베트남" data-city="다낭" data-cat="마사지" data-course="허벌 아로마 60분 630,000동(≈32,130원)">
+          <img class="food-photo" src="img/spa-danang-3-herbalspa.jpg" alt="럭셔리 허벌 스파 발 마사지 좌석 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 7,968개</div>
+            </div>
+          </div>
+          <h2 class="card-title">럭셔리 허벌 스파 <span style="font-size:12px;color:#888;font-weight:400">Luxury Herbal Spa</span></h2>
+          <div class="card-meta">201 D. Đình Nghệ, An Hải, Sơn Trà · 매일 09:00~22:30 · 미케비치 차 4분</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 허벌 아로마(Herbal Aroma Journey) 60분 630,000동(≈32,130원) · 90분 860,000동(≈43,860원) · 120분 1,150,000동(≈58,650원) · 지압·타이식 건식 60분 680,000동(≈34,680원) · 목·어깨 60분 600,000동(≈30,600원) · 포핸즈 60분 1,350,000동(≈68,850원)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>구글 4.9점·리뷰 약 8,000건, 미케비치에서 차 4분 거리</li>
+                <li>한국어 설문지·메뉴판에 카톡 예약 — 압 강도, 집중 부위, 팔꿈치·무릎 사용 여부까지 체크</li>
+                <li>베드에 "테라피스트가 마음에 안 들면 바로 교체 요청" 안내문을 두는 시스템이 인상적</li>
+                <li>손·발에 따뜻한 찜질 주머니를 얹어 주고, 끝나면 수프·요거트·수박·코코넛 쿠키 애프터티</li>
+                <li>개인 사물함·샤워실 완비, 오일 향을 직접 맡아보고 고를 수 있음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>가격대가 로컬 샵의 1.5~2배 — 아로마 60분 63만동(≈32,130원), 90분 86만동(≈43,860원)</li>
+                <li>팁은 의무가 아니지만 별도 — 현금을 준비해 두는 편이 좋음</li>
+                <li>오일 향이 라벤더·코코넛·로즈 등 몇 종류로 한정</li>
+                <li>인기 샵이라 당일 예약은 어렵고, '럭셔리'와 '부티크' 두 건물로 나뉘어 있어 예약 지점 확인 필요</li>
+                <li>지압·건식 코스는 옷을 입고 진행 — 오일 마사지를 원하면 코스를 먼저 확인해야 함</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            herbalspa.vn 또는 카카오톡 예약(2인 이상 90분 이상은 무료 픽드랍 후기 있음) · 홈페이지 할인코드(예: VISITDANANG15, 15%)나 클룩 예약이 더 저렴 · 20분 일찍 도착해 설문지 작성 권장
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 가격표(herbalspa.vn, 2026)와 구글 리뷰·방문 후기를 그대로 옮겼습니다. 환율 100동 = 5.10원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=16.069025,108.237026" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://herbalspa.vn/vi/bang-gia-dich-vu/bang-gia-56.html" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-q3">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 💆 방콕 1 · 헬스랜드 아속점 -->
+        <article class="card" data-country="태국" data-city="방콕" data-cat="마사지" data-course="타이 마사지 120분 700밧(≈27,216원)">
+          <img class="food-photo" src="img/spa-bangkok-1-healthland.jpg" alt="헬스랜드 아속점 건물 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.2</div>
+              <div class="price-sub">구글 7,780개</div>
+            </div>
+          </div>
+          <h2 class="card-title">헬스랜드 아속점 <span style="font-size:12px;color:#888;font-weight:400">Health Land Spa &amp; Massage Asoke</span></h2>
+          <div class="card-meta">55/5 Sukhumvit 21 Rd, Khlong Toei Nuea · 매일 09:00~23:00 · BTS 아속·MRT 수쿰빗 도보 5~10분</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 타이 마사지 120분 700밧(≈27,216원) · 발마사지 60분 400밧(≈15,552원) · 타이+허브 찜질 120분 1,050밧(≈40,824원) · 아로마 오일 90분 1,200밧(≈46,656원) · 120분 1,500밧(≈58,320원)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>2시간 타이 마사지 700밧(≈27,216원) — 방콕 대형 스파 가운데 가성비 최고 수준</li>
+                <li>BTS 아속에서 도보 5~10분, 터미널21 바로 뒤라 쇼핑·식사와 동선이 좋음</li>
+                <li>6층 규모 대형 건물에 방이 많아 예약 없이 워크인도 대체로 가능</li>
+                <li>수건·유니폼·샤워실이 깔끔하고, 아침 9시부터 밤 11시까지 매일 운영</li>
+                <li>발 400밧·아로마 1,200밧 등 시간대별 선택지가 넓어 일행과 코스를 나눠 받기 좋음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>담당 테라피스트 편차가 큼 — "교육을 받은 것 같지 않다"는 1점 후기도 다수</li>
+                <li>팁 100~200밧을 기대하고, 카운터에서 팁을 재촉했다는 후기</li>
+                <li>카드 결제 시 5% 수수료가 붙어 현금이 유리</li>
+                <li>저녁·주말에는 15~20분 대기, 단체 관광객으로 붐벼 조용한 분위기는 아님</li>
+                <li>예약 시간보다 늦게 끝나거나 2시간 코스가 짧게 끝났다는 후기도 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            저녁·주말은 예약 권장(전화 +66 2 261 1110) · 팁 100~200밧 별도 · 카드 결제 5% 수수료 · 타이 마사지는 갈아입을 옷 제공
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 가격표(healthlandspa.com, 2026-10~11)와 구글 리뷰를 그대로 옮겼습니다. 환율 1바트 = 38.88원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=13.740865,100.560925" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://www.healthlandspa.com/en/spa-%26-massage/treatments" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-b1">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 💆 방콕 2 · 렛츠릴랙스 터미널21 아속점 -->
+        <article class="card" data-country="태국" data-city="방콕" data-cat="마사지" data-course="타이 마사지 120분 1,300밧(≈50,544원)">
+          <img class="food-photo" src="img/spa-bangkok-2-letsrelax.jpg" alt="렛츠릴랙스 스파 발 마사지룸 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.0</div>
+              <div class="price-sub">구글 1,184개</div>
+            </div>
+          </div>
+          <h2 class="card-title">렛츠릴랙스 터미널21 <span style="font-size:12px;color:#888;font-weight:400">Let's Relax Spa Terminal 21 Asok</span></h2>
+          <div class="card-meta">터미널21 아속 6층, 88 Sukhumvit Soi 19 · 매일 10:00~24:00 · BTS 아속 1분</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 타이 마사지 120분 1,300밧(≈50,544원) · 발마사지 45분 650밧(≈25,272원) · 60분 875밧(≈34,020원) · 포핸즈 타이 60분 1,400밧(≈54,432원) · 타이+허브 찜질 120분 1,500밧(≈58,320원) · 아로마 60분 1,400밧(≈54,432원)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>터미널21 6층 — BTS 아속에서 1분, 쇼핑·식사 후 바로 들르는 동선</li>
+                <li>태국 최대 체인다운 청결·향·음악 등 시설이 표준화되어 있고 예약은 홈페이지·클룩으로 간단</li>
+                <li>끝나고 망고 스티키라이스와 차를 주는데 "이게 제일 만족스러웠다"는 후기 다수</li>
+                <li>부모님·가족 모시고 가기 무난하고, 밤 12시까지 열어 늦은 일정에도 맞음</li>
+                <li>타이 120분 1,300밧·발 45분 650밧 등 코스와 시간 선택 폭이 넓음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>길거리 샵의 2~2.5배 가격 — "이 값이면 다른 곳에서 두 번 받겠다"는 후기</li>
+                <li>테라피스트 복불복 — 압을 강하게 요청해도 무시했다는 1점 후기</li>
+                <li>발 씻기 생략 등 지점·담당자별 절차 편차가 있다는 지적</li>
+                <li>저녁·주말은 예약 필수에 대기까지 길어질 수 있음</li>
+                <li>팁·업셀 압박 후기, 태국인 손님에게 응대가 불친절했다는 평가도 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            홈페이지·클룩 사전 예약 권장(late 밤 시간대는 마감 있음) · 팁은 자율이지만 소액 현금 준비 · 터미널21 주차장 이용(쇼핑 시 할인)
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 가격표(letsrelaxspa.com, 2026)와 구글 리뷰를 그대로 옮겼습니다. 환율 1바트 = 38.88원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=13.737758,100.560717" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://letsrelaxspa.com/branches/bangkok-terminal-21-asok/" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-b2">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 💆 방콕 3 · 디바나 디바인 스파 -->
+        <article class="card" data-country="태국" data-city="방콕" data-cat="마사지" data-course="아로마 바디 90분 2,350밧(≈91,368원)">
+          <img class="food-photo" src="img/spa-bangkok-3-divana.jpg" alt="디바나 디바인 스파 입구 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag" style="background:#eef0ff;color:#3f3d9e;font-weight:700;white-space:nowrap;">💆 마사지</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">구글 897개</div>
+            </div>
+          </div>
+          <h2 class="card-title">디바나 디바인 스파 <span style="font-size:12px;color:#888;font-weight:400">divana divine spa</span></h2>
+          <div class="card-meta">103 Thonglor Soi 17, Sukhumvit 55 · 토~월 10:00~23:00 · 화~금 11:00~23:00(마지막 예약 21:00)</div>
+          <div class="vibe-box">💆 <b>대표 코스·가격</b>: 아로마 바디 90분 2,350밧(≈91,368원) · 로즈가든&amp;콜라겐 180분 6,450밧(≈250,776원) · 오가닉 골든실크 210분 8,150밧(≈316,872원) · 샴페인 망고 210분 9,900밧(≈384,912원) · 7일 전 예약 20%·온라인 결제 10% 할인</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 5</h4>
+              <ul>
+                <li>통로의 흰 목조 저택과 정원 — 방콕에서 손꼽히는 공간미, 커플룸·기념일용으로 좋음</li>
+                <li>2001년부터 이어온 브랜드로 시그니처 오일·제품을 직접 개발해 사용</li>
+                <li>웰컴 보리·판단차, 페어웰 레몬그라스차까지 리추얼이 정돈되어 있음</li>
+                <li>7일 전 예약 20%, 온라인 결제 10% 할인 — 미리 잡으면 체감가가 크게 낮아짐</li>
+                <li>아로마 90분 2,350밧 — 프리미엄 가격대지만 시설·응대 만족도가 높다는 평가</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 5</h4>
+              <ul>
+                <li>방콕 최상위 가격 — 시그니처 210분은 8,150~9,900밧(≈31만~38만원)</li>
+                <li>주차 공간이 3대뿐 — BTS 통로역 도보나 툭툭 픽업을 요청해야 함</li>
+                <li>예약 없이는 사실상 이용이 어렵고, 15분 늦으면 노쇼 처리</li>
+                <li>화~금은 11시 오픈 — 오전 일찍 일정으로 잡으면 헛걸음</li>
+                <li>일부 룸이 어둡고 옆 식당 요리 냄새가 났다거나 응대가 불친절했다는 후기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box">
+            <strong>🅿️ 예약·팁·이용 조건</strong>
+            온라인 사전 예약 사실상 필수(마지막 예약 21:00) · 팁 자율 · 툭툭 픽업은 통로역에서 사전 요청 · 주차 3대뿐
+          </div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 공식 가격표(divanawellness.com, 2026-12 확인)와 구글 리뷰를 그대로 옮겼습니다. 환율 1바트 = 38.88원 기준.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=13.73570,100.58140" target="_blank" rel="noopener">Google 지도</a>
+            <a class="btn" href="https://www.divanawellness.com/en/spa/divine-spa-thonglor/" target="_blank" rel="noopener">공식 가격표</a>
+            <button class="btn" type="button" data-fav="spa-b3">찜하기</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -3998,33 +4311,67 @@
     });
   }
 
-  // Tab 2 Overseas Hierarchy: Country -> City
+  // Tab 2 Overseas Hierarchy: Country -> City + 💆 마사지 전용 칩
   const ovLvl1 = document.querySelectorAll('#ov-lvl1 .chip');
   const ovLvl2Wrap = document.getElementById('ov-lvl2');
   const ovLvl2 = document.querySelectorAll('#ov-lvl2 .sub-chip');
   const ovCards = document.querySelectorAll('#food-ov-list .card');
+  const spaChip = document.getElementById('spa-only-chip');
+  let ovCountry = 'all';
+  let ovCity = 'all';
+  let spaOnly = false;
+
+  function applyOvFilter() {
+    ovCards.forEach(card => {
+      const isSpa = card.dataset.cat === '마사지';
+      const okSpa = !spaOnly || isSpa;
+      const okCountry = ovCountry === 'all' || card.dataset.country === ovCountry;
+      const okCity = ovCountry !== '일본' || ovCity === 'all' || card.dataset.city === ovCity;
+      card.classList.toggle('hidden', !(okSpa && okCountry && okCity));
+    });
+  }
+
+  // 마사지 칩을 켜면 나라·도시 필터를 '전체'로 되돌려 6곳을 한 번에 보여 준다.
+  function setSpaOnly(on) {
+    spaOnly = on;
+    if (spaChip) {
+      spaChip.classList.toggle('active', on);
+      spaChip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (on) {
+      ovCountry = 'all';
+      ovCity = 'all';
+      ovLvl1.forEach(x => x.classList.toggle('active', x.dataset.country === 'all'));
+      ovLvl2Wrap.classList.add('hidden');
+    }
+  }
+
   ovLvl1.forEach(c => {
     c.addEventListener('click', () => {
-      const country = c.dataset.country;
+      ovCountry = c.dataset.country;
+      ovCity = 'all';
+      setSpaOnly(false);
       ovLvl1.forEach(x => x.classList.toggle('active', x === c));
-      ovLvl2Wrap.classList.toggle('hidden', country !== '일본');
-      if (country === '일본') {
+      ovLvl2Wrap.classList.toggle('hidden', ovCountry !== '일본');
+      if (ovCountry === '일본') {
         ovLvl2.forEach((x, idx) => x.classList.toggle('active', idx === 0));
       }
-      ovCards.forEach(card => {
-        card.classList.toggle('hidden', country !== 'all' && card.dataset.country !== country);
-      });
+      applyOvFilter();
     });
   });
   ovLvl2.forEach(c => {
     c.addEventListener('click', () => {
-      const city = c.dataset.city;
+      ovCity = c.dataset.city;
       ovLvl2.forEach(x => x.classList.toggle('active', x === c));
-      ovCards.forEach(card => {
-        card.classList.toggle('hidden', card.dataset.country !== '일본' || (city !== 'all' && card.dataset.city !== city));
-      });
+      applyOvFilter();
     });
   });
+  if (spaChip) {
+    spaChip.addEventListener('click', () => {
+      setSpaOnly(!spaOnly);
+      applyOvFilter();
+    });
+  }
 
   // Tab 3 Deals Filter
   const dealChips = document.querySelectorAll('#deal-chips .chip');
@@ -4259,6 +4606,7 @@
     document.querySelectorAll(sel).forEach(card => {
       const hit = cfg.domSido ? card.dataset.sido === cfg.domSido : card.dataset.city === cfg.city;
       if (!hit) return;
+      if (card.dataset.cat === '마사지') return;
       const titleEl = card.querySelector('.card-title');
       let name = '';
       if (titleEl) {
@@ -4283,6 +4631,29 @@
       });
     });
     return items.slice(0, 3);
+  }
+
+  // 마사지·스파 카드(data-cat="마사지")에서 상호·평점·대표 코스를 읽는다 — 도시별 최대 2곳.
+  function packSpa(cfg) {
+    const items = [];
+    if (cfg.domSido) return items;
+    document.querySelectorAll('#food-ov-list .card').forEach(card => {
+      if (card.dataset.cat !== '마사지') return;
+      if (card.dataset.city !== cfg.city) return;
+      const titleEl = card.querySelector('.card-title');
+      let name = '';
+      if (titleEl) {
+        const own = Array.from(titleEl.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+        name = own || titleEl.textContent.trim();
+      }
+      const ratingEl = card.querySelector('.price-main');
+      items.push({
+        name: name,
+        rating: ratingEl ? ratingEl.textContent.replace('★', '').trim() : '',
+        course: card.dataset.course || ''
+      });
+    });
+    return items.slice(0, 2);
   }
 
   function renderPack(code, outD, inD, perPerson) {
@@ -4338,6 +4709,20 @@
     }
     const foodGo = document.getElementById('pack-food-go');
     if (foodGo) foodGo.textContent = (foods.length ? '이 도시 맛집 ' + foods.length + '곳 ' : '맛집 ') + '전체 보기 →';
+
+    // ②-1 이 도시 마사지·스파 — 마사지 탭 카드에서 1~2곳
+    const spas = packSpa(cfg);
+    const spaBox = document.getElementById('pack-spa');
+    const spaBlock = spaBox ? spaBox.closest('.pack-block') : null;
+    // 마사지 카드가 없는 도시(국내 등)에서는 블록째 숨긴다.
+    if (spaBlock) spaBlock.style.display = spas.length ? '' : 'none';
+    if (spaBox && spas.length) {
+      spaBox.innerHTML = spas.map(s =>
+        '<li><div class="pk-f-head"><span class="pk-f-name">' + packEsc(s.name) + '</span>' +
+        (s.rating ? '<span class="pk-star">★' + packEsc(s.rating) + '</span>' : '') + '</div>' +
+        '<div class="pk-f-meta">' + packEsc(s.course) + '</div></li>'
+      ).join('');
+    }
 
     // ③ 맞춤 공구템 — 도시 국가에 맞는 세트 하나만 보여 준다(링크는 파일에 적어 둔 그대로)
     const ggBox = document.getElementById('pack-gonggu');
@@ -4401,11 +4786,24 @@
     if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // ③ 마사지 탭으로 — 마사지 칩을 켜 둔 채로 넘어간다
+  function packGoSpa() {
+    const tab = document.querySelector('.nav-tab[data-tab="food"]');
+    if (tab) tab.click();
+    const seg = document.querySelector('[data-food-scope="overseas"]');
+    if (seg) seg.click();
+    if (spaChip && !spaOnly) spaChip.click();
+    const sec = document.getElementById('tab-food');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   if (packEl) {
     const packFxGo = document.getElementById('pack-fx-go');
     if (packFxGo) packFxGo.addEventListener('click', packGoFx);
     const packFoodGo = document.getElementById('pack-food-go');
     if (packFoodGo) packFoodGo.addEventListener('click', packGoFood);
+    const packSpaGo = document.getElementById('pack-spa-go');
+    if (packSpaGo) packSpaGo.addEventListener('click', packGoSpa);
     const packGgAll = document.getElementById('pack-gonggu-all');
     if (packGgAll) packGgAll.addEventListener('click', goDealsGonggu);
     const packGgBox = document.getElementById('pack-gonggu');

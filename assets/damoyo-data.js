@@ -93,6 +93,40 @@ window.DAMOYO_AIR_CODE = {
   KWJ_CJU: ['kwj', 'cju'], KWJ_GMP: ['kwj', 'gmp'], TPE: ['icn', 'tpe']
 };
 
+/* 트립닷컴 호텔 ID — 2026-12-15 브라우저로 하나씩 열어 이름·날짜까지 확인한 값.
+   영수증의 🏨 호텔 버튼이 도시 목록이 아니라 '그 호텔' 상세로 바로 열립니다.
+   값이 없는 노선(SHA 징라이 루자쭈이·TPE 레드 캐빈 인)은 트립닷컴에 같은 이름의 숙소가 없어
+   아래 hotels()가 호텔명 검색으로 대신 넘깁니다. */
+window.DAMOYO_HOTEL_ID = {
+  CJU: '1875914',      /* 신라스테이 제주 */
+  PUS: '135486396',    /* 더쉼호텔 부산역점 */
+  KIX: '35536156',     /* 소테츠 프레사 인 오사카-난바 */
+  TYO: '1841600',      /* 호텔 그레이서리 신주쿠 */
+  FUK: '70941704',     /* 호텔 오리엔탈 익스프레스 후쿠오카 나카스 카와바타 */
+  TAO: '12252847',     /* 엘레강스 호텔 칭다오 */
+  DAD: '128915998',    /* 코코리코 다낭 비치 호텔 */
+  KWJ_CJU: '1875914',
+  KWJ_GMP: '2031521'   /* 부띠크 호텔 SB 여의도 */
+};
+
+/* 렌터카 픽업지 — 트립닷컴 렌터카 목록 URL에 그대로 들어가는 값(2026-12-15 제주국제공항으로 실검증).
+   ptime/rtime은 'YYYY/MM/DD 10:00' 형식이고, 영수증이 고른 가는 날·오는 날로 채웁니다. */
+window.DAMOYO_CAR_PICK = {
+  CJU: { pcode: 'CJU', paddress: '제주국제공항', pcity: 737, pcityname: '제주시',
+    scountry: 42, countryname: '대한민국', lat: 33.506244, lon: 126.492902 },
+  KWJ_CJU: { pcode: 'CJU', paddress: '제주국제공항', pcity: 737, pcityname: '제주시',
+    scountry: 42, countryname: '대한민국', lat: 33.506244, lon: 126.492902 }
+};
+
+/* 교통패스·투어 검색어 — 영수증의 교통 항목과 같은 상품이 첫 줄에 뜨는지 브라우저로 확인한 값.
+   (오사카 주유 패스 / 도쿄 지하철 24·48·72시간권 / 후쿠오카 지하철 패스 1일권 / 다낭 국제공항 픽업) */
+window.DAMOYO_TOUR_KEYWORD = {
+  KIX: '오사카 주유 패스',
+  TYO: '도쿄 지하철',
+  FUK: '후쿠오카 지하철 패스',
+  DAD: '다낭 공항 픽업'
+};
+
 /* 트립닷컴 제휴(어필리에이트) 링크 — 2026-12-15 승인: Allianceid=11714046 · SID=338331036
    영수증의 항공권·호텔·렌터카 버튼 3개가 모두 이 파라미터를 답니다. */
 window.DAMOYO_AFF = { allianceId: '11714046', sid: '338331036' };
@@ -112,20 +146,38 @@ window.DAMOYO_TRIP = (function () {
         '&ddate=' + enc(o.outD) + '&rdate=' + enc(o.inD) + '&triptype=rt&class=y&quantity=' +
         (Math.round(Number(o.people) || 1)) + '&' + tail();
     },
-    /* 호텔: 도시 + 체크인·체크아웃 + 성인·객실 */
+    /* 호텔: 그 호텔 상세(호텔ID) + 체크인·체크아웃 + 성인·객실.
+       호텔ID가 없는 노선은 호텔명으로 트립닷컴 숙소 검색을 엽니다. */
     hotels: function (o) {
-      return 'https://kr.trip.com/hotels/list?keyword=' + enc(o.city || o.cityEn || '') +
-        '&checkin=' + enc(o.outD) + '&checkout=' + enc(o.inD) + '&adult=' +
-        (Math.round(Number(o.people) || 1)) + '&crn=' + (Math.round(Number(o.rooms) || 1)) +
-        '&' + tail();
+      var adult = Math.round(Number(o.people) || 1);
+      var crn = Math.round(Number(o.rooms) || 1);
+      var id = (window.DAMOYO_HOTEL_ID || {})[o.code] || '';
+      if (id) {
+        return 'https://kr.trip.com/hotels/detail/?hotelId=' + id +
+          '&checkIn=' + enc(o.outD) + '&checkOut=' + enc(o.inD) +
+          '&adult=' + adult + '&children=0&crn=' + crn + '&' + tail();
+      }
+      return 'https://kr.trip.com/hotels/list?keyword=' + enc(o.hotelName || o.city || o.cityEn || '') +
+        '&checkin=' + enc(o.outD) + '&checkout=' + enc(o.inD) +
+        '&adult=' + adult + '&crn=' + crn + '&' + tail();
     },
-    /* 렌터카: 대여 도시·기간 */
+    /* 렌터카: 픽업/반납 공항 + 가는 날·오는 날(10:00 기준) + 운전자 나이 30-60대 */
     carhire: function (o) {
-      return 'https://kr.trip.com/carhire/?' + tail();
+      var p = (window.DAMOYO_CAR_PICK || {})[o.code] || null;
+      if (!p) return 'https://kr.trip.com/carhire/?' + tail();
+      function stamp(d) { return enc(String(d || '').replace(/-(\d\d)-(\d\d)$/, '/$1/$2') + ' 10:00'); }
+      return 'https://kr.trip.com/carhire/online/list?scountry=' + p.scountry +
+        '&fromPage=Home&pcity=' + p.pcity + '&pcityname=' + enc(p.pcityname) +
+        '&ptime=' + stamp(o.outD) + '&pcode=' + p.pcode + '&paddress=' + enc(p.paddress) + '&ptype=1' +
+        '&pcountryname=' + enc(p.countryname) + '&plat=' + p.lat + '&plon=' + p.lon +
+        '&rcity=' + p.pcity + '&rcityname=' + enc(p.pcityname) + '&rtime=' + stamp(o.inD) +
+        '&rcode=' + p.pcode + '&raddress=' + enc(p.paddress) + '&rtype=1' +
+        '&rcountryname=' + enc(p.countryname) + '&rlat=' + p.lat + '&rlon=' + p.lon + '&age=30-60&' + tail();
     },
-    /* 교통패스·투어 (렌터카가 필요 없는 도시) */
+    /* 교통패스·투어 (렌터카가 필요 없는 도시) — 영수증에 적힌 패스 이름으로 검색 */
     tours: function (o) {
-      return 'https://kr.trip.com/things-to-do/list?keyword=' + enc(o.city || o.cityEn || '') + '&' + tail();
+      var kw = (window.DAMOYO_TOUR_KEYWORD || {})[o.code] || o.tourKeyword || o.city || o.cityEn || '';
+      return 'https://kr.trip.com/things-to-do/list?keyword=' + enc(kw) + '&' + tail();
     }
   };
 })();

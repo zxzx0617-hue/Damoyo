@@ -3454,7 +3454,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261215bundle2"></script>
+<script src="assets/damoyo-data.js?v=20261215trip3"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4243,10 +4243,16 @@
     const people = Math.max(1, Math.round(Number(o.people) || 1));
     const rooms = Math.max(1, Math.ceil(people / 2));
     if (bundleAir) bundleAir.href = window.DAMOYO_TRIP.flights({ airCodes: o.airCodes, outD: o.outD, inD: o.inD, people: people });
-    if (bundleHotel) bundleHotel.href = window.DAMOYO_TRIP.hotels({ city: o.city, cityEn: o.cityEn, outD: o.outD, inD: o.inD, people: people, rooms: rooms });
+    if (bundleHotel) bundleHotel.href = window.DAMOYO_TRIP.hotels({
+      code: o.code, hotelName: o.hotelName, city: o.city, cityEn: o.cityEn,
+      outD: o.outD, inD: o.inD, people: people, rooms: rooms
+    });
     if (bundleCar) {
-      const isCar = BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0;
-      bundleCar.href = isCar ? window.DAMOYO_TRIP.carhire({ city: o.city }) : window.DAMOYO_TRIP.tours({ city: o.city });
+      // 영수증의 교통 항목이 렌터카일 때만 렌터카 목록으로, 나머지는 그 도시 교통패스 검색으로 보냅니다.
+      const isCar = o.carLabel ? /렌터카/.test(o.carLabel) : BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0;
+      bundleCar.href = isCar
+        ? window.DAMOYO_TRIP.carhire({ code: o.code, outD: o.outD, inD: o.inD })
+        : window.DAMOYO_TRIP.tours({ code: o.code, city: o.city, cityEn: o.cityEn });
       bundleCar.textContent = isCar ? '🚗 렌터카' : '🎫 교통패스';
       bundleCar.title = isCar ? '렌터카 최저가 보기' : '교통패스·투어 보기';
     }
@@ -4270,7 +4276,7 @@
       bundleHotelCard.classList.add('hidden');
       if (priceAlert) priceAlert.classList.add('hidden');
       if (bundleShareBtn) bundleShareBtn.classList.add('hidden');
-      bundleApplyLinks({ airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: bundlePeople, arrCode: arrCode });
+      bundleApplyLinks({ code: code, hotelName: '', carLabel: '', airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: bundlePeople, arrCode: arrCode });
       renderBundleGonggu(arrCode);
       renderPack(arrCode, outD, inD, 0);
       if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(arrCode, { routeLabel: depLabel + ' ↔ ' + cityLabel }); } catch (e) {} }
@@ -4318,7 +4324,7 @@
       bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${d.hotel.name}</b><span>${d.hotel.subs}</span><span>리뷰 요약은 준비 중입니다. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
     }
 
-    bundleApplyLinks({ airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
+    bundleApplyLinks({ code: code, hotelName: d.hotel.name, carLabel: d.car.label, airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
     renderBundleGonggu(code);
     renderPack(code, outD, inD, c.perPerson);
     if (window.DAMOYO_MAP) {

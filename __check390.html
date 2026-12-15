@@ -27,9 +27,13 @@
       var chip = d.querySelector('#deal-chips .chip[data-filter="gonggu"]'); if (chip) chip.click();
       setTimeout(function () {
         if (CARD > 0) {
-          var cards = d.querySelectorAll('#deal-list .card');
-          var el = cards[CARD - 1] || cards[0];
-          w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+          var jump = function () {
+            var cards = d.querySelectorAll('#deal-list .card');
+            var el = cards[CARD - 1] || cards[0];
+            w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+          };
+          jump();
+          setTimeout(jump, 900);   // 지연 로딩 이미지로 위치가 밀리는 것 보정
           document.getElementById('cap').textContent = '390 × 760 · 공구 카드 #' + CARD;
         }
         if (MEASURE) {

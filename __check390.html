@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>390px 확인용 임시 미리보기</title>
 <style>
-  html,body{margin:0;background:#8b8b8b;font-family:Pretendard,system-ui,sans-serif}
-  .wrap{display:flex;gap:16px;padding:12px;align-items:flex-start}
-  .phone{width:390px;flex:0 0 390px}
-  .phone-cap{color:#fff;font-size:12px;font-weight:700;margin:0 0 6px}
-  iframe{width:390px;height:844px;border:0;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  html,body{margin:0;background:#3a3a3a;font-family:Pretendard,system-ui,sans-serif}
+  .wrap{padding:8px}
+  .phone-cap{color:#fff;font-size:11px;font-weight:700;margin:0 0 6px}
+  iframe{width:390px;height:760px;border:0;background:#fff;border-radius:10px;display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="phone">
-    <p class="phone-cap">390 × 844 · 핫딜·공구 탭(공구 칩)</p>
-    <iframe id="f1" src="index.html?m390"></iframe>
-  </div>
+  <p class="phone-cap" id="cap">390 × 760</p>
+  <iframe id="f1" src="index.html?m390"></iframe>
 </div>
 <script>
-  // 공구 칩을 눌러 7종 카드만 보이게 한 뒤, 가로 넘침을 재서 콘솔·배지에 표시
+  var CARD = Number(new URLSearchParams(location.search).get('card') || '0');
+  var MEASURE = new URLSearchParams(location.search).get('mode') === 'measure';
   var f = document.getElementById('f1');
   f.addEventListener('load', function () {
     setTimeout(function () {
@@ -28,24 +26,31 @@
       var deals = d.querySelector('.nav-tab[data-tab="deals"]'); if (deals) deals.click();
       var chip = d.querySelector('#deal-chips .chip[data-filter="gonggu"]'); if (chip) chip.click();
       setTimeout(function () {
-        var vw = w.innerWidth;
-        var bad = [];
-        d.querySelectorAll('body *').forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          if (r.width > 0 && r.right > vw + 0.5) bad.push((el.className || el.tagName) + '@' + Math.round(r.right));
-        });
-        var imgs = [].map.call(d.querySelectorAll('#deal-list .card img'), function (i) {
-          return i.alt.slice(0, 14) + ' ' + i.naturalWidth + 'x' + i.naturalHeight + ' w=' + Math.round(i.getBoundingClientRect().width);
-        });
-        var out = 'vw=' + vw + ' docScroll=' + d.documentElement.scrollWidth + ' bodyScroll=' + d.body.scrollWidth +
-                  ' overflow=' + bad.length + (bad.length ? ' :: ' + bad.slice(0, 8).join(' | ') : '') +
-                  ' || imgs: ' + imgs.join(' , ');
-        var b = document.createElement('div');
-        b.style.cssText = 'position:fixed;left:8px;bottom:8px;right:8px;background:#fff;color:#111;font-size:11px;padding:8px;border-radius:8px;line-height:1.4;z-index:9';
-        b.textContent = out;
-        document.body.appendChild(b);
-        document.title = (bad.length === 0 ? 'OK ' : 'OVERFLOW ') + vw;
-      }, 1200);
+        if (CARD > 0) {
+          var cards = d.querySelectorAll('#deal-list .card');
+          var el = cards[CARD - 1] || cards[0];
+          w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+          document.getElementById('cap').textContent = '390 × 760 · 공구 카드 #' + CARD;
+        }
+        if (MEASURE) {
+          var vw = w.innerWidth, bad = [];
+          d.querySelectorAll('body *').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            var cs = w.getComputedStyle(el);
+            if (r.width > 0 && r.right > vw + 0.5 && cs.position !== 'fixed') {
+              var p = el.parentElement, scrollAncestor = false;
+              while (p) { var ps = w.getComputedStyle(p); if (ps.overflowX === 'auto' || ps.overflowX === 'scroll') { scrollAncestor = true; break; } p = p.parentElement; }
+              if (!scrollAncestor) bad.push((el.className || el.tagName) + '@' + Math.round(r.right));
+            }
+          });
+          var b = document.createElement('div');
+          b.id = 'res';
+          b.style.cssText = 'margin-top:8px;background:#fff;color:#111;font-size:11px;padding:8px;border-radius:8px;line-height:1.45';
+          b.textContent = 'vw=' + vw + ' docScroll=' + d.documentElement.scrollWidth + ' bodyScroll=' + d.body.scrollWidth +
+            ' pageOverflow=' + bad.length + (bad.length ? ' :: ' + bad.slice(0, 8).join(' | ') : '');
+          document.querySelector('.wrap').appendChild(b);
+        }
+      }, 1100);
     }, 900);
   });
 </script>

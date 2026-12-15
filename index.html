@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261215r">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261215bundle">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -119,17 +119,6 @@
       <div class="finder-title">
         <span>🧾 올인원 3종 영수증</span>
         <span style="font-size:11px;color:var(--teal);font-weight:700;">항공+호텔+차 · 예상 합계</span>
-      </div>
-      <div class="fxcalc-quick" id="bundle-quick" style="margin:0 0 10px;">
-        <button class="btn" type="button" data-bundle="CJU|2027-01-19|2027-01-21">청주↔제주 1/19~21</button>
-        <button class="btn" type="button" data-bundle="KWJ_CJU|2027-01-19|2027-01-21">광주↔제주 1/19~21</button>
-        <button class="btn" type="button" data-bundle="KWJ_GMP|2027-01-19|2027-01-21">광주↔김포 1/19~21</button>
-        <button class="btn" type="button" data-bundle="PUS|2027-01-13|2027-01-15">김포↔부산 1/13~15</button>
-        <button class="btn" type="button" data-bundle="KIX|2027-02-23|2027-02-25">청주↔오사카 2/23~25</button>
-        <button class="btn" type="button" data-bundle="TYO|2027-03-19|2027-03-21">인천↔도쿄 3/19~21</button>
-        <button class="btn" type="button" data-bundle="FUK|2027-03-19|2027-03-21">청주↔후쿠오카 3/19~21</button>
-        <button class="btn" type="button" data-bundle="TPE|2027-01-12|2027-01-15">인천↔타이베이 1/12~15</button>
-        <button class="btn" type="button" data-bundle="DAD|2027-02-23|2027-02-25">인천↔다낭 2/23~25</button>
       </div>
       <div class="people-row">
         <span class="people-label">👥 인원</span>
@@ -3465,7 +3454,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261215doyo"></script>
+<script src="assets/damoyo-data.js?v=20261215bundle"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4195,7 +4184,6 @@
   const BUNDLE = window.DAMOYO_BUNDLE;
 
   const bundleBox = document.getElementById('bundle-box');
-  const bundleQuick = document.getElementById('bundle-quick');
   const bundleReceipt = document.getElementById('bundle-receipt');
   const bundlePeopleRow = document.getElementById('bundle-people');
   const bundleShareBtn = document.getElementById('bundle-share');
@@ -4236,27 +4224,66 @@
   const priceAlertTitle = document.getElementById('price-alert-title');
   const priceAlertSub = document.getElementById('price-alert-sub');
 
-  function renderBundle(code, outD, inD, people) {
+  /* 위 검색기(#f-dep·#f-arr·#f-out·#f-in)에서 고른 출발 공항·도착 도시·날짜·인원을 그대로 쓰기 위한 매핑.
+     SEL(인천·김포)은 국내선이면 김포, 국제선이면 인천으로 트립닷컴 코드를 고릅니다. */
+  const BUNDLE_DEP_AIR = { CJJ: 'cjj', KWJ: 'kwj', PUS: 'pus' };
+  const BUNDLE_DOM_ARR = ['CJU', 'GMP', 'PUS'];
+  const BUNDLE_ARR_AIR = { CJU: 'cju', GMP: 'gmp', FUK: 'fuk', TYO: 'nrt', KIX: 'kix', SHA: 'sha', TAO: 'tao', TPE: 'tpe', BKK: 'bkk', DAD: 'dad' };
+  const BUNDLE_ARR_EN = { CJU: 'Jeju', GMP: 'Seoul', FUK: 'Fukuoka', TYO: 'Tokyo', KIX: 'Osaka', SHA: 'Shanghai', TAO: 'Qingdao', TPE: 'Taipei', BKK: 'Bangkok', DAD: 'Da Nang' };
+  const BUNDLE_CAR_ARR = ['CJU', 'PUS'];
+
+  function bundleDepAir(depCode, arrCode) {
+    if (depCode === 'SEL') return BUNDLE_DOM_ARR.indexOf(arrCode) >= 0 ? 'gmp' : 'icn';
+    return BUNDLE_DEP_AIR[depCode] || 'icn';
+  }
+
+  /* 트립닷컴 3버튼(항공·호텔·렌터카/교통패스)을 고른 노선·날짜·인원 그대로 갱신.
+     묶음 데이터가 없는 노선(방콕 등)에서도 이 링크들은 사용자가 고른 그대로 열립니다. */
+  function bundleApplyLinks(o) {
+    const people = Math.max(1, Math.round(Number(o.people) || 1));
+    const rooms = Math.max(1, Math.ceil(people / 2));
+    if (bundleAir) bundleAir.href = window.DAMOYO_TRIP.flights({ airCodes: o.airCodes, outD: o.outD, inD: o.inD, people: people });
+    if (bundleHotel) bundleHotel.href = window.DAMOYO_TRIP.hotels({ city: o.city, cityEn: o.cityEn, outD: o.outD, inD: o.inD, people: people, rooms: rooms });
+    if (bundleCar) {
+      const isCar = BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0;
+      bundleCar.href = isCar ? window.DAMOYO_TRIP.carhire({ city: o.city }) : window.DAMOYO_TRIP.tours({ city: o.city });
+      bundleCar.textContent = isCar ? '🚗 렌터카' : '🎫 교통패스';
+      bundleCar.title = isCar ? '렌터카 최저가 보기' : '교통패스·투어 보기';
+    }
+  }
+
+  function renderBundle(code, outD, inD, people, sel) {
     if (people !== undefined) bundleSetPeople(people);
     const d = BUNDLE[code];
+    const depLabel = (sel && sel.depLabel) || (d && d.dep) || '';
+    const cityLabel = (sel && sel.arrLabel) || (d && d.city) || '';
+    const cityEn = (sel && sel.cityEn) || (d && d.cityEn) || '';
+    const airCodes = (sel && sel.airCodes) ? sel.airCodes : ((d && d.airCodes) || null);
+    const arrCode = (sel && sel.arrCode) || code;
     if (!d) {
       bundleLast = null;
       bundleLastKey = null;
-      bundleReceipt.innerHTML = '이 노선은 3종 묶음 데이터를 아직 준비하지 못했어요. 위 🔍 최저가 비교하기 결과와 아래 예매 링크를 이용해 주세요.';
+      bundleReceipt.innerHTML =
+        '<div class="receipt-head">🧾 ' + depLabel + ' ↔ ' + cityLabel + ' · ' + bundleShort(outD) + '~' + bundleShort(inD) +
+        ' (' + bundleNights(outD, inD) + '박 ' + bundleDays(outD, inD) + '일) · 성인 ' + bundlePeople + '명</div>' +
+        '<div class="receipt-foot">이 노선은 3종 묶음 실검증 요금이 아직 없어요. 예상 합계 대신 고르신 노선·날짜·인원 그대로 아래 ✈️🏨🚗 링크에서 바로 확인하세요.</div>';
       bundleHotelCard.classList.add('hidden');
       if (priceAlert) priceAlert.classList.add('hidden');
       if (bundleShareBtn) bundleShareBtn.classList.add('hidden');
-      renderBundleGonggu(code);
-      renderPack(code, outD, inD, 0);
-      if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(code); } catch (e) {} }
+      bundleApplyLinks({ airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: bundlePeople, arrCode: arrCode });
+      renderBundleGonggu(arrCode);
+      renderPack(arrCode, outD, inD, 0);
+      if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(arrCode); } catch (e) {} }
       return;
     }
     if (priceAlert) priceAlert.classList.remove('hidden');
     if (bundleShareBtn) bundleShareBtn.classList.remove('hidden');
 
     const opt = {
-      code: code, dep: d.dep, city: d.city, outD: outD, inD: inD,
+      code: code, dep: depLabel, city: cityLabel, outD: outD, inD: inD,
       flight: d.flight, flightNote: d.flightNote,
+      // 고른 출발 공항이 묶음 기준 출발지와 다르면 그 사실을 항공권 줄에 그대로 적는다.
+      flightSource: (sel && sel.depLabel && sel.depLabel !== d.dep) ? d.dep : '',
       hotelPerNight: d.hotel.perNight, hotelNote: d.hotel.priceNote, hotelName: d.hotel.name,
       hotelStars: d.hotel.stars, hotelRating: d.hotel.rating, hotelArea: d.hotel.area,
       hotelAccess: d.hotel.access, hotelKey: d.hotel.key,
@@ -4265,13 +4292,13 @@
     };
     const c = window.DAMOYO_RECEIPT.render(bundleReceipt, opt);
     bundleLast = opt;
-    bundleLastKey = { code: code, outD: outD, inD: inD };
+    bundleLastKey = { code: code, outD: outD, inD: inD, sel: sel || null };
     const nights = c.nights, days = c.days;
 
     if (priceAlert) {
-      if (priceAlertTitle) priceAlertTitle.textContent = `${d.dep}↔${d.city} ${bundleShort(outD)}~${bundleShort(inD)}`;
+      if (priceAlertTitle) priceAlertTitle.textContent = `${depLabel}↔${cityLabel} ${bundleShort(outD)}~${bundleShort(inD)}`;
       if (priceAlertSub) priceAlertSub.textContent = `${bundleWon(d.flight)} · 1인 기준 · 떨어지면 카톡 알림`;
-      priceAlert.dataset.alertText = `다모여 가격알림 신청: ${d.dep}→${d.city} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
+      priceAlert.dataset.alertText = `다모여 가격알림 신청: ${depLabel}→${cityLabel} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
     }
 
     if (d.hotel.pos.length || d.hotel.neg.length) {
@@ -4291,14 +4318,7 @@
       bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${d.hotel.name}</b><span>${d.hotel.subs}</span><span>리뷰 요약은 준비 중입니다. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
     }
 
-    bundleAir.href = window.DAMOYO_TRIP.flights({ code: code, airCodes: d.airCodes, outD: outD, inD: inD, people: c.people, city: d.city });
-    bundleHotel.href = window.DAMOYO_TRIP.hotels({ city: d.city, cityEn: d.cityEn, outD: outD, inD: inD, people: c.people, rooms: c.rooms });
-    const isCarRoute = ['CJU', 'PUS', 'KWJ_CJU'].includes(code);
-    bundleCar.href = isCarRoute
-      ? window.DAMOYO_TRIP.carhire({ city: d.city })
-      : window.DAMOYO_TRIP.tours({ city: d.city });
-    bundleCar.textContent = isCarRoute ? '🚗 렌터카' : '🎫 교통패스';
-    bundleCar.title = isCarRoute ? '렌터카 최저가 보기' : '교통패스·투어 보기';
+    bundleApplyLinks({ airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
     renderBundleGonggu(code);
     renderPack(code, outD, inD, c.perPerson);
     if (window.DAMOYO_MAP) {
@@ -4571,17 +4591,11 @@
   }
 
   if (bundleBox) {
-    bundleQuick.querySelectorAll('[data-bundle]').forEach(b => {
-      b.addEventListener('click', () => {
-        const [code, outD, inD] = b.dataset.bundle.split('|');
-        renderBundle(code, outD, inD);
-      });
-    });
     if (bundlePeopleRow) {
       bundlePeopleRow.querySelectorAll('[data-people]').forEach(b => {
         b.addEventListener('click', () => {
           bundleSetPeople(b.dataset.people);
-          if (bundleLastKey) renderBundle(bundleLastKey.code, bundleLastKey.outD, bundleLastKey.inD);
+          if (bundleLastKey) renderBundle(bundleLastKey.code, bundleLastKey.outD, bundleLastKey.inD, undefined, bundleLastKey.sel);
         });
       });
     }
@@ -4589,20 +4603,35 @@
       window.DAMOYO_MOUNT_SHARE(bundleShareBtn, () => (bundleLast ? Object.assign({}, bundleLast, { people: bundlePeople }) : null), copyGongguText);
     }
     const arrSel = document.getElementById('f-arr');
+    const depSel = document.getElementById('f-dep');
     const outEl = document.getElementById('f-out');
     const inEl = document.getElementById('f-in');
     const cmp = document.getElementById('f-compare-btn');
+    // 영수증은 위 검색기에서 고른 출발 공항·도착 도시·날짜·인원을 그대로 쓴다(다른 노선·날짜는 보여 주지 않음).
     function bundleFromFinder() {
       if (!arrSel) return;
-      const arrCode0 = (arrSel.value || '').split('|')[0];
-      const depSel = document.getElementById('f-dep');
-      const depCode0 = ((depSel && depSel.value) || '').split('|')[0];
-      // 출발지별 묶음 데이터(광주 출발 KWJ_CJU·KWJ_GMP)가 있으면 그걸 쓴다.
-      const code = BUNDLE[depCode0 + '_' + arrCode0] ? depCode0 + '_' + arrCode0 : arrCode0;
+      const depVal = (depSel && depSel.value) || 'CJJ|청주';
+      const arrVal = arrSel.value || 'CJU|제주';
+      const depCode = depVal.split('|')[0];
+      const depLabel = depVal.split('|')[1] || depCode;
+      const arrCode = arrVal.split('|')[0];
+      const arrLabel = arrVal.split('|')[1] || arrCode;
+      // 출발지별 묶음 데이터(광주 출발 KWJ_CJU 등)가 있으면 그것, 없으면 도착 도시 묶음을 참고가로 쓴다.
+      const code = BUNDLE[depCode + '_' + arrCode] ? depCode + '_' + arrCode : (BUNDLE[arrCode] ? arrCode : null);
       const outD = (outEl && outEl.value) || '2027-01-19';
       let inD = (inEl && inEl.value) || '2027-01-21';
-      if (inD <= outD) inD = outD;
-      renderBundle(code, outD, inD);
+      // 오는 날이 가는 날보다 앞서지 않게(같은 날이면 1박으로 계산되므로 최소 다음 날로 맞춘다).
+      if (inD <= outD) {
+        const next = new Date(outD + 'T00:00:00');
+        next.setDate(next.getDate() + 1);
+        inD = next.toISOString().slice(0, 10);
+      }
+      const sel = {
+        depCode: depCode, depLabel: depLabel, arrCode: arrCode, arrLabel: arrLabel,
+        airCodes: [bundleDepAir(depCode, arrCode), BUNDLE_ARR_AIR[arrCode] || arrCode.toLowerCase()],
+        cityEn: BUNDLE_ARR_EN[arrCode] || ''
+      };
+      renderBundle(code, outD, inD, undefined, sel);
     }
     if (cmp) cmp.addEventListener('click', bundleFromFinder);
     if (arrSel) {

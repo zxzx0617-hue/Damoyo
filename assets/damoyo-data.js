@@ -200,6 +200,10 @@ window.DAMOYO_SHARE = {
       '남들과 다른 당신의 모든여행, 다모여',
       window.DAMOYO_SHARE.SITE
     ];
+    // 고른 출발지와 다른 공항 기준 금액이면 그 사실을 견적에 같이 적는다.
+    if (o.flightSource) {
+      lines.splice(3, 0, '  ↳ 기준: ' + o.flightSource + ' 출발 참고가 · 트립닷컴에서 실시간 확인');
+    }
     return lines.join('\n');
   }
 };
@@ -658,8 +662,10 @@ window.DAMOYO_RECEIPT = {
       : ((o.code && window.DAMOYO_REF_DATE) ? window.DAMOYO_REF_DATE[o.code] : null);
     var refDiffers = !!(refD && (refD[0] !== o.outD || refD[1] !== o.inD));
     var flightNote = refDiffers
-      ? '1인 ' + won(o.flight) + ' · 선택하신 ' + short(o.outD) + '~' + short(o.inD) + ' 기준 · 최근 참고가 · 아래 트립닷컴에서 실시간 확인'
-      : '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '');
+      ? '1인 ' + won(o.flight) + ' · 선택하신 ' + short(o.outD) + '~' + short(o.inD) + ' 기준 · 최근 참고가 · 아래 트립닷컴에서 실시간 확인' +
+        (o.flightSource ? ' (기준: ' + o.flightSource + ' 출발 참고가)' : '')
+      : '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '') +
+        (o.flightSource ? ' (기준: ' + o.flightSource + ' 출발 참고가 · 아래 트립닷컴에서 실시간 확인)' : '');
     var hotelNote = o.hotelNote || '';
     var carNote = o.carNote || '';
     /* 호텔 줄은 무슨 호텔인지 접지 않고 바로 보이게 — 이름·성급·평점 / 위치·공항·1박가.

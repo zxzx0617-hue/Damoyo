@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 영수증 점검 (임시)</title>
+<link rel="stylesheet" href="assets/damoyo.css?v=20261215r">
+<style>
+  body { margin: 0; padding: 10px; background: #e9eef1; font-family: 'Pretendard', sans-serif; }
+  h2 { font-size: 12px; margin: 14px 0 4px; color: #444; }
+  .phone { width: 390px; box-sizing: border-box; background: #fff; border-radius: 10px; padding: 10px; }
+  .phone iframe { width: 370px; height: 520px; border: 1px solid #ccd; border-radius: 6px; }
+  .receipt { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h2>1. 실제 페이지 390px (첫 화면 영수증)</h2>
+<div class="phone"><iframe id="live" src="index.html"></iframe></div>
+
+<h2>2. 전 노선 영수증 390px (가로 넘침 검사)</h2>
+<div id="all"></div>
+
+<script src="assets/damoyo-data.js?v=20261215r"></script>
+<script>
+  var D = window.DAMOYO_BUNDLE, dates = {
+    CJU: ['2027-01-19', '2027-01-21'], KWJ_CJU: ['2027-01-19', '2027-01-21'],
+    PUS: ['2027-01-13', '2027-01-15'], KIX: ['2027-02-23', '2027-02-25'],
+    TYO: ['2027-03-19', '2027-03-21'], FUK: ['2027-03-19', '2027-03-21'],
+    SHA: ['2027-01-19', '2027-01-21'], TAO: ['2027-01-12', '2027-01-15'],
+    DAD: ['2027-02-23', '2027-02-25'], KWJ_GMP: ['2027-01-19', '2027-01-21'],
+    TPE: ['2027-01-12', '2027-01-15']
+  };
+  var host = document.getElementById('all');
+  Object.keys(D).forEach(function (code) {
+    var d = D[code], o = dates[code];
+    var box = document.createElement('div');
+    box.className = 'phone';
+    box.style.marginBottom = '8px';
+    box.innerHTML = '<b style="font-size:11px">' + code + '</b><div class="receipt" id="r-' + code + '"></div>';
+    host.appendChild(box);
+    window.DAMOYO_RECEIPT.render(box.querySelector('.receipt'), {
+      dep: d.dep, city: d.city, outD: o[0], inD: o[1],
+      flight: d.flight, flightNote: d.flightNote,
+      hotelPerNight: d.hotel.perNight, hotelNote: d.hotel.priceNote, hotelName: d.hotel.name,
+      hotelStars: d.hotel.stars, hotelRating: d.hotel.rating, hotelArea: d.hotel.area,
+      hotelAccess: d.hotel.access, hotelKey: d.hotel.key,
+      carPerDay: d.car.perDay, carLabel: d.car.label, carNote: d.car.note, carKind: d.car.kind,
+      people: 2
+    });
+  });
+  // 가로 넘침 측정 — 넘친 요소와 개수를 window.name 에 담아 둔다.
+  window.addEventListener('load', function () {
+    var bad = [];
+    document.querySelectorAll('.receipt').forEach(function (r) {
+      r.querySelectorAll('*').forEach(function (el) {
+        if (el.scrollWidth - el.clientWidth > 1) bad.push((el.className || el.tagName) + ' +' + (el.scrollWidth - el.clientWidth));
+      });
+      if (r.scrollWidth - r.clientWidth > 1) bad.push('receipt +' + (r.scrollWidth - r.clientWidth));
+    });
+    document.title = 'OVERFLOW:' + bad.length + ' ' + bad.slice(0, 8).join(' | ');
+  });
+</script>
+</body>
+</html>

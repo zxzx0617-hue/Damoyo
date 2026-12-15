@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261214q">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261215r">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -3381,7 +3381,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261214q"></script>
+<script src="assets/damoyo-data.js?v=20261215r"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -3719,12 +3719,12 @@
       });
       html += `</div>`;
     } else {
-      html += `<div class="mx-sub" style="margin-top:6px;">이 구간은 1~3월 실검증 매트릭스에 없어요. 참고 시세: <b>${info.low}</b> (${info.avg})</div>`;
+      html += `<div class="mx-sub" style="margin-top:6px;">아직 날짜별 실가격 표에 없는 노선이에요. 참고 시세: <b>${info.low}</b> (${info.avg})</div>`;
     }
 
     html += `<div class="mx-sub" style="margin-top:8px;">💡 ${info.tip}</div>`;
 
-    html += `<details class="mx-all"><summary>${MX_ROUTES.length}개 구간 × 5개 날짜창 전체 실검증 매트릭스 보기</summary>`;
+    html += `<details class="mx-all"><summary>${MX_ROUTES.length}개 구간 × 5개 날짜창 전체 실가격 표 보기</summary>`;
     html += `<div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>구간</th>`;
     MX_WINDOWS.forEach(w => {
       html += `<th${w.id === win.id ? ' class="hl"' : ''}>${shortWin(w)}${w.id === 'W3' ? '<br><span class="mx-th-sub">설 연휴</span>' : ''}</th>`;
@@ -4174,6 +4174,8 @@
       dep: d.dep, city: d.city, outD: outD, inD: inD,
       flight: d.flight, flightNote: d.flightNote,
       hotelPerNight: d.hotel.perNight, hotelNote: d.hotel.priceNote, hotelName: d.hotel.name,
+      hotelStars: d.hotel.stars, hotelRating: d.hotel.rating, hotelArea: d.hotel.area,
+      hotelAccess: d.hotel.access, hotelKey: d.hotel.key,
       carPerDay: d.car.perDay, carLabel: d.car.label, carNote: d.car.note, carKind: d.car.kind,
       people: bundlePeople
     };

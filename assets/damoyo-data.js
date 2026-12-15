@@ -4,73 +4,73 @@
 window.DAMOYO_BUNDLE = {
     CJU: {
       city: '제주', cityEn: 'Jeju', dep: '청주', flight: 66000, flightNote: '청주→제주 제주항공 직항 실검증(2027-01-19~21)',
-      hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
+      hotel: { name: '신라스테이 제주', stars: '4', area: '제주 연동', access: '제주공항 차 10분', key: '', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
         pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
         neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
       car: { perDay: 22250, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '2026-12-14 조회' }
     },
     PUS: {
       city: '부산', cityEn: 'Busan', dep: '김포', flight: 72400, flightNote: '김포→김해 제주항공 직항(2027-01-13~15)',
-      hotel: { name: '더쉼호텔 부산역점 / 스테이A 광안', perNight: 35978, priceNote: '2박 71,956원 실검증', rating: '', count: '', subs: '위치 부산역·광안리',
+      hotel: { name: '더쉼호텔 부산역점', stars: '3', area: '부산역·초량', access: '부산역 도보 2분', key: '김해공항 14km', perNight: 35978, priceNote: '2박 71,956원 실검증', rating: '', count: '', subs: '부산역 도보 2분 · 2026년 신축 23실 · 김해공항 14km',
         pos: [], neg: [] },
       car: { perDay: 6000, label: '시내버스·지하철(1일)', kind: 'person', note: '교통카드 기준' }
     },
     KIX: {
       city: '오사카', cityEn: 'Osaka', dep: '청주', flight: 392400, flightNote: '청주→간사이 에어로케이 직항(2/23~25·3/19~21)',
-      hotel: { name: '소테츠 프레사 인 오사카-난바', perNight: 72651, priceNote: '트립닷컴 최저가 표시', rating: '9.3', count: '1,985', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
+      hotel: { name: '소테츠 프레사 인 오사카-난바', stars: '3', area: '난바', access: '난바역 도보 3분', key: '간사이공항 라피트 직결', perNight: 72651, priceNote: '트립닷컴 최저가 표시', rating: '9.3', count: '1,985', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
         pos: ['난바역·라피트역 도보, 도톤보리 10분', '1층 편의점, 셀프 체크인에 한국어 응대', '욕실까지 물자국 없이 깔끔하다는 후기'],
         neg: ['객실이 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적', '지하철 출구에 에스컬레이터 없음'] },
       car: { perDay: 6739, label: '오사카 지하철 1일권', kind: 'person', note: '¥820 기준 환산' }
     },
     TYO: {
       city: '도쿄', cityEn: 'Tokyo', dep: '인천', flight: 367495, flightNote: '인천→나리타 ZIPAIR 직항(2027-03-19~21)',
-      hotel: { name: '호텔 그레이서리 신주쿠', perNight: 150000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.9', count: '3,094', subs: '위치 9.4 · 청결 9.0 · 서비스 8.8 · 시설 8.5',
+      hotel: { name: '호텔 그레이서리 신주쿠', stars: '4', area: '신주쿠 가부키초', access: '신주쿠역 도보 4분', key: '나리타공항 75km', perNight: 150000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.9', count: '3,094', subs: '위치 9.4 · 청결 9.0 · 서비스 8.8 · 시설 8.5',
         pos: ['가부키초 한복판, 신주쿠역 도보 10분', '고질라 테마·전망, 직원 친절·짐 보관', '욕실 분리형에 욕조 있음'],
         neg: ['스탠다드 더블 18㎡로 좁음', '밤거리가 소란하고 유료 조식·커피', '3박에 1회만 객실 청소'] },
       car: { perDay: 5479, label: '도쿄 지하철 72시간권', kind: 'person', note: '¥2,000 ÷ 3일 환산' }
     },
     FUK: {
       city: '후쿠오카', cityEn: 'Fukuoka', dep: '청주', flight: 433000, flightNote: '청주→후쿠오카 에어로케이 직항(2027-03-19~21)',
-      hotel: { name: '호텔 오리엔탈 익스프레스 후쿠오카 나카스 카와바타', perNight: 110000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.5', count: '1,801', subs: '위치 8.6 · 청결 8.6 · 서비스 8.5 · 시설 8.1',
+      hotel: { name: '호텔 오리엔탈 익스프레스 후쿠오카 나카스 카와바타', stars: '3', area: '나카스·하카타', access: '고후쿠마치역 도보 3분', key: '후쿠오카공항 차 10분', perNight: 110000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '8.5', count: '1,801', subs: '위치 8.6 · 청결 8.6 · 서비스 8.5 · 시설 8.1',
         pos: ['나카스카와바타역 도보 3분, 하카타·텐진 이동 편함', '조식 해산물·오렌지주스 만족도 높음', '방음 양호, 짐 보관 친절'],
         neg: ['카펫 먼지·욕실 냄새 지적', '객실이 좁아 캐리어 펼치기 빠듯', '연박 시 청소가 소홀했다는 후기'] },
       car: { perDay: 5095, label: '후쿠오카 지하철 1일권', kind: 'person', note: '¥620 기준 환산' }
     },
     SHA: {
       city: '상하이', cityEn: 'Shanghai', dep: '인천', flight: 358900, flightNote: '인천→푸둥 중국남방 직항(2027-01-19~21)',
-      hotel: { name: '푸둥·징안 3~4성 (예: 진장인 화동사범대점)', perNight: 60000, priceNote: '시즌 예상 1박(예약 화면 확인 필요)', rating: '', count: '', subs: '푸둥·징안 3~4성 시세',
+      hotel: { name: 'Jinglai Boutique Hotel 루자쭈이', stars: '4', area: '푸동 루자쭈이', access: '푸디안루역 도보 3분', key: '푸동공항 차 45분', perNight: 52408, priceNote: '부킹닷컴 2박 104,815원(세금 포함·창문 없는 객실)', rating: '8.8', count: '276', subs: '푸동 루자쭈이 · 4성 · 8.8/10',
         pos: [], neg: [] },
       car: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     TAO: {
       city: '칭다오', cityEn: 'Qingdao', dep: '인천', flight: 241900, flightNote: '인천→칭다오 진에어 직항(2027-01-12~15)',
-      hotel: { name: 'Qingdao Elegance Hotel 라오산', perNight: 15599, priceNote: '3박 46,798원 실검증', rating: '', count: '', subs: '라오산 4성 · 3박 기준',
+      hotel: { name: '칭다오 엘레강스 호텔(Qingdao Elegance Hotel)', stars: '4', area: '라오산 컨벤션센터', access: '묘령로역 도보 8분', key: '해변 930m', perNight: 15599, priceNote: '3박 46,798원 실검증', rating: '', count: '', subs: '라오산 4성 · 3박 기준',
         pos: [], neg: [] },
       car: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     DAD: {
       city: '다낭', cityEn: 'Da Nang', dep: '인천', flight: 477100, flightNote: '인천→다낭 에어서울 직항(2027-02-23~25)',
-      hotel: { name: '코코리코 다낭 비치 호텔', perNight: 36406.5, priceNote: '부킹닷컴 2박 72,813원(세금 포함)', rating: '8.4', count: '537', subs: '위치 9.5 · 직원 8.8 · 가성비 8.8 · 청결 8.4 · 시설 8.1',
+      hotel: { name: '코코리코 다낭 비치 호텔', stars: '4', area: '미케비치', access: '미케비치 도보 4분', key: '다낭공항 차 14분', perNight: 36406.5, priceNote: '부킹닷컴 2박 72,813원(세금 포함)', rating: '8.4', count: '537', subs: '위치 9.5 · 직원 8.8 · 가성비 8.8 · 청결 8.4 · 시설 8.1',
         pos: ['미케비치까지 150m, 주변 식당·편의점·마트가 도보권', '오션뷰 발코니로 무료 업그레이드해 줬다는 후기(한국 이용객)', '방이 넓고 깨끗하며 가성비가 좋다는 평가 다수'],
         neg: ['항목별 점수 중 시설이 8.1로 가장 낮음(직원·가성비 8.8)', '리셉션이 8층 건물의 7층 — 체크인 때 엘리베이터로 올라가야 함', '시내 중심(드래곤브리지 2.8km·한시장 3km)까지는 차로 이동해야 함'] },
       car: { perDay: 15000, label: '공항·시내 그랩·택시(예상)', kind: 'vehicle', note: '예상 · 조회값 아님' }
     },
     KWJ_CJU: {
       city: '제주', cityEn: 'Jeju', dep: '광주', flight: 63200, flightNote: '광주→제주 제주항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'cju'],
-      hotel: { name: '신라스테이 제주', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
+      hotel: { name: '신라스테이 제주', stars: '4', area: '제주 연동', access: '제주공항 차 10분', key: '', perNight: 108000, priceNote: '1박 최저가 조회(2026-12)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
         pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
         neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
       car: { perDay: 22250, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '2026-12-14 조회' }
     },
     KWJ_GMP: {
       city: '서울·김포', cityEn: 'Seoul', dep: '광주', flight: 108700, flightNote: '광주→김포 대한항공 직항 실검증(2027-01-19~21, 트립닷컴)', airCodes: ['kwj', 'gmp'],
-      hotel: { name: '부띠크 호텔 SB 여의도', perNight: 55747, priceNote: '2박 111,494원 실검증(부킹닷컴 3성)', rating: '7.0', count: '581', subs: '여의도 · 3성 · 김포공항에서 지하철 20분',
+      hotel: { name: '부띠크 호텔 SB 여의도', stars: '3', area: '여의도·영등포', access: '영등포역 도보 5분', key: '김포공항 11km', perNight: 55747, priceNote: '2박 111,494원 실검증(부킹닷컴 3성)', rating: '7.0', count: '581', subs: '여의도 · 3성 · 김포공항에서 지하철 20분',
         pos: [], neg: [] },
       car: { perDay: 5500, label: '서울 지하철·버스(1일)', kind: 'person', note: '교통카드 기준' }
     },
     TPE: {
       city: '타이베이', cityEn: 'Taipei', dep: '인천', flight: 511905, flightNote: '인천→타오위안 스쿳항공 직항(2027-01-12~15)',
-      hotel: { name: '워커 호텔 젱이 / 요크 호텔', perNight: 35437, priceNote: '3박 106,311원 실검증', rating: '', count: '', subs: '시먼·타이베이역 인근',
+      hotel: { name: '레드 캐빈 인(Red Cabin Inn)', stars: '3', area: '시먼딩', access: '타이베이역 MRT 1정거장', key: '', perNight: 49663, priceNote: '부킹닷컴 3박 148,990원(세금 포함)', rating: '8.0', count: '844', subs: '시먼딩 · 3성 · 8.0/10',
         pos: [], neg: [] },
       car: { perDay: 5000, label: 'MRT·버스(1일)', kind: 'person', note: '이지카드 기준' }
     }
@@ -135,7 +135,8 @@ window.DAMOYO_SHARE = {
       o.dep + ' ↔ ' + o.city + ' · ' + window.DAMOYO_SHARE.dateText(o.outD, o.inD) +
         ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명',
       '✈️ 왕복 항공권 ' + won(c.flightTotal) + ' (1인 ' + won(o.flight) + ')',
-      '🏨 호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal),
+      '🏨 호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal) +
+        (o.hotelName ? ' · ' + o.hotelName + (o.hotelStars ? '(★' + o.hotelStars + ')' : '') : ''),
       carIcon + ' ' + (o.carLabel || '렌터카·교통') + ' ' + c.days + '일 · ' + carUnit + ' ' + won(c.carTotal),
       '합계 ' + won(c.total) + ' · 1인당 ' + won(c.perPerson),
       '기준: 성인 ' + c.people + '명 · 2인 1실' +
@@ -588,11 +589,26 @@ window.DAMOYO_RECEIPT = {
     var flightNote = '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '');
     var hotelNote = o.hotelNote || '';
     var carNote = o.carNote || '';
+    /* 호텔 줄은 무슨 호텔인지 접지 않고 바로 보이게 — 이름·성급·평점 / 위치·공항·1박가.
+       값이 없으면(노선 페이지처럼 이름만 있는 데이터) 예전처럼 hotelNote 한 줄로 떨어집니다. */
+    var hotelSub = hotelNote;
+    if (o.hotelName) {
+      var hTags = '';
+      if (o.hotelStars) hTags += '<span class="rr-hotel-star">★' + o.hotelStars + '</span>';
+      if (o.hotelRating) hTags += '<span class="rr-hotel-score">' + o.hotelRating + '</span>';
+      var hMeta = [];
+      if (o.hotelArea) hMeta.push(o.hotelArea);
+      if (o.hotelAccess) hMeta.push(o.hotelAccess);
+      if (o.hotelKey) hMeta.push(o.hotelKey);
+      if (o.hotelPerNight) hMeta.push('1박 ' + won(o.hotelPerNight));
+      hotelSub = '<span class="rr-hotel-name">' + o.hotelName + hTags + '</span>' +
+        (hMeta.length ? '<span class="rr-hotel-meta">' + hMeta.join(' · ') + '</span>' : '');
+    }
     el.innerHTML =
       '<div class="receipt-head">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + short(o.outD) + '~' + short(o.inD) +
       ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명</div>' +
       row('✈️', '왕복 항공권 ×' + c.people, c.flightTotal, flightNote) +
-      row('🏨', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelNote) +
+      row('🏨', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelSub) +
       row(c.kind === 'vehicle' ? '🚗' : '🚌', (o.carLabel || '렌터카·교통') + ' ' + c.days + '일' + carUnit, c.carTotal, carNote) +
       '<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">' + won(c.total) + '</span></div>' +
       '<div class="receipt-perperson"><span>1인당 예상 경비 <small>합계 ÷ ' + c.people + '명</small></span><b>' + won(c.perPerson) + '</b></div>' +

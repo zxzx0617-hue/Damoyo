@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 확인용 미리보기</title>
+<style>
+  body{margin:0;background:#222;font-family:sans-serif;color:#fff}
+  .wrap{display:flex;gap:16px;padding:10px;flex-wrap:wrap}
+  .box{background:#444;padding:6px;border-radius:8px}
+  .cap{font-size:12px;margin:0 0 4px}
+  iframe{width:390px;height:844px;border:0;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box"><p class="cap">A. 국내 맛집</p><iframe id="fa" src="index.html"></iframe></div>
+  <div class="box"><p class="cap">B. 해외 맛집</p><iframe id="fb" src="index.html"></iframe></div>
+</div>
+<script>
+  const set = (id, fn) => {
+    const f = document.getElementById(id);
+    f.addEventListener('load', () => {
+      try { fn(f.contentDocument); } catch (e) { console.log('err', e); }
+    });
+  };
+  set('fa', d => { d.querySelector('[data-tab="food"]').click(); });
+  set('fb', d => {
+    d.querySelector('[data-tab="food"]').click();
+    const b = d.querySelector('[data-food-scope="overseas"]');
+    if (b) b.click();
+  });
+</script>
+</body>
+</html>

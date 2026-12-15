@@ -377,6 +377,8 @@ window.DAMOYO_MAP = (function () {
       return;
     }
     var data = buildPoints(code);
+    // 화면에서 고른 출발지·도착지를 그대로 쓰도록 노선 이름을 덮어쓸 수 있다.
+    if (data && opts.routeLabel) data.route = opts.routeLabel;
     var card = document.getElementById(opts.cardId || 'route-map-card');
     var legs = document.getElementById(opts.legsId || 'route-map-legs');
     var note = document.getElementById(opts.noteId || 'route-map-note');

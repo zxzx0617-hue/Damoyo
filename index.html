@@ -3454,7 +3454,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261215bundle"></script>
+<script src="assets/damoyo-data.js?v=20261215bundle2"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4273,7 +4273,7 @@
       bundleApplyLinks({ airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: bundlePeople, arrCode: arrCode });
       renderBundleGonggu(arrCode);
       renderPack(arrCode, outD, inD, 0);
-      if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(arrCode); } catch (e) {} }
+      if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(arrCode, { routeLabel: depLabel + ' ↔ ' + cityLabel }); } catch (e) {} }
       return;
     }
     if (priceAlert) priceAlert.classList.remove('hidden');
@@ -4322,7 +4322,7 @@
     renderBundleGonggu(code);
     renderPack(code, outD, inD, c.perPerson);
     if (window.DAMOYO_MAP) {
-      try { window.DAMOYO_MAP.render(code); } catch (e) { console.warn('map', e); }
+      try { window.DAMOYO_MAP.render(code, { routeLabel: depLabel + ' ↔ ' + cityLabel }); } catch (e) { console.warn('map', e); }
     }
   }
 

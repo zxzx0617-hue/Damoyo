@@ -6,33 +6,40 @@
 <title>390px 확인용 미리보기</title>
 <style>
   html, body { margin: 0; padding: 0; background: #e5e7eb; font-family: -apple-system, "Malgun Gothic", sans-serif; }
-  .bar { padding: 8px 10px; font-size: 13px; font-weight: 700; color: #111; background: #fde68a; }
-  .frame { width: 390px; height: 844px; border: 0; display: block; background: #fff; margin: 0 auto; }
+  .bar { padding: 8px 10px; font-size: 12px; font-weight: 700; color: #111; background: #fde68a; line-height: 1.4; }
+  .frame { width: 405px; height: 844px; border: 0; display: block; background: #fff; margin: 0 auto; }
 </style>
 </head>
 <body>
 <div class="bar" id="bar">측정 중…</div>
 <iframe class="frame" id="f" src="./index.html?preview=390"></iframe>
 <script>
-  var f = document.getElementById('f');
-  f.addEventListener('load', function () {
-    try {
-      var d = f.contentDocument;
-      var de = d.documentElement;
-      var over = [];
-      d.querySelectorAll('body *').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.width > 0 && r.right > de.clientWidth + 1) over.push(el.tagName + '.' + (el.className || '') + ' @' + Math.round(r.right));
-      });
-      document.getElementById('bar').textContent =
-        'iframe ' + de.clientWidth + 'px · scrollWidth ' + de.scrollWidth + 'px · 넘침 ' +
-        (de.scrollWidth - de.clientWidth) + 'px · bundle-quick ' +
-        (d.getElementById('bundle-quick') ? '있음' : '없음') +
-        ' · 넘친 요소 ' + over.length + (over.length ? ' [' + over.slice(0, 3).join(' | ') + ']' : '');
-    } catch (e) {
-      document.getElementById('bar').textContent = 'measure error: ' + e.message;
+  function scrollable(el, de) {
+    var p = el.parentElement;
+    while (p && p !== de) {
+      var s = getComputedStyle(p);
+      if (/(auto|scroll)/.test(s.overflowX)) return true;
+      p = p.parentElement;
     }
-  });
+    return false;
+  }
+  function measure() {
+    var f = document.getElementById('f');
+    var d = f.contentDocument, de = d.documentElement;
+    var loose = [];
+    d.querySelectorAll('body *').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > de.clientWidth + 1 && !scrollable(el, de)) {
+        loose.push(el.tagName + '.' + (el.className || '') + ' @' + Math.round(r.right));
+      }
+    });
+    document.getElementById('bar').textContent =
+      'viewport ' + de.clientWidth + 'px · scrollWidth ' + de.scrollWidth + ' · 가로넘침 ' +
+      (de.scrollWidth - de.clientWidth) + 'px · #bundle-quick ' +
+      (d.getElementById('bundle-quick') ? '있음' : '없음') +
+      ' · 스크롤 밖으로 넘친 요소 ' + loose.length + (loose.length ? ' [' + loose.slice(0, 3).join(' | ') + ']' : '');
+  }
+  document.getElementById('f').addEventListener('load', measure);
 </script>
 </body>
 </html>

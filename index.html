@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261215sync">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261215food">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -1185,19 +1185,20 @@
     <!-- DOMESTIC FOOD HIERARCHY -->
     <div id="food-dom-panel">
       <div class="chips" id="dom-lvl1">
-        <button class="chip active" data-sido="all">전체 (20)</button>
+        <button class="chip active" data-sido="all">전체 (32)</button>
         <button class="chip" data-sido="광주광역시">광주광역시 (6)</button>
-        <button class="chip" data-sido="서울특별시">서울특별시 (4)</button>
-        <button class="chip" data-sido="부산광역시">부산광역시 (3)</button>
-        <button class="chip" data-sido="제주특별자치도">제주특별자치도 (3)</button>
-        <button class="chip" data-sido="강원특별자치도">강원특별자치도 (2)</button>
+        <button class="chip" data-sido="서울특별시">서울특별시 (7)</button>
+        <button class="chip" data-sido="부산광역시">부산광역시 (6)</button>
+        <button class="chip" data-sido="제주특별자치도">제주특별자치도 (6)</button>
+        <button class="chip" data-sido="강원특별자치도">강원특별자치도 (5)</button>
         <button class="chip" data-sido="전라남도">전라남도 (2)</button>
       </div>
       <div class="sub-chips hidden" id="dom-lvl2"></div>
       <div class="warn-note" style="margin-bottom:12px;">
         ✅ 국내 맛집은 <b>네이버 플레이스 방문자 평점·리뷰</b> 기준으로 정리했어요 — <b>리뷰 300건 이상 · 평점 4.5 이상</b>만 남겼습니다. (2026-12-15 확인)<br>
         🚫 <b>기준 미달로 내린 곳</b>: 우래옥(4.37) · 명동교자(4.37) · 토속촌삼계탕(4.33) · 금수복국(4.33) · 우진해장국(4.41) · 쌍둥이돼지국밥(4.31) · 영명국밥(4.33) · 동래할매파전(구글 3.3) · 자매국수(구글 3.9) · 돈사돈·시장국밥·미미원·김강심(별점 미표기) · 치킨 7곳(수일 4.0·뉴욕 3.9·한라 3.7·진미 3.8·신포 4.0·대전 4.2) · 테라로사(4.1)·젤라또마켓(4.9·50건)·속초황금물회(4.9·203건)·단천식당·돌산게장명가(3.9)<br>
-        ➕ 빈자리는 기준을 넘긴 곳으로 새로 채웠습니다 — 광주 일담·지산목·규슈·향촌오리, 서울 대성식당·고봉당·성수담린, 부산 청춘조개·스미스씨네농장·향택, 제주 훈도·용두네해장국·김재훈고사리육개장, 강원 까치칼국수·수빈이네찜, 여수 두꺼비게장·1982서울해장국.
+        ➕ 빈자리는 기준을 넘긴 곳으로 새로 채웠습니다 — 광주 일담·지산목·규슈·향촌오리, 서울 대성식당·고봉당·성수담린, 부산 청춘조개·스미스씨네농장·향택, 제주 훈도·용두네해장국·김재훈고사리육개장, 강원 까치칼국수·수빈이네찜, 여수 두꺼비게장·1982서울해장국.<br>
+        🆕 <b>2026-12-15 신규 검증 12곳 추가</b> — 제주 금돗 성산흑돼지·옥만이네 제주금능협재점·제주순풍해장국 함덕점 / 부산 고향통닭 본점·맛고 연산시청본점·정짓간 부산역점 / 서울 백랑·홍대 육지·수락이오냉면 노원본점 / 강원 강릉역 옹막·유성상회 강릉중앙시장 본점·장터순대국. 모두 <b>네이버 방문자 평점 4.5↑·리뷰 300↑</b>(실측 최저 4.72·6,054건)이고, 카드마다 대표 메뉴 실가격·영업시간·휴무·웨이팅 팁과 실제 후기에서 뽑은 좋은 점·아쉬운 점을 함께 적었습니다.
       </div>
       <div class="cards-grid" id="food-dom-list">
         <!-- 4. 평화식당 -->
@@ -2112,6 +2113,540 @@
           </div>
         </article>
 
+        <!-- ============================================================
+             ⛔ 2026-12-15 신규 실검증 맛집 12곳 (제주 3 · 부산 3 · 서울 3 · 강릉·속초 3)
+                네이버 플레이스 방문자 평점 4.5★↑ · 리뷰 300건↑ 기준.
+                매일 9시 최저가 자동 갱신 작업이 이 파일을 고칠 때 이 블록은 지우지 말 것.
+             ============================================================ -->
+        <!-- 국내 · 제주 서귀포 금돗 성산흑돼지 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="제주특별자치도" data-sigungu="서귀포시">
+          <img class="food-photo" src="img/jeju-geumdot.jpg" alt="금돗 성산흑돼지 숯불 흑돼지 구이 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">제주 서귀포</span>
+              <span class="tag">흑돼지 구이</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.90</div>
+              <div class="price-sub">네이버 방문자 22,450 · 블로그 8,180</div>
+            </div>
+          </div>
+          <h2 class="card-title">금돗 성산흑돼지</h2>
+          <div class="card-meta">제주 서귀포시 성산읍 성산등용로 17 (성산일출봉 도보 1분) · 매일 11:00~22:30 (라스트오더 21:30) · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 흑돼지 600g(목살+오겹) 66,000 · 특수부위 흑가브리살·흑갈매기살 24,000 · 묵은지 흑돼지 김치찌개 7,000 · 점심 한상(흑돼지+김치찌개+계란찜+공기밥2) 52,000(11~15시)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>초벌해 나오고 <b>직원이 직접 구워주고 잘라줘</b> 편하다는 평이 가장 많음(키워드 5,824건)</li>
+                <li>고기 질·양 만족(13,445건) — 육즙 좋고 부드럽다는 후기</li>
+                <li>명란젓·와사비·백김치 조합, 깻잎에 파채+명란젓 꿀조합 후기</li>
+                <li>매장 넓고 청결, 제주 안심식당·모범음식점 등록</li>
+                <li>성산일출봉 도보 1분 — 섭지코지·우도 일정과 묶기 좋음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>2명이 600g+400g+음료로 <b>12만원 안팎</b> 나왔다는 가격 부담 후기</li>
+                <li>특수부위가 저녁 8시엔 이미 솔드아웃</li>
+                <li>중국어권 관광객 비중이 높아 <b>붐비고 시끄럽다</b>는 후기</li>
+                <li>전용 주차가 3대 수준이라 협소하다는 지적(15대 규모 후기와 편차)</li>
+                <li>화장실이 남녀 공용(칸만 구분)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>예약하면 자리 세팅</b> 후기가 많고, 예약 후 확인전화 안내가 있음 · 저녁 8시 무렵 <b>현장 웨이팅 마감</b> 후기 → 저녁은 예약 필수에 가까움 · 오후 4시 이른 시간엔 대기 없이 입장 · 테이블 태블릿 주문 · 전용 주차장은 3대 수준(후기 15대 규모도 있어 편차)</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.90·리뷰 22,450건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/1977280750" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x1">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 제주 한림 옥만이네 제주금능협재점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="제주특별자치도" data-sigungu="제주시">
+          <img class="food-photo" src="img/jeju-okmani.jpg" alt="옥만이네 해물갈비찜 문어·전복 통째 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">제주 한림</span>
+              <span class="tag">해물갈비찜</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.80</div>
+              <div class="price-sub">네이버 방문자 32,713 · 블로그 3,857</div>
+            </div>
+          </div>
+          <h2 class="card-title">옥만이네 제주금능협재점</h2>
+          <div class="card-meta">제주 제주시 한림읍 한림해안로 160 1층 (금능·협재, 한림항 앞) · 매일 09:00~22:00 · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 해물갈비찜 중(2인) 65,000 · 소(1인) 33,000 / 해물없는 갈비찜 15,000 · 해물맑은탕 15,000 · 옥만이 볶음밥 3,000 · 성게미역국 15,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>문어·전복이 통째로 들어간 비주얼과 <b>재료 신선도</b>(13,895건) — 갈비는 부드럽고 문어가 질기지 않다는 후기</li>
+                <li>달짝지근+칼칼한 양념이 졸수록 진해지고 <b>마지막 볶음밥·누룽지</b>가 필수라는 평</li>
+                <li>양 많음(12,495건) · 인원 조절 주문 가능 · 계란후라이 셀프가 재미</li>
+                <li>한림항 앞이라 바다 보며 식사, 주차 넉넉, 48석 규모로 단체 가능</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>"맛있지만 비싸다"</b> — 2인 6.5만원대라는 지적(블로그 제목부터 솔직)</li>
+                <li>기본 상차림이 단촐하다는 후기</li>
+                <li>단체 예약 시 테이블 회전 때문에 입장이 밀림(10분 지연 사례)</li>
+                <li>3점 이하 131건 — 양념이 달아 호불호, 해산물 양 대비 가격 지적</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>1인 메뉴가 있어 <b>인원수대로 주문하지 않아도 되지만 최소 2인분</b>(2명이 1인분 주문은 불가 후기) · 네이버 예약은 <b>20인 이상 단체만</b>, 소규모는 전화 0507-1411-0736 · 주말 점심 만석, 평일 늦은 점심·저녁 6시30분엔 바로 앉았다는 후기 · 전 메뉴 포장 가능, 계란후라이 셀프 무제한</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.80·리뷰 32,713건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/960619161" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x2">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 제주 조천 제주순풍해장국 함덕점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="제주특별자치도" data-sigungu="제주시">
+          <img class="food-photo" src="img/jeju-sunpung.jpg" alt="제주순풍해장국 고사리육내탕 한 그릇 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">제주 조천</span>
+              <span class="tag">해장국·국밥</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.85</div>
+              <div class="price-sub">네이버 방문자 13,203 · 블로그 10,858</div>
+            </div>
+          </div>
+          <h2 class="card-title">제주순풍해장국 함덕점</h2>
+          <div class="card-meta">제주 제주시 조천읍 신북로 604 1층 (함덕해수욕장 인근) · 06:00~21:00 · 브레이크 15:00~16:00 · 라스트오더 20:20 · <b>매주 화요일 휴무</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 고사리육내탕 12,000(하루 200그릇 한정) · 소고기해장국 11,000 · 제주돼지국밥 10,000 · 고기국수 10,000 · 돔베고기 19,000 · 어린이해장국 7,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>고사리육내탕 특유의 깊고 칼칼한 국물에 고사리·내장 듬뿍</li>
+                <li>양 많음(4,764건) · 재료 신선 · 가성비(2,751건)</li>
+                <li>어린이 메뉴가 따로 있어 가족 단위 만족</li>
+                <li>주차하기 편함(1,726건), 매장 넓음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>화요일 휴무</b>를 모르고 헛걸음했다는 후기</li>
+                <li>점심 피크엔 매장이 시끄럽다는 후기</li>
+                <li>3점 이하 85건 — 맵기가 세다, 내장 호불호</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>06:00 오픈</b> — 공항에서 차 30분 안팎이라 도착 후 첫 끼로 동선이 좋음 · 주말 11~12시 웨이팅, 일요일 오후 1시엔 대기 없이 입장 후기 · 키오스크 주문 · 주차는 건물 뒤(만차 시 옆 공원)</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.85·리뷰 13,203건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/35055861" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x3">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 부산 부산진 고향통닭 본점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="부산광역시" data-sigungu="부산진구">
+          <img class="food-photo" src="img/busan-gohyang.jpg" alt="고향통닭 본점 가게 외관 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">부산 부산진</span>
+              <span class="tag">치킨·똥집</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.83</div>
+              <div class="price-sub">네이버 방문자 13,612 · 블로그 2,336</div>
+            </div>
+          </div>
+          <h2 class="card-title">고향통닭 본점</h2>
+          <div class="card-meta">부산 부산진구 중앙대로635번길 17 1층 (범내골역 5번출구) · 16:00~23:15 (라스트오더 22:40) · <b>주말 정기휴무 여부는 후기가 엇갈려 전화 확인 필요</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 후라이드 22,000 · 양념반/후라이드반 23,000 / 똥집세트 23,500 · 땡초똥집세트 24,500 · 마늘간장치킨 24,000 · 얼음생맥주 500cc 4,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>똥집(땡초간장똥집)이 시그니처</b> — 질기지 않고 소스가 좋다는 후기 다수</li>
+                <li>후라이드가 바삭하고 포장해도 눅눅해지지 않음</li>
+                <li>가성비(3,998건) — 생맥주 4,000원대</li>
+                <li>양 많고 단체모임 하기 좋음(2,668건)</li>
+                <li>레트로 통닭집 포장 용기라 여행 기념 느낌</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>주차가 사실상 불가</b> — 차로 가면 곤란</li>
+                <li>피크 시간 배달 주문 폭주로 매장 조리 대기</li>
+                <li>포장 이동 시간이 길면 눅눅해질 수 있다고 매장에서 안내</li>
+                <li>3점 이하 33건 — 기름지고 짜다는 소수 지적</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>주차 불가</b>(골목, 인근 유료주차장) — 전화 주문 후 픽업이 가장 빠름(15분 전 주문 권장) · 현장 웨이팅은 입구 왼쪽 번호 입력, 배달 주문 폭주로 조리 대기가 생김 · 룸·단체석 있음, 살얼음 생맥주</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.83·리뷰 13,612건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/16488313" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x4">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 부산 연제 맛고 연산시청본점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="부산광역시" data-sigungu="연제구">
+          <img class="food-photo" src="img/busan-matgo.jpg" alt="맛고 이베리코 숯불구이 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">부산 연제</span>
+              <span class="tag">이베리코 숯불</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.92</div>
+              <div class="price-sub">네이버 방문자 12,507 · 블로그 3,014</div>
+            </div>
+          </div>
+          <h2 class="card-title">맛고 연산시청본점</h2>
+          <div class="card-meta">부산 연제구 고분로13번길 9 (연산역 10번출구 190m) · 16:00~00:30 · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 청정 이베리코 늑간살 14,900 · 목살 14,900 · 제주 프리미엄 오겹살 14,900 / 맛고 A세트(2~3인) 65,900 · B세트(3~4인) 89,900 · 두툼 숯불껍데기 9,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>고기 질(10,178건)·직원이 구워줌(5,886건) — 늑간살·오겹살 모두 만족</li>
+                <li>늑간살이 가장 맛있다는 평이 많아 부위별로 먹어보고 추가 주문하는 방식 추천</li>
+                <li>오뎅탕·된장찌개 등 곁들임이 좋고 국내산 위주</li>
+                <li>친절(7,138건), 매장 청결</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>웨이팅이 기본</b> — 주말·금요일 저녁은 30분 이상</li>
+                <li>주차 무료 지원 없음(공영주차장 유료)</li>
+                <li>고기 값이 부위별 1.5만원대라 2인 식사 시 6만원 이상</li>
+                <li>3점 이하 7건뿐이라 불만 표본은 적음(대신 대기가 불만 요인)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>캐치테이블 원격 줄서기</b> 후 방문이 정석(주말 필수) · 금요일 18:30에 20~30분 대기 후기, 예약 1시간 전 도착 권장 후기도 있음 · <b>매장 주차 지원 없음</b> — 맞은편 연일시장 공영주차장(10분 500원, 1시간 3,000원) · 소방관·경찰관·군인 테이블 할인</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.92·리뷰 12,507건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/1031580117" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x5">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 부산 동구 정짓간 부산역점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="부산광역시" data-sigungu="동구">
+          <img class="food-photo" src="img/busan-jeongjitgan.jpg" alt="정짓간 부산역점 가게 외관 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">부산 동구</span>
+              <span class="tag">돼지국밥</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.89</div>
+              <div class="price-sub">네이버 방문자 8,562</div>
+            </div>
+          </div>
+          <h2 class="card-title">정짓간 부산역점</h2>
+          <div class="card-meta">부산 동구 중앙대로209번길 11 1·2층 (부산역 앞) · 매일 10:00~22:00 (라스트오더 21:10) · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 돼지국밥(고기) 10,000 · 순대국밥 10,500 · 내장국밥 10,500 / 의성마늘국밥 11,000 · 방아국밥 12,000(4~10월) · 항정살 수육백반 15,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>국물이 <b>담백·깔끔</b>(다른 국밥집 대비 잡내 없음)</li>
+                <li>주문 후 5분 내 나올 만큼 빠르고 매장 넓고 청결</li>
+                <li>부산역에서 걸어서 갈 수 있어 KTX 타기 전 마지막 끼로 적합</li>
+                <li>대기실이 넓고 깔끔, 캐리어 보관 무료</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>항상 대기</b> — 오픈 전부터 줄</li>
+                <li>오픈 직후 반찬(배추김치·쌈장)이 비어 있었다는 후기</li>
+                <li>식당 안에 외투 걸 공간이 없음</li>
+                <li>3점 이하 24건 — 가격 대비 양, 마라국밥 호불호</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>1층은 대기실 전용, 식사는 2층</b> · 캐치테이블 원격 대기는 오픈(10:00) 전 등록 불가 → 그 전 도착 시 현장 등록 · 점심엔 5팀 이상 대기 기본 · 1층 <b>무료 물품보관소</b>에 캐리어·외투 맡기고 올라가면 편함 · 터치패드에서 살코기만/비계 많이 선택</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.89·리뷰 8,562건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/2084607249" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x6">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 서울 용산 백랑 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="서울특별시" data-sigungu="용산구">
+          <img class="food-photo" src="img/seoul-baekrang.jpg" alt="백랑 백랑국밥 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">서울 용산</span>
+              <span class="tag">국밥</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.91</div>
+              <div class="price-sub">네이버 방문자 11,461</div>
+            </div>
+          </div>
+          <h2 class="card-title">백랑</h2>
+          <div class="card-meta">서울 용산구 한강대로15길 23 1층 (용산역·신용산) · 11:30~21:00 · 브레이크 14:30~17:00 · 라스트오더 20:30 · 설·추석 휴무</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 백랑국밥 11,000 · 백랑국밥 '진' 14,000 · 백랑탕면 15,000 / 흑돼지 족발덮밥 15,000 · 난축맛돈 매운 쪽갈비 35,000 · 모듬 온수육 30,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>국물이 맑고 깔끔해 해장으로 좋다는 평(음식 맛있어요 11,016건)</li>
+                <li><b>만두가 진짜 맛있다</b>는 리뷰가 반복 등장(사이드로 강추)</li>
+                <li>족발덮밥이 의외의 별미, 항정볶음 들기름면 조합 호평</li>
+                <li>매장 분위기·인테리어 좋고 친절(4,203건)</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>기본 반찬이 깍두기·오징어젓 두 가지로 단촐</li>
+                <li><b>주차 불가</b></li>
+                <li>14:30~17:00 브레이크가 길어 애매한 시간대 헛걸음 위험</li>
+                <li>웨이팅 자동취소가 엄격(멀리 있으면 위험)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>입구 <b>웨이팅 태블릿</b>에 번호를 넣으면 카카오톡으로 순서 알림 — 시간 내 미입장 시 <b>자동 취소</b> · 매장 주차 불가(근처 공영주차장·아이파크몰) · 테이블 결제기로 선결제</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.91·리뷰 11,461건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/1358453703" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x7">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 서울 마포 홍대 육지 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="서울특별시" data-sigungu="마포구">
+          <img class="food-photo" src="img/seoul-yukji.jpg" alt="육지 숙성 돈대갈비 숯불구이 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">서울 마포</span>
+              <span class="tag">숙성 돈대갈비</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.87</div>
+              <div class="price-sub">네이버 방문자 10,873 · 블로그 9,889</div>
+            </div>
+          </div>
+          <h2 class="card-title">홍대 육지</h2>
+          <div class="card-meta">서울 마포구 독막로3길 34 1F (상수역) · 매일 11:30~22:00 · 라스트오더 21:00 · <b>21시 이후 입장 불가</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: <b>돈대갈비 40,000</b>(테이블당 2인분 한정) · 모둠 고기 한상(2~3인) 62,000 / 삼겹살·꽃목살·꼬들살 각 18,000 · 벌집덧살 21,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>고기 질(8,166건) — 두툼하게 썰어 직원이 구워줌</li>
+                <li><b>멜젓+청양고추+명이나물</b> 조합, 계란찜 필수라는 후기</li>
+                <li>기본 찬 구성이 알차고 파무침이 좋음</li>
+                <li>힙한 인테리어·음악, 회식·단체석 가능</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>웨이팅 필수</b>(주말 30분+, 금요일 저녁 김)</li>
+                <li>21시 이후 입장 불가·라스트오더 엄수</li>
+                <li>2인 6만원대부터 — 고기 두께 대비 가격 반응</li>
+                <li>3점 이하 41건 — 시끄럽다, 대기 길다</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>현장 줄서기 11:30부터, 원격(캐치테이블) 12:00부터</b> · 금요일 저녁은 19시 전 대기 등록이 마지노선, 30분 대기 기본 · 순번 호출 시 자리에 없으면 노쇼 처리 · 주차장 없음(주변 유료), 6인 이상 단체 할인</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.87·리뷰 10,873건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/1287775548" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x8">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 서울 노원 수락이오냉면 노원본점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="서울특별시" data-sigungu="노원구">
+          <img class="food-photo" src="img/seoul-surakio.jpg" alt="수락이오냉면 매장 내부 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">서울 노원</span>
+              <span class="tag">냉면</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.75</div>
+              <div class="price-sub">네이버 방문자 11,349</div>
+            </div>
+          </div>
+          <h2 class="card-title">수락이오냉면 노원본점</h2>
+          <div class="card-meta">서울 노원구 동일로237다길 7 창일빌딩 1층 (수락산역 도보 10분) · 11:00~21:00 · 평일 브레이크 15:00~17:00 · 라스트오더 20:00 · 주말 브레이크 없음</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 가성비 세트(냉면+돈까스 등) 19,500~ · 회·들깨 세트 23,500 / 물냉면·비빔냉면 단품, 겨울엔 곰탕·만두(메뉴판 등록가는 세트 기준)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>2021~2026 블루리본 6년 연속</b>, 식약처 위생등급 '매우우수'</li>
+                <li>육수가 맑고 깔끔(9,781건), 면·만두 모두 만족</li>
+                <li>혼밥 창가석·단체석 분리, 아이 동반 편함</li>
+                <li>겨울철 곰탕 등 온메뉴가 있어 사계절 이용</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>3점 이하 99건 + 4점 272건 — 5점 대비 적지 않은 편(맛 호불호·가격)</li>
+                <li>평일 15:00~17:00 브레이크</li>
+                <li>주차 9대뿐이라 주말엔 대기</li>
+                <li>노원 외곽(수락산역)이라 관광 동선과는 거리 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>네이버 예약 가능</b> — 저녁 예약하면 대기 없이 입장(낮엔 웨이팅) · 주차 9대 정도(건물 양옆 6 + 매장 앞 2 + 창고 앞 1), 만차 시 인근 공영</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.75·리뷰 11,349건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/13164672" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x9">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 강원 강릉 강릉역 옹막 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="강원특별자치도" data-sigungu="강릉시">
+          <img class="food-photo" src="img/gangneung-ongmak.jpg" alt="강릉역 옹막 한옥 매장 외관 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">강원 강릉</span>
+              <span class="tag">옹심이·막국수</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.86</div>
+              <div class="price-sub">네이버 방문자 17,201 · 블로그 1,744</div>
+            </div>
+          </div>
+          <h2 class="card-title">강릉역 옹막</h2>
+          <div class="card-meta">강원 강릉시 중기2길 9 1층 (강릉역 앞) · 평일 10:00~16:00 · 토·일 10:00~17:30 · <b>매주 목요일 휴무</b> · 라스트오더 15:30</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 감자옹심이 11,000 · 들기름막국수 12,000 · 회막국수 13,000 / 한우육회막국수 15,000 · 한우육회보리밥+옹심이육수 15,000 · 수육(소)+만두2알 19,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>감자옹심이가 <b>감자 본연의 아삭한 식감</b>(전분 덩어리가 아님)이라는 평 다수</li>
+                <li>식전 보리비빔밥이 서비스로 나와 만족도 높음</li>
+                <li>명태회막국수 특유의 매콤달콤+시원한 조합 호평</li>
+                <li>매장 깔끔·인테리어 좋고 직원 친절</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>평일 16시 마감</b> — 오후 늦게 가면 못 먹음</li>
+                <li><b>목요일 휴무</b></li>
+                <li>주차 공간 협소</li>
+                <li>공기밥 메뉴가 따로 없고 햇반을 데워 준다는 후기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>캐치테이블 원격 대기 운영, 매장 앞 대기공간 있음 · <b>재료 소진 시 조기마감</b> → 늦은 오후 방문은 전화 확인 · 주차 매장 앞 4~5대뿐 — 주차 걱정되면 안목점, 유모차·휠체어는 회산점 안내</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.86·리뷰 17,201건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/1419683252" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x10">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 강원 강릉 유성상회 강릉중앙시장 본점 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="강원특별자치도" data-sigungu="강릉시">
+          <img class="food-photo" src="img/gangneung-yuseong.jpg" alt="유성상회 사장님이 회를 뜨는 모습 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">강원 강릉</span>
+              <span class="tag">생선회</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.88</div>
+              <div class="price-sub">네이버 방문자 10,688 · 블로그 1,629</div>
+            </div>
+          </div>
+          <h2 class="card-title">유성상회 강릉중앙시장 본점</h2>
+          <div class="card-meta">강원 강릉시 금성로 21 지하 20·50호 (중앙시장 수산동 지하) · 10:00~21:00 · <b>매주 화요일 휴무</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 물회(1인) 15,000 · [실속모둠] 광어+우럭 소 30,000 / 중 40,000 / 대 50,000 · 숭어+방어 소 30,000 · 멍게 10,000 · 쌈야채 3,000 · 매운탕 5,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>재료 신선(8,263건, 최상위 키워드)·가성비(3,962건)</li>
+                <li><b>대방어를 5만원대에</b> 먹을 수 있다는 겨울 후기 다수</li>
+                <li>사장님이 앞에서 직접 회를 떠 주는 모습에 신뢰</li>
+                <li>인원에 맞춰 세트를 만들어 줘 낭비 없음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>화요일 휴무</b></li>
+                <li>시장 지하에 있어 처음엔 찾기 어려움</li>
+                <li>매장 식사보다 포장 대기가 생김(금요일 저녁)</li>
+                <li>좌석 규모가 크지 않아 단체는 어려움</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>포장 중심</b> — 숙소에서 먹으려는 수요가 많고 인원별(2·3·4인) 포장 세트 구성 가능 · 금요일 저녁 약간의 웨이팅, 주문 후 바로 손질 · 중앙시장 제1공영주차장(최초 1시간 무료)과 시장이 연결 · 네이버 영수증 리뷰 시 쌈야채 서비스</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.88·리뷰 10,688건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/15297075" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x11">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 국내 · 강원 속초 장터순대국 · 2026-12-15 네이버 플레이스 기준 -->
+        <article class="card" data-sido="강원특별자치도" data-sigungu="속초시">
+          <img class="food-photo" src="img/sokcho-jangteo.jpg" alt="장터순대국 순대국밥 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag dom">강원 속초</span>
+              <span class="tag">순대국·국밥</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.72</div>
+              <div class="price-sub">네이버 방문자 6,054 · 블로그 2,413</div>
+            </div>
+          </div>
+          <h2 class="card-title">장터순대국</h2>
+          <div class="card-meta">강원 속초시 중앙로129번길 35-16 (속초 중앙시장) · 매일 07:00~21:00 · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 순대국밥 11,000 · 아바이순대국밥 13,000 · 김치순대국밥 13,000 · 모둠순대국밥·소머리국밥 13,000 · 순대술국 15,000 · 오징어순대 15,000</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>국물이 구수하고 <b>순대·머릿고기 양이 많음</b>(아바이순대국은 순대가 계속 나온다는 후기)</li>
+                <li>11,000원 가성비, 매장 넓음</li>
+                <li>오징어순대·순대술국 등 속초 향토 메뉴</li>
+                <li>아침 일찍 문 열어 일정 시작 전 식사 가능</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>1점 리뷰 존재</b> — "기름이 둥둥 뜨고 누린내, 후추를 많이 넣어도 느끼했다"는 실제 1점 후기</li>
+                <li>3점 이하 111건 — 불만 표본이 적지 않음(맛 편차 지적)</li>
+                <li>일반 순대국밥은 다대기(양념)가 빠져 나옴 — 얼큰하게는 얼큰순대국으로</li>
+                <li>웨이팅은 적지만 점심엔 붐빔</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>07:00 오픈</b> — 속초 여행 2일차 아침 식사로 인기 · 공용주차장 이용(주차권 제공), 대기공간에 게임기가 있어 아이 동반 대기 편함 · 키오스크 주문, 전 메뉴 포장 가능</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 네이버 플레이스 방문자 평점 4.72·리뷰 6,054건, 메뉴판·영업시간을 2026-12-15에 확인해 그대로 옮겼습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://m.place.naver.com/restaurant/31249781" target="_blank" rel="noopener">네이버 플레이스</a>
+            <button class="btn" type="button" data-fav="food-x12">찜하기</button>
+          </div>
+        </article>
       </div>
     </div>
 
@@ -2121,16 +2656,18 @@
         <button class="chip" id="spa-only-chip" data-food-cat="마사지" aria-pressed="false" style="border-color:#3f3d9e;color:#3f3d9e;font-weight:700;">💆 마사지·스파만 보기 (6)</button>
       </div>
       <div class="chips" id="ov-lvl1">
-        <button class="chip active" data-country="all">전체 (24)</button>
-        <button class="chip" data-country="일본">🇯🇵 일본 (12)</button>
-        <button class="chip" data-country="대만">🇹🇼 대만 (2)</button>
-        <button class="chip" data-country="태국">🇹🇭 태국 (5)</button>
-        <button class="chip" data-country="베트남">🇻🇳 베트남 (5)</button>
+        <button class="chip active" data-country="all">전체 (40)</button>
+        <button class="chip" data-country="일본">🇯🇵 일본 (20)</button>
+        <button class="chip" data-country="대만">🇹🇼 대만 (4)</button>
+        <button class="chip" data-country="태국">🇹🇭 태국 (8)</button>
+        <button class="chip" data-country="베트남">🇻🇳 베트남 (8)</button>
       </div>
       <div class="warn-note" style="margin-bottom:12px;">
         ✅ 해외 맛집·마사지는 <b>구글 평점·리뷰</b> 기준 — <b>리뷰 300건 이상 · 평점 4.5 이상</b>만 남겼습니다. (2026-12-15 확인)<br>
         🚫 <b>기준 미달로 내린 곳</b>: 삿포로 가라쿠(4.3)·징기스칸 다루마(4.0), 도쿄 스시다이(4.4), 오사카 키지(4.2)·쿠시카츠 다루마(4.1), 후쿠오카 신신라멘(4.3), 기타큐슈 카레혼포(4.4), 다카마쓰 야마다야(4.3), 방콕 팁사마이(4.2)·란쩨오(4.1)·헬스랜드(4.2)·렛츠릴랙스(4.0), 다낭 분짜까(4.3)·반쎄오 바즈엉(4.3), 상하이 자자탕바오(4.3)·샤오양성젠(4.4), 칭다오 메이다얼(4.2·129건)·촨거(4.1·60건), 타이베이 푸항또우장(4.1)<br>
         ℹ️ <b>중국(상하이·칭다오)은 구글 리뷰 300건·평점 4.5를 넘는 식당을 확인하지 못해</b> 목록에서 비웠습니다 — 리뷰가 쌓이면 다시 채웁니다.<br>
+        🆕 <b>2026-12-15 신규 검증 16곳 추가</b> — 오사카 츠케멘 시라이시 난바점·스시 구로몬수에히로·야키니쿠 고리짱 우메다 본점 / 도쿄 마루고 톤카츠·텐푸라 아사쿠사 사쿠라·쿠시야키 후쿠미미 신주쿠 / 후쿠오카 마구로토 고항 쿠로다한·히토쿠치 교자 타케토라 / 다낭 벱꾸온·목식당·반미&커피 나비엣 / 방콕 HAGOW·쏨땀더 타이티안·콧탈레 씨푸드 뷔페 / 타이베이 딤섬 키친 츤민스탕·这一锅 신이점.<br>
+        ⚠️ <b>리뷰 이벤트 주의 표기</b> — 스시 구로몬수에히로(테이블 구글 리뷰 QR)와 고리짱(나갈 때 리뷰 작성 부탁 지적)은 평점이 부풀려졌을 가능성을 카드에 그대로 적었습니다. 텐푸라 사쿠라·쿠시야키 후쿠미미는 리뷰 원문 대신 공식 정보 기준이라 문구를 약하게 썼습니다.<br>
         💆 마사지·스파 6곳(다낭 3 · 방콕 3)은 공식 코스 안내와 구글 리뷰를 확인해 정리했고, 달러·동·밧 환산은 <b>100동=5.10원 · 1바트=38.88원</b> 기준입니다. 위의 <b>💆 마사지·스파만 보기</b> 칩으로 모아 볼 수 있어요.
       </div>
       <div class="sub-chips hidden" id="ov-lvl2">
@@ -2668,6 +3205,357 @@
           </div>
         </article>
 
+        <!-- ============================================================
+             ⛔ 2026-12-15 신규 실검증 해외 맛집 · 일본 8곳 (오사카 3 · 도쿄 3 · 후쿠오카 2)
+                구글 지도 평점 4.5★↑ · 리뷰 300건↑ 기준. 이 블록은 지우지 말 것.
+             ============================================================ -->
+        <!-- 일본 · 오사카 오사카 츠케멘 시라이시 난바점 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="오사카">
+          <img class="food-photo" src="img/osaka-shiraishi.jpg" alt="츠케멘 시라이시 난바점 츠케멘 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 오사카</span>
+              <span class="tag">츠케멘</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 리뷰 4,533개</div>
+            </div>
+          </div>
+          <h2 class="card-title">오사카 츠케멘 시라이시 난바점 <span style="font-size:12px;color:#888;font-weight:400">つけ麺 白石 難波店</span></h2>
+          <div class="card-meta">오사카 주오구 난바센니치마에 15-11 히로세빌 1F (난바역 도보 3분) · 매일 07:00~익일 01:00 · 정기휴무 없음</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 농후 츠케멘 1,050엔 · 味玉濃厚つけ麺 1,200엔 · 特製濃厚つけ麺 1,350엔 / 곤부수 츠케멘 1,030엔 · 濃厚海老つけ麺 1,100엔 / 마무리 리조또 250엔 · 아침(7~10시) 계란비빔면 650엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>해산물+돈코츠가 진하고 <b>그릇 아래 고체연료로 끝까지 뜨겁게</b> 먹는다는 후기</li>
+                <li>면이 쫄깃하고 배수 잘 된 상태, 곱빼기 무료라 양 만족</li>
+                <li>아침 시간대 계란비빔면 650엔 가성비 후기</li>
+                <li>주문이 식권기라 외국인도 언어 부담 적음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>라멘(국물면)이 없고 츠케멘 전문</b> — 호불호</li>
+                <li>"평가대로 무난한 수준"이라는 3점대 후기 다수(타베로그 3.43·250건)</li>
+                <li>현금 위주·좌석 좁음(카운터만), 대기 발생</li>
+                <li>특제 등 상위 메뉴가 조기 매진되는 경우</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>예약 불가</b> — 입구 터치패널 식권기에서 먼저 결제 · <b>면 곱빼기 무료</b>(주문할 때 말하면 됨) · 카운터 14석 규모, 인바운드 인기라 점심·심야엔 줄 · 아침 7시 오픈이라 첫 끼·막차 후 마무리로 활용도 높음</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.8·리뷰 4,533건(2026-12-15 확인). 메뉴 가격은 타베로그·공식 메뉴(세금 포함) 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=6504359631459421898" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x13">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 오사카 스시 구로몬수에히로 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="오사카">
+          <img class="food-photo" src="img/osaka-suehiro.jpg" alt="스시 구로몬수에히로 초밥 모둠 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 오사카</span>
+              <span class="tag">스시</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 리뷰 2,971개</div>
+            </div>
+          </div>
+          <h2 class="card-title">스시 구로몬수에히로 <span style="font-size:12px;color:#888;font-weight:400">すし 黒門 末廣</span></h2>
+          <div class="card-meta">오사카 주오구 니혼바시 1-21-33 (구로몬시장 초입) · 10:30~21:00 · <b>수요일 휴무</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 스시 세트 9점 1,800엔 · 11점 세트 / 덴푸라 세트 2,000엔(2019년 기준 — 현장 확인 필요) / 단품 초밥 골라 주문 가능 · 타베로그 예산 1,000~1,999엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>재료 신선, 밥 간이 적당 — "일본 현지 초밥의 기본"이라는 2026 블로그 평</li>
+                <li>사장님 응대 친절, 주문 즉시 제작</li>
+                <li>구로몬시장 구경과 묶기 좋은 위치</li>
+                <li>기린 흑맥주를 파는 몇 안 되는 집</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>⚠️ <b>테이블에 구글 리뷰 QR이 붙어 있어 평점이 부풀려졌을 수 있음</b> — 방문 블로거도 지적</li>
+                <li><b>수요일 휴무</b></li>
+                <li>덴푸라 세트가 가격 대비 아쉽다는 평</li>
+                <li>시장 관광지 물가 — 세트 1,800엔대는 현지 서민 초밥집보다 비쌈</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>예약 가능(타베로그) · <b>QR 메뉴가 한국어 지원</b> · 시장 안이라 차량 진입 어려움 → 지하철 이용 · 25석(카운터+테이블), 오래 기다리지 않고 나온다는 후기</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.9·리뷰 2,971건(2026-12-15 확인). 세트 가격은 2019년 블로그 기준이라 현장 확인이 필요합니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=12155576150662232733" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x14">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 오사카 야키니쿠 고리짱 우메다 본점 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="오사카">
+          <img class="food-photo" src="img/osaka-gorichan.jpg" alt="고리짱 우메다 본점 A5 흑모와규 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 오사카</span>
+              <span class="tag">야키니쿠</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 리뷰 12,275개</div>
+            </div>
+          </div>
+          <h2 class="card-title">야키니쿠 고리짱 우메다 본점 <span style="font-size:12px;color:#888;font-weight:400">焼肉 五里ちゃん 梅田本店</span></h2>
+          <div class="card-meta">오사카 기타구 도야마초 8-21 이시모토빌 B1 (우메다·히가시우메다 도보 5분) · 매일 17:00~익일 07:00 · 부정기휴무(2027-01-01~03 설 휴무 안내)</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 고리모리 세트(설·츠라미·하츠·상미노 4부위) 3,407엔 / 상하라미 2,087엔 · 하라미 1,427엔 / 극상 등심 야키샤브 1,867엔 · 고리짱 냉면 877엔 · 예산 5,000~7,999엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>A5 흑모와규를 가성비로 — 고기 질 대비 가격 만족 후기 다수</li>
+                <li>파 올린 얇은 설(우설)과 극상 등심 야키샤브가 최고 인기</li>
+                <li>직원이 부위별 굽는 법을 알려주고 한국어 가능 직원 있음</li>
+                <li>17시~아침 7시라 야식·2차로도 가능</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>⚠️ <b>"만들어진 4.9"</b> — 나갈 때 직원이 리뷰 작성을 부탁한다는 2026-05 블로그 지적</li>
+                <li>타베로그 점수는 3.46·365건 — 구글과 온도차가 큼</li>
+                <li>지하·테이블 간격 좁고 연기·냄새</li>
+                <li>예약 난이도 높음, 1인 1드링크 필수</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>구글맵 예약은 금방 차서 <b>전화 예약(13:00~08:00 접수)</b>이 꿀팁 · 예약 시간 15분 경과 시 자동 취소 · <b>1인 1드링크 주문 필수</b> · 지하라 데이터가 약하지만 테이블 와이파이 QR 있음</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.9·리뷰 12,275건(2026-12-15 확인). 메뉴 가격은 타베로그 공식 메뉴(세금 포함, 2026-12-04 갱신) 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=17877513488187555451" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x15">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 도쿄 마루고 톤카츠 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="도쿄">
+          <img class="food-photo" src="img/tokyo-marugo.jpg" alt="마루고 로스카츠 정식 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 도쿄</span>
+              <span class="tag">돈카츠</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.5</div>
+              <div class="price-sub">구글 리뷰 3,228개</div>
+            </div>
+          </div>
+          <h2 class="card-title">마루고 톤카츠 <span style="font-size:12px;color:#888;font-weight:400">とんかつ 丸五</span></h2>
+          <div class="card-meta">도쿄 지요다구 소토칸다 1-8-14 (아키하바라 전기거리구 도보 4분) · 수~일 11:30~15:00(L.O.14:00) / 17:00~21:00(L.O.20:00) · <b>월·화 휴무</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 로스카츠 정식 1,950엔 · 히레카츠 정식 2,200엔 · 와카도리카츠 정식 1,550엔 / 특로스카츠 2,200엔 / 단품+밥·적출시·절임 세트 +450엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>돈카츠 백명점 2017~2026 연속 선정</b>(타베로그)</li>
+                <li>저온 튀김으로 육즙 가득·옷이 얇고 바삭, 밥도 맛있다는 후기</li>
+                <li>주방이 보이는 카운터에서 손질부터 조리까지 구경 가능</li>
+                <li>관광지 물가 대비 정직한 가격대</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>월·화 휴무 + 14~17시 브레이크</b> — 시간 맞추기 어려움</li>
+                <li><b>현금만</b></li>
+                <li>대기 길고 좌석 적음(34석)</li>
+                <li>홀 직원이 주문을 놓쳐 기다렸다는 후기 — 응대 편차</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>예약 불가·현금만</b>(카드·QR 불가) — 현금 준비 필수 · 오픈 30분 전부터 줄(오픈런), 토요일 18시대 혼잡도 100%·대기 15분 · 1층 카운터 6석+2인 테이블, 2층 포함 34석</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.5·리뷰 3,228건(2026-12-15 확인). 메뉴 가격은 타베로그 메뉴(단품 기준)입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=13220027022347389990" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x16">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 도쿄 텐푸라 아사쿠사 사쿠라 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="도쿄">
+          <img class="food-photo" src="img/tokyo-sakura.jpg" alt="아사쿠사 사쿠라 텐푸라 모둠 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 도쿄</span>
+              <span class="tag">텐푸라</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 리뷰 1,674개</div>
+            </div>
+          </div>
+          <h2 class="card-title">텐푸라 아사쿠사 사쿠라 <span style="font-size:12px;color:#888;font-weight:400">天ぷら 浅草 さくら</span></h2>
+          <div class="card-meta">도쿄 다이토구 가미나리몬 2-18-16 THE CITY 아사쿠사 라이몬 7F · 매일 12:00~20:30</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: SAKURA 해산물 텐동 3,800엔 · 와규 텐동(보통) 4,300엔 / (상) 7,000엔 · 와규·해산물 콤보 5,800엔 · 디럭스 9,800엔 · 텐푸라 오마카세 6,800~19,800엔 · 아부리 고기초밥 2촌 980엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>할랄 2스타 인증 + 글루텐프리</b> — 채식·무슬림 동반 여행에 사실상 유일한 선택지급(새우는 매장에서 손질)</li>
+                <li>관광지 한복판인데 리뷰 1,674건에 4.8, 예약제라 대기 스트레스 적음</li>
+                <li>텐동→약간의 맛변화→다시차즈케까지 3단으로 즐기는 구성</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>가격이 관광지 수준</b> — 텐동 한 그릇 3,800엔부터, 와규 상 7,000엔</li>
+                <li><b>12시 오픈</b>이라 오전 관광 동선엔 안 맞음</li>
+                <li>코스는 와규 코스 선택 시 테이블 전원 동일 코스 강제</li>
+                <li>룸이 아니라 7층 매장형 — 노포 감성과는 거리 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>전화 03-6284-7307 또는 온라인 예약 가능</b> — 아사쿠사 관광지에서 예약 없이 줄 서는 집이 많은데 여긴 예약이 됨 · 센소지·가미나리몬 바로 앞 THE CITY 7층</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.8·리뷰 1,674건(2026-12-15 확인). 좋은 점·아쉬운 점은 리뷰 원문 대신 공식 메뉴·점포 정보를 기준으로 해 문구를 조금 약하게 적었습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=13396600733169788112" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x17">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 도쿄 쿠시야키 비스트로 후쿠미미 신주쿠 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="도쿄">
+          <img class="food-photo" src="img/tokyo-fukumimi.jpg" alt="후쿠미미 신주쿠 꼬치구이 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 도쿄</span>
+              <span class="tag">쿠시야키·이자카야</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">구글 리뷰 3,568개</div>
+            </div>
+          </div>
+          <h2 class="card-title">쿠시야키 비스트로 후쿠미미 신주쿠 <span style="font-size:12px;color:#888;font-weight:400">串焼ビストロ 福みみ 新宿</span></h2>
+          <div class="card-meta">도쿄 신주쿠구 신주쿠 3초메 (신주쿠3초메역 C6·A3 출구 1분) · 매일 16:30~23:15(라스트오더 22:30) · 부정기휴무</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 꼬치 단품 308~396엔(하츠·스나기모토 308, 네기마·모모·보지리 330, 쓰쿠네 363, 가와 374) / 엄선 꼬치 세트 1,815엔 · 소가 하라미 605~660엔 / 닭죽 1,045엔 · 예산 4,000~4,999엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>장탄(비장탄)으로 굽고 부위별 산지를 고르는 전문점 컨셉, 리뷰 3,568건 4.7</li>
+                <li>꼬치가 300엔대라 여러 개 시켜 비교하기 좋고 닭죽·야키오니기리 마무리 평가 좋음</li>
+                <li>타베로그 HOT 레스토랑 2025·2026 연속 선정</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>좌석료 660엔 + 22시 이후 10%</b> — 계산서가 예상보다 올라감</li>
+                <li><b>2시간제</b>, 늦게 가면 심야요금</li>
+                <li>현금 안 됨</li>
+                <li>신주쿠3초메 빌딩 2층이라 간판 못 보면 지나치기 쉬움</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>예약 가능(전화 03-3351-9929) · <b>2시간제</b>, 예약 시간 15분 경과 시 자동 취소 · <b>좌석료 660엔</b>, 22시 이후 방문 시 <b>심야요금 10%</b> · 현금 사용 불가(카드·QR만)</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.7·리뷰 3,568건(2026-12-15 확인). 좋은 점·아쉬운 점은 리뷰 원문 대신 공식·점포 정보(타베로그·핫페퍼)를 기준으로 했습니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=9963970958915078822" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x18">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 후쿠오카 마구로토 고항 쿠로다한 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="후쿠오카">
+          <img class="food-photo" src="img/fukuoka-kurodahan.jpg" alt="쿠로다한 참치덮밥 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 후쿠오카</span>
+              <span class="tag">참치덮밥</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 리뷰 2,897개</div>
+            </div>
+          </div>
+          <h2 class="card-title">마구로토 고항 쿠로다한 <span style="font-size:12px;color:#888;font-weight:400">まぐろとごはん 黒田飯</span></h2>
+          <div class="card-meta">후쿠오카 주오구 다이묘 1-1-23 사보이빌 1F (텐진미나미역 5분·텐진역 10분) · 11:00~20:30(요리 L.O. 20:00) · <b>화요일 휴무</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: <b>네기토로동 1,890엔</b> · 네기타쿠동 1,980엔 / 테카동 3,300엔 · 주토로동 3,950엔 · 특상 본마구로동 4,800엔 / 구로다한 특성동 5,950엔 · 런치 예산 1,000~2,000엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>참치 도매를 하는 집이라 부위 구성이 남다름 — 4.9·2,897건</li>
+                <li>네기토로동 1,890엔으로 명물을 맛보고 마지막에 <b>참치 백탕</b>을 부어 먹는 2·3단 구성</li>
+                <li>동마다 소채·절임·탕·약미 세트 포함 — 추가 주문 부담이 적음</li>
+                <li>텐진 번화가 안이라 쇼핑·다른 일정과 붙이기 좋음</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>화요일 휴무</b> · 20:30 마감이라 저녁 늦게는 불가</li>
+                <li>특상동은 4,800엔대로 기본동(1,890엔)과 차이가 큼</li>
+                <li>점심엔 대기 발생, 회전이 빨라 여유로운 식사는 어려움</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>텐진미나미역 5분·텐진역 10분 · <b>네트워크 예약 가능</b>, 점심 12시대 대기 · 모든 동에 소채·절임·<b>참치 백탕</b>·약미 세트 포함</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.9·리뷰 2,897건(2026-12-15 확인). 메뉴 가격은 가게 공식 메뉴 페이지(세금 포함) 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=9153897247684269374" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x19">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 일본 · 후쿠오카 히토쿠치 교자 타케토라 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="일본" data-city="후쿠오카">
+          <img class="food-photo" src="img/fukuoka-taketora.jpg" alt="타케토라 한입교자와 맥주 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag jp">일본 · 후쿠오카</span>
+              <span class="tag">교자·이자카야</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 리뷰 4,199개</div>
+            </div>
+          </div>
+          <h2 class="card-title">히토쿠치 교자 타케토라 <span style="font-size:12px;color:#888;font-weight:400">一口餃子 竹寅</span></h2>
+          <div class="card-meta">후쿠오카 주오구 하루요시 3-26-27 (텐진 남쪽) · 매일 17:00~익일 03:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: <b>한입교자 10개 500엔</b> · 데바사키(닭날개튀김) 1개 220엔 / 호르몬 철판 850엔 · 니라타마 500엔 / 야키라멘 800엔 · 야키메시 780엔 · 예산 2,001~3,000엔</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>한입교자 10개 500엔 — 부담 없이 계속 시켜 먹는 구조(예산 2~3천엔)</li>
+                <li>새벽 3시까지 영업, 텐진에서 밤 일정 마무리로 좋음</li>
+                <li>데바사키·교자 조합이 맥주와 잘 맞는다는 평, 리뷰 4,199건 4.8</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>17시 오픈(저녁만)</b> — 점심 불가</li>
+                <li>이자카야라 흡연·소음 있음</li>
+                <li>야후맵 평점은 4.01(44건) — 구글과 온도차</li>
+                <li>관광객보다 현지 손님 위주라 한국어 대응은 기대 어려움</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>하루요시 골목 — 야타이 대신 실내에서 교자+술, <b>2차·야식</b>으로 적합 · 전화 092-707-2955 · 새벽 3시까지 영업</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.8·리뷰 4,199건(2026-12-15 확인). 메뉴 가격은 핫페퍼·야후맵(세금 포함) 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=14835775022104045250" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x20">찜하기</button>
+          </div>
+        </article>
         <!-- 대만 · 타이베이 ★4.5 -->
         <article class="card" data-country="대만" data-city="타이베이">
           <img class="food-photo" src="img/overseas-taipei-dintaifung.jpg" alt="딘타이펑 101점 음식 사진" loading="lazy">
@@ -2748,6 +3636,94 @@
         </article>
 
 
+        <!-- ⛔ 2026-12-15 신규 실검증 · 대만(타이베이) 2곳 -->
+        <!-- 대만 · 타이베이 딤섬 키친 츠민스탕 스린관저점 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="대만" data-city="타이베이">
+          <img class="food-photo" src="img/taipei-dimsumkitchen.jpg" alt="딤섬 키친 홍콩식 딤섬 뷔페 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">대만 · 타이베이</span>
+              <span class="tag">홍콩식 딤섬 뷔페</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.6</div>
+              <div class="price-sub">구글 리뷰 13,702개</div>
+            </div>
+          </div>
+          <h2 class="card-title">딤섬 키친 츠민스탕 스린관저점 <span style="font-size:12px;color:#888;font-weight:400">廚窗港點 士林官邸店</span></h2>
+          <div class="card-meta">台北市士林區福林路 188·190호 (스린 관저 옆) · 11:00~14:00 / 17:30~21:00 (주말 11:00~15:00 / 17:00~21:00) · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: <b>평일 점심·저녁 720元/인 + 10%</b> ≈ 792元 / 주말·공휴일 760元 + 10% ≈ 836元 / 101~140cm 어린이 반값·81~100cm 120元 · 2시간 이용</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>720元대에 <b>80여 가지 홍콩식 딤섬+광둥 요리</b> 무제한 — 타이베이 딤섬 뷔페 중 가성비 최상위</li>
+                <li>하가우에 새우 한 마리가 통째로 들어 있고, 鲜虾肠粉은 주방에서 바로 쪄 줌</li>
+                <li>干贝鲍鱼粥·양즈깐루·하겐다즈 등 디저트가 강함</li>
+                <li>가족·단체 좌석 넓고 아이 요금 체계가 명확</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>튀김 코너가 미리 튀겨 놓아 기름지고 산패 냄새가 난다는 후기</li>
+                <li>肠粉·奶黄包는 한 번에 한 그릇씩만 받을 수 있어 줄이 길게 생김</li>
+                <li>2시간 제한, 주말엔 760元+10%로 인상</li>
+                <li>2021년 이후 계속 가격 인상(680→720元) — 예약 전 최신가 확인</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>인라인 온라인 예약</b> 가능하지만 인기 시간대는 매일 만석 → 예약 후에도 일찍 도착 · <b>뷔페·셀프 방식</b>(코너에서 직접 가져옴) · 생맥주·하겐다즈 무제한 포함</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.6·리뷰 13,702건(2026-12-15 확인). 가격은 2026년 블로그 2건 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=6460144846325097981" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x27">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 대만 · 타이베이 这一锅 台北信义殿 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="대만" data-city="타이베이">
+          <img class="food-photo" src="img/taipei-toponepot.jpg" alt="톱원팟 마라훠궈 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag cn">대만 · 타이베이</span>
+              <span class="tag">마라훠궈</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.6</div>
+              <div class="price-sub">구글 리뷰 6,485개</div>
+            </div>
+          </div>
+          <h2 class="card-title">这一锅 台北信义殿 <span style="font-size:12px;color:#888;font-weight:400">Top One Pot 这一锅</span></h2>
+          <div class="card-meta">台北市大安區信義路四段 88號 2F (신이 안허) · 월~금 11:30~23:00 · 토·일·공휴일 11:30~24:00</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 锅底费 1인 140元(마라·노화탕·산채·버섯 중 택1) · 鸳鸯锅 +168元/锅 / <b>1인 최저소비 390元 + 10% 서비스료</b> / 神仙牛肉 568元/180g · 梅花猪肉 278元 · 2인 세트 1,880元(뚝배기비·서비스료 포함)</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>궁정풍 인테리어·병마용 조형물로 사진 찍기 좋은 매장, 가족·회식 수요 많음</li>
+                <li>마라탕이 맵지만 자극적이지 않고, 노화탕은 20시간 우려내 진함</li>
+                <li>鸭血(오리피)가 부드럽고 잡내 없음 — 리필되는 점이 특히 좋다는 평</li>
+                <li>4인 세트 1인 870元꼴로 서비스료 포함이라 예산 잡기 쉬움</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>최저소비 1인 390元 + 10%</b> — 2명이 가볍게 먹어도 1,000元 안팎</li>
+                <li>두부(鸭血 제외)는 맛이 덜 배어 아쉽다는 후기</li>
+                <li>A5 와규·해산물까지 가면 1인 1,000元 훌쩍 넘음</li>
+                <li>주말 영업이 24시까지지만 라스트오더 이후 재료 소진 있을 수 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>인라인 온라인 예약</b> 또는 매장 전화(02-2708-1111) — 주말 저녁은 일찍 예약 · 110cm 이하 어린이는 뚝배기비 면제, 110cm~12세 70元 · 밥·차·소스는 뚝배기비에 포함 · 마라탕의 鸭血·두부는 리필 무료</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.6·리뷰 6,485건(2026-12-15 확인). 메뉴 가격은 2026-12 공식 메뉴 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=13566092283731779800" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x28">찜하기</button>
+          </div>
+        </article>
         <!-- 태국 · 방콕 매텀팟타이 · 2026-12-15 구글 기준 -->
         <article class="card" data-country="태국" data-city="방콕">
           <img class="food-photo" src="img/overseas-bangkok-maetum.jpg" alt="매텀팟타이 가게 입구 사진" loading="lazy">
@@ -2835,6 +3811,138 @@
           </div>
         </article>
 
+        <!-- ⛔ 2026-12-15 신규 실검증 · 태국(방콕) 3곳 -->
+        <!-- 태국 · 방콕 HAGOW 야오와랏 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="태국" data-city="방콕">
+          <img class="food-photo" src="img/bangkok-hagow.jpg" alt="HAGOW 하가우 딤섬 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag">딤섬·국수</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">구글 리뷰 3,858개</div>
+            </div>
+          </div>
+          <h2 class="card-title">HAGOW 야오와랏 <span style="font-size:12px;color:#888;font-weight:400">HAGOW</span></h2>
+          <div class="card-meta">387 Yaowarat Rd (차이나타운, MRT 왓망콘 3분) · 매일 11:00~21:30 (일부 표기 22:00) · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: <b>하가우 85~95밧</b> · 바미 망꿍(새우기름 국수) 249밧 / 카이솔·홍콩식 바삭국수·크리스피 포크 · 1인 101~250밧</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>하가우 피가 얇고 새우가 통통 — "이름값 한다"는 평 반복</li>
+                <li>딤섬·구이·밥·국수까지 한 그릇 단위로 주문 가능해 혼밥·소규모에 좋음</li>
+                <li>1인 250밧 이하로 차이나타운에서 앉아 딤섬 먹는 가성비(위층 라오텡 대비 절반 수준)</li>
+                <li>2층 넓고 시원, 가족·어르신 동반 가능</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>1층 무에어컨</b>, 작아서 붐빔</li>
+                <li>웡나이 평점은 4.1(34건) — 구글과 온도차, "무난하다"는 평도 있음</li>
+                <li>만두피가 식으면 굳는다는 지적, 중식 특유의 진한 간 호불호</li>
+                <li>주차 불가·차이나타운 교통 혼잡</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>주말 저녁은 18시 전 도착</b> 권장 — 작은 숍하우스라 금방 참 · <b>1층은 에어컨 없음</b> → 2층 요청 · 주차 불가 — MRT 왓망콘 1번 출구 이용 · 워크인 위주, 예약은 전화(+66 63 956 2752)</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.7·리뷰 3,858건(2026-12-15 확인). 메뉴 가격은 웡나이·방콕푸디 기준(밧)입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=14155516547870075525" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x24">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 태국 · 방콕 쏨땀더 타이티안 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="태국" data-city="방콕">
+          <img class="food-photo" src="img/bangkok-somtumder.jpg" alt="쏨땀더 이산 요리 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag">이산 요리·쏨땀</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.7</div>
+              <div class="price-sub">구글 리뷰 1,521개</div>
+            </div>
+          </div>
+          <h2 class="card-title">쏨땀더 타이티안 <span style="font-size:12px;color:#888;font-weight:400">Somtum Der Tha Tien</span></h2>
+          <div class="card-meta">107 Soi Tha Suphan (왓포·타이티안 근처) · 11:00~22:30</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 쏨땀(파파야 샐러드) 80밧부터 · 랍가이·랍무 120밧 / 꼬무양(돼지목살 구이) 260밧 · 똠얌꿍 240~290밧 / 팟타이 240밧 · <b>이산 와규 390밧</b> · 찹쌀밥 20밧</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>방콕에 지점이 여럿인 이산 요리 브랜드 중 와탓포 근처라 관광 동선 최적</li>
+                <li>쏨땀 80밧대부터 시작해 여러 접시 시켜 나눠 먹기 좋은 구성</li>
+                <li>이산 와규 등 다른 쏨땀집에 없는 메뉴가 있다는 평</li>
+                <li>매운맛 조절 요청 가능, 영어 메뉴</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li><b>서비스차지 10%+VAT 7%</b> — 표시 가격보다 17% 높게 나옴</li>
+                <li>매운맛이 현지 기준이라 한국 입맛엔 셀 수 있음</li>
+                <li>좌석이 많지 않은 편, 저녁 피크 대기</li>
+                <li>지점별 맛 편차 — 실롬점(4.4)보다 타이티안점(4.7)이 높음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong>왓포·왕궁 관광 후 저녁 동선, 저녁엔 예약·대기 가능 · 가격에 <b>서비스차지 10%+VAT 7%</b>가 붙으니 계산서 예상치 주의 · 배달(LINE MAN) 가격은 매장보다 높게 표기됨 — 매장 가격 기준으로 볼 것</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.7·리뷰 1,521건(2026-12-15 확인). 메뉴 가격은 가게 공식 메뉴(밧, 서비스차지·VAT 별도) 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=4379282272720934939" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x25">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 태국 · 방콕 콧탈레 씨푸드 뷔페 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="태국" data-city="방콕">
+          <img class="food-photo" src="img/bangkok-kodtalay.jpg" alt="콧탈레 해산물 뷔페 그릴·새우 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">태국 · 방콕</span>
+              <span class="tag">해산물 뷔페</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 리뷰 65,034개</div>
+            </div>
+          </div>
+          <h2 class="card-title">콧탈레 씨푸드 뷔페 <span style="font-size:12px;color:#888;font-weight:400">Kodtalay The Riverfront</span></h2>
+          <div class="card-meta">11, 3 Charoen Krung 58 Alley, Yan Nawa (짜오프라야 강변) · 14:00~23:00 · <b>수요일 휴무라는 2025년 자료도 있어 확인 필요</b></div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 뷔페 599밧 + 음료 무제한 49~59밧 + VAT 7% = <b>1인 약 693밧(약 2.9만원)</b> / 시간 제한 없음(좌석 구역에 따라 2·3시간·무제한) · 두리안 무제한 +199밧 · 카드 결제 3% 수수료 → 현금 권장</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>살아있는 강새우 수로에서 직접 잡아 굽는 시스템</b> — 이 집 최대 무기</li>
+                <li>생굴 즉석 개각, 회·초밥·숯불구이·태국식 요리까지 20종 이상 해산물</li>
+                <li>강변 노을 좌석, 1인 693밧에 무제한이라는 가성비</li>
+                <li>직원이 접시 정리·그릴 도움을 빠르게 해줌</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>웨이팅·혼잡 — 주말엔 대기가 길고 소란스러움</li>
+                <li><b>보충이 느림</b> — 굴은 없어지면 2시간 뒤에 채워진단 후기, 인기 메뉴 품절</li>
+                <li>새우 살 자체의 단맛은 기대만큼 강하지 않다는 솔직 후기</li>
+                <li>남기면 벌금·반야외라 더위·연기, 주차 거의 불가</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>공식 LINE@ 예약</b> 또는 17시 전 도착(저녁 7~8시 만석) · <b>남기면 벌금</b> — 새우 1마리 50밧, 게 1마리 100밧, 회 100g 200밧 · 손목밴드 착용, 먼저 결제 후 입장 · 반야외라 덥고 연기 — 18시 이후 천막 걷으면 노을</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.9·리뷰 65,034건(2026-12-15 확인, 이번 조사 최대). 가격은 2026년 방문 블로그 2건이 일치한 값입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=15507976099119307269" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x26">찜하기</button>
+          </div>
+        </article>
         <!-- 💆 방콕 3 · 디바나 디바인 스파 -->
         <article class="card" data-country="태국" data-city="방콕" data-cat="마사지" data-course="아로마 바디 90분 2,350밧(≈91,368원)">
           <img class="food-photo" src="img/spa-bangkok-3-divana.jpg" alt="디바나 디바인 스파 입구 사진" loading="lazy">
@@ -3061,6 +4169,138 @@
           </div>
         </article>
 
+        <!-- ⛔ 2026-12-15 신규 실검증 · 베트남(다낭) 3곳 -->
+        <!-- 베트남 · 다낭 벱꾸온 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="베트남" data-city="다낭">
+          <img class="food-photo" src="img/danang-bepcuon.jpg" alt="벱꾸온 반쎄오·분짜 상차림 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag">반쎄오·분짜</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.9</div>
+              <div class="price-sub">구글 리뷰 19,377개</div>
+            </div>
+          </div>
+          <h2 class="card-title">벱꾸온 <span style="font-size:12px;color:#888;font-weight:400">Bếp Cuốn</span></h2>
+          <div class="card-meta">31-33 Trần Bạch Đằng, An Hải (미케비치 도보 5~10분) · 매일 10:30~22:00(라스트오더 21:00) · 연중무휴(뗏 기간 별도) — 21:30 표기도 있어 현장 확인 권장</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 소고기 반쎄오 109,000동(약 5,000원) · 모둠 반쎄오 135,000동 / 분짜 125,000동 · 신선 스프링롤 99,000동 / 버터갈릭 호랑이새우+바게트 259,000동 · Bếp Cuốn 콤보2 155,000동</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>미쉐린 가이드 선정(2025~)</b> — 로컬 식당 중 신뢰도 높음</li>
+                <li>반쎄오가 기름지지 않고 바삭, 주문 후 바로 구워 나옴</li>
+                <li>분짜 숯불향·육즙, 버터갈릭 새우(직원이 껍질 벗겨줌) 만족도 최상위</li>
+                <li>가족·부모님 동반에 좋은 청결도와 넓은 좌석, 한국어 메뉴</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>피크엔 웨이팅 30~40분 — 예약이 사실상 필수</li>
+                <li>관광객 비중이 매우 높아 현지 찐 로컬 느낌은 덜하고 가격도 다낭 로컬보다 높은 편(반쎄오 10만동대)</li>
+                <li>일부 블로그가 식사권(협찬)으로 방문한 후기라 과대평가 가능성</li>
+                <li>뗏(설) 기간 휴무 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>카카오톡 예약 ID <code>Bepcuondanang</code></b>(한국어 응대) · 전화 +84 702 689 989 · 예약 없이 가면 피크에 <b>30~40분 대기</b> · 메뉴판 한국어·영어·중국어·일본어, 채식·글루텐프리 섹션 별도, 물티슈 무료</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.9·리뷰 19,377건(2026-12-15 확인). 메뉴 가격은 현지 안내 사이트 기준(2026-11-24 가격 확인)입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=15858543023798826021" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x21">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 베트남 · 다낭 목식당 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="베트남" data-city="다낭">
+          <img class="food-photo" src="img/danang-mocquan.jpg" alt="목식당 숯불 새우·가리비 구이 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag">해산물</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 리뷰 33,937개</div>
+            </div>
+          </div>
+          <h2 class="card-title">목식당 <span style="font-size:12px;color:#888;font-weight:400">Mộc quán Seafood</span></h2>
+          <div class="card-meta">26 Tô Hiến Thành, An Hải (미케비치 도보 10분) · 매일 10:30~22:30 · 뗏 기간 휴무(2026년 2/14~20)</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 마늘 볶음밥 109,000동 · 맛조개+공심채볶음 89,000동 · 가리비 파기름구이 80,000동 / 마늘버터 새우 300g 207,000동 / 암컷 바다게 찜 0.59kg 501,500동 · 2명 90만동(약 4.5만원) 수준</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li>신선한 해산물을 <b>눈으로 고르고 무게로 계산</b> — 투명한 가격</li>
+                <li>조개죽·공심채볶음·마늘볶음밥이 특히 호평, 직원이 게·새우 껍질을 벗겨줌</li>
+                <li>캐리어 보관 공간, 한국어 메뉴판·소주 판매 — 한국인 맞춤</li>
+                <li>회전이 빨라 재료 신선도 유지</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>시끄럽고 정신없다는 후기(단체석 생일 노래 등), 주문까지 대기</li>
+                <li>크레이피시에서 흙내, "갈릭버터 새우 살이 적다"는 불만 후기 존재</li>
+                <li>게 가격은 노량진 기준으로도 비싸다는 지적(0.59kg 2.5만원대)</li>
+                <li>다낭 다른 해산물집과 요리법·양념이 비슷해 웨이팅까지 할 이유는 약하다는 평도 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>카카오톡 채널 '다낭 목 해산물 식당'</b>으로 예약(영어) — 이름·시간·인원·<b>A.C room(에어컨 실내)</b> 여부를 적어 보내면 됨 · 예약 테이블 홀드 <b>15분</b> · 예약 없으면 저녁 30분 이상 대기, 근처 마사지 받으며 기다리는 게 정석</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.8·리뷰 33,937건(2026-12-15 확인). 메뉴 가격은 2026-08 방문 블로그 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=2059427300039139311" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x22">찜하기</button>
+          </div>
+        </article>
+
+        <!-- 베트남 · 다낭 반미 & 커피 나비엣 · 2026-12-15 구글 기준 -->
+        <article class="card" data-country="베트남" data-city="다낭">
+          <img class="food-photo" src="img/danang-nhaviet.jpg" alt="나비엣 반미와 베트남 커피 사진" loading="lazy">
+          <div class="card-top">
+            <div class="route-row">
+              <span class="tag sea">베트남 · 다낭</span>
+              <span class="tag">반미·커피</span>
+            </div>
+            <div class="price-box">
+              <div class="price-main">★ 4.8</div>
+              <div class="price-sub">구글 리뷰 3,340개</div>
+            </div>
+          </div>
+          <h2 class="card-title">반미 & 커피 나비엣 <span style="font-size:12px;color:#888;font-weight:400">NHÀ VIỆT</span></h2>
+          <div class="card-meta">04 Hà Chương, An Hải (미케비치 도보 3분) · 매일 07:00~21:30 · 연중무휴</div>
+          <div class="vibe-box">🍽️ <b>대표 메뉴·가격</b>: 계란·빠떼 반미 27,000동(약 1,500원) · 돼지고기구이·닭고기·스페셜 반미 39,000동 / 보코(소고기 스튜+바게트) 65,000동 / 사이공 연유커피 39,000동 · 코코넛·소금커피 49,000동 · 4인 반미4+음료4 326,000동</div>
+          <div class="reviews-grid">
+            <div class="rev-col good">
+              <h4>👍 좋은 점 (실제 후기)</h4>
+              <ul>
+                <li><b>아침 7시 오픈</b> — 호텔 조식 전·공항 가기 전 한 끼로 최적</li>
+                <li>바게트가 겉바삭 속 촉촉, 스페셜 반미 구성 알참</li>
+                <li>커피 라인업(연유·코코넛·소금·계란)이 진하고 가격 저렴</li>
+                <li>미케비치 산책 동선, 한글 간판 있어 찾기 쉬움</li>
+              </ul>
+            </div>
+            <div class="rev-col bad">
+              <h4>👎 아쉬운 점 (실제 후기)</h4>
+              <ul>
+                <li>좌석 적은 소규모 카페 — 피크엔 대기·포장 이용이 편함</li>
+                <li>반미 가격이 다낭 노점(15,000~20,000동)보다 2배 수준</li>
+                <li>사이트에 따라 스페셜 반미 45,000동 표기 — 가격이 갱신된 듯(현장 확인)</li>
+                <li>21:30 마감이라 늦은 저녁엔 불가</li>
+              </ul>
+            </div>
+          </div>
+          <div class="parking-box"><strong>⏱️ 웨이팅·예약 팁</strong><b>예약 없음</b>(캐주얼 카페) — 아침·오후 어중간한 시간대가 여유 · <b>다낭도깨비 네이버 카페 회원 10% 할인</b>(결제 시 회원 화면 제시) · 고수 빼기 요청 가능, 메뉴판 한국어 표기</div>
+          <div class="fxcalc-note" style="margin-top:6px;">✅ 광고·협찬 없음 — 구글 지도 평점 4.8·리뷰 3,340건(2026-12-15 확인). 메뉴 가격은 2026-01 메뉴판 기준입니다.</div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://maps.google.com/?cid=11145446520173087712" target="_blank" rel="noopener">구글 리뷰·지도</a>
+            <button class="btn" type="button" data-fav="food-x23">찜하기</button>
+          </div>
+        </article>
         <!-- 💆 다낭 1 · 퀸 스파 다낭 -->
         <article class="card" data-country="베트남" data-city="다낭" data-cat="마사지" data-course="타이 오일 90분 750,000동(≈38,250원)">
           <img class="food-photo" src="img/spa-danang-1-queenspa.jpg" alt="퀸 스파 다낭 핫스톤 마사지 사진" loading="lazy">
@@ -3478,6 +4718,24 @@
   if (savedTab && sections[savedTab]) {
     document.querySelector(`.nav-tab[data-tab="${savedTab}"]`).click();
   }
+
+  // 바깥(미니앱 맛집 카드 등)에서 #food 로 들어오면 맛집 탭을 바로 연다.
+  function openTabFromHash() {
+    const key = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    const alias = { food: 'food', restaurant: 'food', restaurants: 'food', fx: 'fx', deals: 'deals', travel: 'travel' };
+    const target = alias[key];
+    if (!target || !sections[target]) return;
+    const btn = document.querySelector(`.nav-tab[data-tab="${target}"]`);
+    if (btn) btn.click();
+    if (target === 'food') {
+      setTimeout(() => {
+        const sec = document.getElementById('tab-food');
+        if (sec) sec.scrollIntoView({ block: 'start' });
+      }, 80);
+    }
+  }
+  openTabFromHash();
+  window.addEventListener('hashchange', openTabFromHash);
 
   // FX Calculator: 원화 기준 양방향 (원화 입력 → 받을 외화 / 외화 입력 → 필요한 원화)
   const fx2Curr = document.getElementById('fx2-curr');

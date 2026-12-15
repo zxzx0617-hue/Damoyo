@@ -76,6 +76,60 @@ window.DAMOYO_BUNDLE = {
     }
   };
 
+/* 실검증 기준 날짜 — 사용자가 고른 날짜가 이 날짜와 다르면 영수증은 "최근 참고가"로 표기합니다. */
+window.DAMOYO_REF_DATE = {
+  CJU: ['2027-01-19', '2027-01-21'], PUS: ['2027-01-13', '2027-01-15'],
+  KIX: ['2027-02-23', '2027-02-25'], TYO: ['2027-03-19', '2027-03-21'],
+  FUK: ['2027-03-19', '2027-03-21'], SHA: ['2027-01-19', '2027-01-21'],
+  TAO: ['2027-01-12', '2027-01-15'], DAD: ['2027-02-23', '2027-02-25'],
+  KWJ_CJU: ['2027-01-19', '2027-01-21'], KWJ_GMP: ['2027-01-19', '2027-01-21'],
+  TPE: ['2027-01-12', '2027-01-15']
+};
+
+/* 트립닷컴 공항 코드 — 영수증 항공권 버튼이 고른 노선·날짜·인원 그대로 열리도록 */
+window.DAMOYO_AIR_CODE = {
+  CJU: ['cjj', 'cju'], PUS: ['gmp', 'pus'], KIX: ['cjj', 'kix'], TYO: ['icn', 'nrt'],
+  FUK: ['cjj', 'fuk'], SHA: ['icn', 'sha'], TAO: ['icn', 'tao'], DAD: ['icn', 'dad'],
+  KWJ_CJU: ['kwj', 'cju'], KWJ_GMP: ['kwj', 'gmp'], TPE: ['icn', 'tpe']
+};
+
+/* 트립닷컴 제휴(어필리에이트) 링크 — 2026-12-15 승인: Allianceid=11714046 · SID=338331036
+   영수증의 항공권·호텔·렌터카 버튼 3개가 모두 이 파라미터를 답니다. */
+window.DAMOYO_AFF = { allianceId: '11714046', sid: '338331036' };
+window.DAMOYO_TRIP = (function () {
+  var A = window.DAMOYO_AFF;
+  function tail() {
+    return 'Allianceid=' + A.allianceId + '&SID=' + A.sid + '&locale=ko-KR&curr=KRW';
+  }
+  function enc(v) { return encodeURIComponent(String(v == null ? '' : v)); }
+  return {
+    /* 항공권: 고른 출발·도착·가는 날·오는 날·인원 그대로 */
+    flights: function (o) {
+      var codes = (o.airCodes && o.airCodes.length === 2) ? o.airCodes
+        : (window.DAMOYO_AIR_CODE || {})[o.code] || null;
+      if (!codes) return 'https://kr.trip.com/flights/?' + tail();
+      return 'https://kr.trip.com/flights/showfarefirst?dcity=' + codes[0] + '&acity=' + codes[1] +
+        '&ddate=' + enc(o.outD) + '&rdate=' + enc(o.inD) + '&triptype=rt&class=y&quantity=' +
+        (Math.round(Number(o.people) || 1)) + '&' + tail();
+    },
+    /* 호텔: 도시 + 체크인·체크아웃 + 성인·객실 */
+    hotels: function (o) {
+      return 'https://kr.trip.com/hotels/list?keyword=' + enc(o.city || o.cityEn || '') +
+        '&checkin=' + enc(o.outD) + '&checkout=' + enc(o.inD) + '&adult=' +
+        (Math.round(Number(o.people) || 1)) + '&crn=' + (Math.round(Number(o.rooms) || 1)) +
+        '&' + tail();
+    },
+    /* 렌터카: 대여 도시·기간 */
+    carhire: function (o) {
+      return 'https://kr.trip.com/carhire/?' + tail();
+    },
+    /* 교통패스·투어 (렌터카가 필요 없는 도시) */
+    tours: function (o) {
+      return 'https://kr.trip.com/things-to-do/list?keyword=' + enc(o.city || o.cityEn || '') + '&' + tail();
+    }
+  };
+})();
+
 
 /* 항공+호텔+렌터카 묶음 합계 계산 — index.html과 노선 페이지가 같은 함수를 씁니다.
    호텔 1박가 × 숙박일 + 렌터카·교통 1일가 × 일수 + 항공 왕복 총액 */
@@ -555,16 +609,30 @@ window.DAMOYO_MOUNT_SHARE = function (btnEl, getOpt, copyFn) {
     var o = getOpt && getOpt();
     if (!o || !window.DAMOYO_SHARE) return;
     var text = window.DAMOYO_SHARE.text(o, o.people || 1);
-    var fallback = function (err) {
-      if (err && err.name === 'AbortError') return;
-      var ok = copyFn ? copyFn(text) : false;
-      window.DAMOYO_TOAST(ok ? '견적 문구를 복사했어요 · 카톡에 붙여넣기' : '공유가 막혀 있어요 · 견적을 길게 눌러 복사해 주세요');
+    var copied = copyFn ? copyFn(text) : false;
+    var toast = function (msg) { if (window.DAMOYO_TOAST) window.DAMOYO_TOAST(msg); };
+    var kakaoIntent = function () {
+      if (!/Android/i.test(navigator.userAgent || '')) return false;
+      var uri = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;' +
+        'S.android.intent.extra.TEXT=' + encodeURIComponent(text) +
+        ';package=com.kakao.talk;end';
+      try { window.location.href = uri; return true; } catch (e) { return false; }
     };
     if (navigator.share) {
-      try { navigator.share({ title: '다모여 여행 경비 견적', text: text }).catch(fallback); return; }
-      catch (e) { fallback(e); return; }
+      try {
+        navigator.share({ title: '다모여 여행 경비 견적', text: text })
+          .catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            if (!kakaoIntent()) toast(copied ? '견적 문구를 복사했어요 · 카톡에 붙여넣기' : '견적을 길게 눌러 복사해 주세요');
+          });
+        return;
+      } catch (e) { /* 아래로 */ }
     }
-    fallback(null);
+    if (kakaoIntent()) {
+      toast(copied ? '견적 문구를 복사하고 카톡을 열었어요 · 대화방에 붙여넣기' : '카톡을 열었어요 · 대화방에 붙여넣기');
+      return;
+    }
+    toast(copied ? '견적 문구를 복사했어요 · 카톡에 붙여넣기' : '공유가 막혀 있어요 · 견적을 길게 눌러 복사해 주세요');
   });
 };
 
@@ -586,7 +654,12 @@ window.DAMOYO_RECEIPT = {
     var carBasis = c.kind === 'vehicle'
       ? (c.people <= 4 ? '렌터카 4인 이하 1대' : '렌터카 4인 1대(' + c.cars + '대)')
       : '대중교통 인원수×운임';
-    var flightNote = '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '');
+    var refD = (o.refOut && o.refIn) ? [o.refOut, o.refIn]
+      : ((o.code && window.DAMOYO_REF_DATE) ? window.DAMOYO_REF_DATE[o.code] : null);
+    var refDiffers = !!(refD && (refD[0] !== o.outD || refD[1] !== o.inD));
+    var flightNote = refDiffers
+      ? '1인 ' + won(o.flight) + ' · 선택하신 ' + short(o.outD) + '~' + short(o.inD) + ' 기준 · 최근 참고가 · 아래 트립닷컴에서 실시간 확인'
+      : '1인 ' + won(o.flight) + (o.flightNote ? ' · ' + o.flightNote : '');
     var hotelNote = o.hotelNote || '';
     var carNote = o.carNote || '';
     /* 호텔 줄은 무슨 호텔인지 접지 않고 바로 보이게 — 이름·성급·평점 / 위치·공항·1박가.

@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216g13">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216ux1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -31,7 +31,6 @@
       <div class="brand-kicker">남들과 다른 당신의 모든여행,</div>
       <h1 class="brand-title">다모여</h1>
     </div>
-    <span class="updated-badge">2027 1~3월 실검증</span>
   </header>
 
   <div class="gonggu-hero">
@@ -55,19 +54,6 @@
 
   <!-- ==================== TAB 1: TRAVEL ==================== -->
   <section id="tab-travel">
-    <details class="fold" id="tips-fold">
-      <summary class="fold-sum">
-        <span>💡 카드 할인·공항별 팁 보기</span>
-        <span class="fold-chev" aria-hidden="true">▾</span>
-      </summary>
-      <div class="fold-body">
-        • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
-        • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
-        • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!<br>
-        • 광주(KWJ) 출발: 제주 <b>62,300원</b>·김포 <b>109,300원</b>(2027-01-19~21 왕복 실검증) — 광주는 국내선이 이 2개 노선뿐!
-      </div>
-    </details>
-
     <div class="finder-box">
       <div class="finder-title">
         <span>📅 내 날짜로 항공·숙소·렌트카 최저가 비교</span>
@@ -112,7 +98,6 @@
       </div>
       <div id="f-result-box" class="hidden" aria-live="polite" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);">
         <div id="f-result-summary" style="font-size:12.5px;line-height:1.5;margin-bottom:8px;"></div>
-        <div id="f-matrix-main"></div>
         <div class="btn-row" style="margin-top:10px;">
           <a class="btn accent" id="f-link-trip" href="https://kr.trip.com/flights/" target="_blank" rel="noopener">트립닷컴에서 이 일정 예매하기</a>
           <a class="btn" id="f-link-hotel" href="https://kr.trip.com/hotels/" target="_blank" rel="noopener">🏨 트립닷컴 숙소 보기</a>
@@ -278,14 +263,14 @@
         </div>
         </div>
 
-        <div class="pack-block">
-          <div class="pb-head"><span class="pb-title">📱 현지 필수 꿀팁</span></div>
+        <div class="pack-block pb-tips">
+          <div class="pb-head"><span class="pb-title">📱 현지 필수 꿀팁</span><span class="pb-tip-badge">놓고 가면 손해</span></div>
           <ul class="pack-tips" id="pack-tips"></ul>
         </div>
 
         <div class="pack-foot" id="pack-total"></div>
       </section>
-      <details id="bundle-hotel-card" class="hotel-card subfold">
+      <details id="bundle-hotel-card" class="hotel-card subfold" open>
         <summary id="bundle-hotel-summary">🏨 어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
       </details>
@@ -308,6 +293,35 @@
       </details>
       <div class="fxcalc-note receipt-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수(렌터카는 24시간 단위라 숙박일수)의 예상치예요. 인원을 바꾸면 항공·객실·차량 대수를 다시 계산해 1인당까지 보여 드리고, 결제 금액은 예약 화면이 기준입니다.</div>
     </div>
+
+    <details class="fold tips-card" id="tips-fold">
+      <summary class="fold-sum">
+        <span>💡 카드 할인·공항별 팁 <b class="tips-badge">오늘 쓰면 되는 할인</b></span>
+        <span class="fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="fold-body">
+        • 해외호텔: KB국민 Visa × 호텔스닷컴 최대 <b>30% 즉시할인</b>(~12/18 예약분)<br>
+        • 투어·티켓·숙소: 마이리얼트립 <b>삼성카드 최대 4만 / BC카드 최대 6만 원</b> 할인(~12/24)<br>
+        • 청주(CJJ) 출발: 구글 항공편에 <b>에어로케이</b> 운임이 안 뜨므로 공홈(aerok.com) 직접 확인이 필수!<br>
+        • 광주(KWJ) 출발: 제주 <b>62,300원</b>·김포 <b>109,300원</b>(2027-01-19~21 왕복 실검증) — 광주는 국내선이 이 2개 노선뿐!
+      </div>
+    </details>
+
+    <!-- ==================== 2027 1~3월 실검증 · 고정 날짜표 (참고용, 맨 아래) ==================== -->
+    <section id="fixed-dates" aria-label="2027년 1~3월 고정 날짜 실검증 가격표">
+      <div class="fd-head">
+        <span class="updated-badge">2027 1~3월 실검증</span>
+        <p class="fd-sub">여기는 <b>미리 날짜를 정해 놓고 조회해 둔</b> 가격표입니다. 내 여행 날짜로 찾을 때는 맨 위 <b>📅 내 날짜로 최저가 비교</b>와 그 아래 <b>🧾 올인원 3종 영수증</b>만 보면 됩니다.</p>
+      </div>
+      <details class="fold" id="matrix-fold">
+        <summary class="fold-sum">
+          <span>📅 1~3월 고정 날짜창 실가격 표 (5개 구간 × 8개 노선)</span>
+          <span class="fold-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="fold-body">
+          <div id="f-matrix-main"></div>
+        </div>
+      </details>
     <!-- 노선별 시세 그래프 + 상세 페이지 (기본 접힘) -->
     <details class="fold" id="trend-fold">
       <summary class="fold-sum">
@@ -374,6 +388,7 @@
       </div>
     </details>
 
+      <div class="fd-sub-title"><span>🗂 미리 조회해 둔 노선 카드</span><small>카드를 누르면 그 일정이 맨 위 검색기·영수증에 들어갑니다</small></div>
     <div class="chips" id="travel-chips">
       <button class="chip active" data-filter="all">전체 (20)</button>
       <button class="chip" data-filter="dom">국내 (6)</button>
@@ -1092,6 +1107,7 @@
         </article>
       </div>
     </div>
+    </section>
   </section>
 
   <!-- ==================== TAB 2: FX & EXCHANGE ==================== -->
@@ -4896,9 +4912,9 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216g13"></script>
+<script src="assets/damoyo-data.js?v=20261216ux1"></script>
 <script>
-  // Top 4 Tabs
+  // Top 4 Tabs — 탭 전환을 history에 남겨, 뒤로가기로 사이트 밖까지 나가지 않게 한다(2026-12-16)
   const tabs = document.querySelectorAll('.nav-tab');
   const sections = {
     travel: document.getElementById('tab-travel'),
@@ -4906,27 +4922,69 @@
     food: document.getElementById('tab-food'),
     deals: document.getElementById('tab-deals')
   };
+  const FIRST_TAB = 'travel';
+  let activeTabKey = FIRST_TAB;
+  let tabFromHistory = false; // popstate·첫 복원으로 탭을 바꾸는 중이면 새 기록을 쌓지 않는다.
+
+  function activateTab(target) {
+    if (!sections[target]) return false;
+    const btn = document.querySelector(`.nav-tab[data-tab="${target}"]`);
+    if (!btn) return false;
+    tabs.forEach(t => t.classList.toggle('active', t === btn));
+    Object.entries(sections).forEach(([k, sec]) => sec.classList.toggle('hidden', k !== target));
+    activeTabKey = target;
+    sessionStorage.setItem('active_tab', target);
+    return true;
+  }
+
+  function pushTabHistory(target) {
+    try {
+      history.pushState({ damoyo: true, damoyoTab: target, damoyoModal: false }, '', location.href);
+    } catch (e) { /* history를 못 쓰는 환경(미니앱 등)에서는 그냥 탭만 바뀐다 */ }
+  }
+
   tabs.forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
-      tabs.forEach(t => t.classList.toggle('active', t === btn));
-      Object.entries(sections).forEach(([k, sec]) => sec.classList.toggle('hidden', k !== target));
-      sessionStorage.setItem('active_tab', target);
+      const changed = target !== activeTabKey;
+      if (!activateTab(target)) return;
+      if (changed && !tabFromHistory) pushTabHistory(target);
     });
   });
-  const savedTab = sessionStorage.getItem('active_tab');
-  if (savedTab && sections[savedTab]) {
-    document.querySelector(`.nav-tab[data-tab="${savedTab}"]`).click();
-  }
+
+  // 이 문서의 첫 기록에 지금 탭을 붙여 둔다 — 첫 탭에서 팝업도 없을 때만 뒤로가기가 사이트 밖으로 나간다.
+  (function initTabHistory() {
+    const savedTab = sessionStorage.getItem('active_tab');
+    if (savedTab && sections[savedTab]) activateTab(savedTab);
+    try {
+      history.replaceState({ damoyo: true, damoyoTab: activeTabKey, damoyoModal: false }, '', location.href);
+    } catch (e) { /* 미니앱 등 */ }
+  })();
+
+  // 뒤로가기: 열린 팝업이 있으면 팝업만 닫고, 다른 탭을 보고 있으면 첫 탭(항공·숙소)으로 돌아온다.
+  window.addEventListener('popstate', function (ev) {
+    try {
+      const st = ev.state || {};
+      const modal = document.getElementById('gg-modal');
+      if (modal && !modal.hidden) ggModalClose({ fromHistory: true });
+      tabFromHistory = true;
+      activateTab(st.damoyoTab || FIRST_TAB);
+      tabFromHistory = false;
+    } catch (e) { /* popstate가 막힌 환경에서도 화면은 그대로 둔다 */ }
+  });
 
   // 바깥(미니앱 맛집 카드 등)에서 #food 로 들어오면 맛집 탭을 바로 연다.
-  function openTabFromHash() {
+  function openTabFromHash(opts) {
     const key = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
     const alias = { food: 'food', restaurant: 'food', restaurants: 'food', fx: 'fx', deals: 'deals', travel: 'travel' };
     const target = alias[key];
     if (!target || !sections[target]) return;
     const btn = document.querySelector(`.nav-tab[data-tab="${target}"]`);
-    if (btn) btn.click();
+    if (btn) {
+      tabFromHistory = !!(opts && opts.silent);
+      btn.click();
+      tabFromHistory = false;
+    }
     if (target === 'food') {
       setTimeout(() => {
         const sec = document.getElementById('tab-food');
@@ -4934,8 +4992,8 @@
       }, 80);
     }
   }
-  openTabFromHash();
-  window.addEventListener('hashchange', openTabFromHash);
+  openTabFromHash({ silent: true });
+  window.addEventListener('hashchange', function () { openTabFromHash(); });
 
   // FX Calculator: 원화 기준 양방향 (원화 입력 → 받을 외화 / 외화 입력 → 필요한 원화)
   const fx2Curr = document.getElementById('fx2-curr');
@@ -5284,10 +5342,24 @@
     fMatrixMain.innerHTML = html;
   }
 
+  // 검색 버튼을 누르면 올인원 3종 영수증으로 부드럽게 내려간다.
+  function scrollToBundleBox() {
+    if (window.__damoyoNoScroll) return;
+    const el = document.getElementById('bundle-box');
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { el.scrollIntoView(); }
+  }
+
   function runCompare() {
     const sel = currentSelection();
     syncLinks(sel);
     renderMatrix(sel);
+    if (fResultSummary) {
+      fResultSummary.innerHTML =
+        `<b>${sel.depName}(${sel.depCode}) → ${sel.arrName}(${sel.arrCode})</b> · ${sel.outD} ~ ${sel.inD} (${sel.nights}박)<br>` +
+        `<span style="color:var(--muted);">바로 아래 <b>🧾 올인원 3종 영수증</b>에 항공+숙소+차 합계가 나옵니다. 아래 버튼은 이 날짜 그대로 트립닷컴에서 열려요.</span>`;
+    }
     if (fResultBox) fResultBox.classList.remove('hidden');
     localStorage.setItem('damoyo_custom_flight', JSON.stringify({ dep: sel.depCode, arrCode: sel.arrCode, arrName: sel.arrName, outD: sel.outD, inD: sel.inD }));
   }
@@ -5314,6 +5386,8 @@
 
   if (fCompareBtn) {
     fCompareBtn.addEventListener('click', runCompare);
+    // 영수증(bundleFromFinder)이 다시 계산된 뒤에 내려가도록 한 박자 늦춰 붙인다.
+    fCompareBtn.addEventListener('click', () => window.setTimeout(scrollToBundleBox, 60));
   }
 
   /* ==== 하단 항공권 카드 → 상단 파인더 원스톱 연결 ==== */
@@ -5339,8 +5413,10 @@
     fIn.min = outD;
     fIn.value = inD;
     // 상단 '최저가 비교하기' 버튼을 그대로 눌러 결과박스·예매 링크를 연다
+    window.__damoyoNoScroll = true;
     if (fCompareBtn) fCompareBtn.click();
     else runCompare();
+    window.__damoyoNoScroll = false;
     if (finderAnchor) {
       finderAnchor.classList.remove('flash');
       void finderAnchor.offsetWidth;
@@ -6376,9 +6452,15 @@
   /* 팝업 마크업은 스크립트보다 뒤에 있어서, 열고 닫을 때마다 그 자리에서 요소를 찾습니다. */
   function ggEl(id) { return document.getElementById(id); }
 
-  function ggModalClose() {
+  function ggModalClose(opts) {
     const m = ggEl('gg-modal');
     if (!m || m.hidden) return;
+    // ✕·바깥·Esc로 닫을 때: 팝업을 열면서 쌓은 기록이 남아 있으면 그것을 되돌린다(뒤로가기 한 번이 헛돌지 않게).
+    if (!(opts && opts.fromHistory)) {
+      let pushed = false;
+      try { pushed = !!(history.state && history.state.damoyoModal); } catch (e) {}
+      if (pushed) { try { history.back(); return; } catch (e) {} }
+    }
     m.hidden = true;
     document.body.classList.remove('gg-modal-open');
     if (ggLastFocus && ggLastFocus.focus) { try { ggLastFocus.focus(); } catch (e) {} }
@@ -6416,6 +6498,10 @@
     }
     modal.hidden = false;
     document.body.classList.add('gg-modal-open');
+    // 팝업을 열 때 기록을 하나 쌓는다 → 뒤로가기 한 번이면 팝업만 닫힌다.
+    try {
+      history.pushState({ damoyo: true, damoyoTab: activeTabKey, damoyoModal: true }, '', location.href);
+    } catch (e) { /* history를 못 쓰는 환경 */ }
     ggLastFocus = document.activeElement;
     const x = modal.querySelector('.gg-modal-x');
     if (x && x.focus) { try { x.focus(); } catch (e) {} }

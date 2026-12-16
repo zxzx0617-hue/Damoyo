@@ -1406,3 +1406,61 @@
 .gg-modal-foot { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); text-align: center; }
 body.gg-modal-open { overflow: hidden; }
 .card[data-store="gonggu"] .gg-photo, .card[data-store="gonggu"] .card-title { cursor: zoom-in; }
+
+  /* ===== 💡 꿀팁 하이라이트 (2026-12-16) — 밋밋한 회색 바 대신 따뜻한 카드 ===== */
+  .fold.tips-card {
+    background: linear-gradient(135deg, #fff8e8 0%, #ffe9c4 100%);
+    border: 1.5px solid #f0b429;
+    box-shadow: 0 6px 18px rgba(240, 180, 41, 0.20);
+  }
+  .fold.tips-card > summary { color: #7a3e00; font-weight: 800; }
+  .fold.tips-card[open] > summary { border-bottom: 1px dashed rgba(176, 106, 0, 0.35); }
+  .fold.tips-card > summary .fold-chev { color: #b45309; }
+  .tips-badge {
+    display: inline-block; margin-left: 5px; padding: 2px 7px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 10px; font-weight: 800;
+    letter-spacing: -0.2px; vertical-align: 1px;
+  }
+  .tips-card .fold-body { color: #6b3a06; font-size: 12px; }
+  .tips-card .fold-body b { color: #8a2b00; font-weight: 800; }
+
+  /* 원스톱 여행팩 안 '현지 필수 꿀팁'도 같은 톤으로 */
+  .pack-block.pb-tips {
+    margin-top: 8px; padding: 8px 9px 9px;
+    border: 1.5px solid #f0b429; border-top: 1.5px solid #f0b429; border-radius: 11px;
+    background: linear-gradient(135deg, #fff8e8 0%, #ffedcd 100%);
+  }
+  .pb-tips .pb-title { color: #7a3e00; }
+  .pb-tip-badge {
+    flex: 0 0 auto; padding: 2px 7px; border-radius: 999px;
+    background: var(--amber); color: #fff; font-size: 10px; font-weight: 800; white-space: nowrap;
+  }
+  .pb-tips .pack-tips { color: #5d3208; font-weight: 600; }
+  .pb-tips .pack-tips b { color: #8a2b00; }
+
+  /* ===== 2027 1~3월 실검증(고정 날짜표) 묶음 — 페이지 맨 아래 ===== */
+  #fixed-dates { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--line); }
+  .fd-head { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .fd-head .updated-badge { align-self: flex-start; }
+  .fd-sub { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+  .fd-sub b { color: var(--ink); }
+  .fd-sub-title {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+    font-size: 12px; font-weight: 800; color: var(--ink); margin: 4px 0 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .fold.tips-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0.05) 100%);
+      border-color: #b45309; box-shadow: none;
+    }
+    .fold.tips-card > summary, .pb-tips .pb-title { color: #fbbf24; }
+    .tips-card .fold-body { color: #f3e3c8; }
+    .tips-card .fold-body b { color: #fbbf24; }
+    .pack-block.pb-tips {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0.04) 100%);
+      border-color: #b45309;
+    }
+    .pb-tips .pack-tips { color: #f0e2c8; }
+    .pb-tips .pack-tips b { color: #fbbf24; }
+  }

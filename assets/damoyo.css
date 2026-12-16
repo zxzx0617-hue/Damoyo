@@ -707,6 +707,16 @@
     background: var(--teal-soft); border: 1px solid var(--teal); color: var(--ink); text-decoration: none; }
   .esim-btn[hidden] { display: none; }
 
+  /* 마이리얼트립 제휴 보조 비교 — 영수증 3열 예매 버튼 아래 소형 링크 1줄(390px에서도 넘침 없이) */
+  .mx-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 5px;
+    font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+  .mx-line .mx-lab { font-weight: 700; }
+  .mx-line .mx-a { color: var(--teal); font-weight: 800; text-decoration: none; white-space: nowrap;
+    border-bottom: 1px solid rgba(15, 118, 110, 0.35); padding-bottom: 1px; }
+  .mx-line .mx-a[hidden] { display: none; }
+  .mx-line .mx-dot { color: var(--line); }
+  .mx-line .mx-pr { margin-left: auto; font-size: 9.5px; letter-spacing: 0.2px; opacity: 0.8; white-space: nowrap; }
+
   /* 가격 변동 카톡 알림 신청 — 1줄 액션 바 */
   .alert-bar {
     display: flex; align-items: center; gap: 9px;
@@ -1096,6 +1106,7 @@
 }
 .notice-bar b { color: var(--ink); }
 .footer-bar a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.footer-bar .aff-note { flex: 1 0 100%; margin: 4px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
 
 /* ==================== 초슬림 정리: 접이식 섹션·1줄 링크·더 보기 ==================== */
 /* 기본 접힌 아코디언 (카드 할인 팁, 시세 그래프·상세 페이지) */

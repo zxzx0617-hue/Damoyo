@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216ux2">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216ux3">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -159,6 +159,16 @@
         <a class="btn accent" id="bundle-link-car" href="https://kr.trip.com/carhire/?Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="렌터카·교통패스">🚗 렌터카</a>
       </div>
       <a class="btn esim-btn" id="bundle-link-esim" href="https://kr.trip.com/things-to-do/list?keyword=eSIM&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="트립닷컴 현지 eSIM 상품 보기" hidden>📶 현지 eSIM 보기</a>
+      <!-- 🔗 마이리얼트립 제휴 — 투어·패스 / eSIM / 항공 보조 비교 (mylink_id=10161806, 트립닷컴 링크는 그대로 유지) -->
+      <div class="mx-line" id="mx-line">
+        <span class="mx-lab">🔎 마이리얼트립에서도</span>
+        <a class="mx-a" id="mx-air" href="https://www.myrealtrip.com/main/flights?routeType=oversea&mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">항공권</a>
+        <span class="mx-dot" aria-hidden="true">·</span>
+        <a class="mx-a" id="mx-tour" href="https://www.myrealtrip.com/main/experiences?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">투어·패스</a>
+        <span class="mx-dot" aria-hidden="true">·</span>
+        <a class="mx-a" id="mx-esim" href="https://www.myrealtrip.com/mysim?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">eSIM</a>
+        <span class="mx-pr">제휴</span>
+      </div>
       <!-- 🎟️ 트립닷컴 공식 할인쿠폰 (제휴 추적 링크 · 접이식) -->
       <details class="fold coupon-fold" id="coupon-fold">
         <summary class="fold-sum">
@@ -4907,12 +4917,13 @@
   <footer class="footer-bar">
     <span>남들과 다른 당신의 모든여행, 다모여 · v2</span>
     <span>문의·수정 요청: <a href="mailto:zxzx0617@naver.com" style="color:var(--accent);font-weight:700;text-decoration:none;">zxzx0617@naver.com</a></span>
+    <p class="aff-note">이 사이트는 제휴 마케팅 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받습니다. (트립닷컴 · 마이리얼트립 — 제휴 코드로 예약해도 결제 금액은 같습니다)</p>
   </footer>
 </div>
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216ux2"></script>
+<script src="assets/damoyo-data.js?v=20261216ux3"></script>
 <script>
   // Top 4 Tabs — 탭 전환을 history에 남겨, 뒤로가기로 사이트 밖까지 나가지 않게 한다(2026-12-16)
   const tabs = document.querySelectorAll('.nav-tab');
@@ -5964,6 +5975,9 @@
       const domArr = BUNDLE_DOM_ARR.indexOf(String(arrCode).split('_').pop()) >= 0;
       bundleEsim.hidden = domArr;
       bundleEsim.href = window.DAMOYO_ESIM || bundleEsim.href;
+      /* 마이리얼트립 비교 줄의 eSIM 링크도 국내선에서는 숨긴다 */
+      const mxEsimEl = document.getElementById('mx-esim');
+      if (mxEsimEl) mxEsimEl.hidden = domArr;
     }
     if (!d) {
       bundleLast = null;

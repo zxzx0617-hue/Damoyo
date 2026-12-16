@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216modal5">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216modal6">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -4686,7 +4686,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216modal5"></script>
+<script src="assets/damoyo-data.js?v=20261216modal6"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -6153,26 +6153,23 @@
     }
   };
 
-  const ggModal = document.getElementById('gg-modal');
-  const ggModalImg = document.getElementById('gg-modal-img');
-  const ggModalTitle = document.getElementById('gg-modal-title');
-  const ggModalPrice = document.getElementById('gg-modal-price');
-  const ggModalSub = document.getElementById('gg-modal-sub');
-  const ggModalSpec = document.getElementById('gg-modal-spec');
-  const ggModalShip = document.getElementById('gg-modal-ship');
-  const ggModalGo = document.getElementById('gg-modal-go');
   let ggLastFocus = null;
+  /* 팝업 마크업은 스크립트보다 뒤에 있어서, 열고 닫을 때마다 그 자리에서 요소를 찾습니다. */
+  function ggEl(id) { return document.getElementById(id); }
 
   function ggModalClose() {
-    if (!ggModal || ggModal.hidden) return;
-    ggModal.hidden = true;
+    const m = ggEl('gg-modal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
     document.body.classList.remove('gg-modal-open');
     if (ggLastFocus && ggLastFocus.focus) { try { ggLastFocus.focus(); } catch (e) {} }
     ggLastFocus = null;
   }
 
   function ggModalOpen(card) {
-    if (!ggModal) return;
+    if (!card) return;
+    const modal = ggEl('gg-modal');
+    if (!modal) return;
     const btn = card.querySelector('[data-gonggu-item]');
     const key = btn ? btn.getAttribute('data-gonggu-item') : '';
     const info = GG_DETAIL[key] || { spec: [], ship: '' };
@@ -6181,26 +6178,34 @@
     const priceEl = card.querySelector('.price-main');
     const subEl = card.querySelector('.price-sub');
     const title = titleEl ? titleEl.textContent.trim() : key;
-    if (ggModalImg && img) { ggModalImg.src = img.getAttribute('src'); ggModalImg.alt = title + ' 실제 상품 사진'; }
-    if (ggModalTitle) ggModalTitle.textContent = title;
-    if (ggModalPrice) ggModalPrice.textContent = priceEl ? priceEl.textContent.trim() : '';
-    if (ggModalSub) ggModalSub.textContent = subEl ? subEl.textContent.trim() : '';
-    if (ggModalSpec) ggModalSpec.innerHTML = info.spec.map(x => '<li>' + x + '</li>').join('');
-    if (ggModalShip) ggModalShip.textContent = '🚚 ' + info.ship;
-    if (ggModalGo) {
-      ggModalGo.setAttribute('data-gonggu-item', key);
-      ggModalGo.textContent = '💬 카톡으로 바로 신청하기';
+    const imgOut = ggEl('gg-modal-img');
+    const titleOut = ggEl('gg-modal-title');
+    const priceOut = ggEl('gg-modal-price');
+    const subOut = ggEl('gg-modal-sub');
+    const specOut = ggEl('gg-modal-spec');
+    const shipOut = ggEl('gg-modal-ship');
+    const goOut = ggEl('gg-modal-go');
+    if (imgOut && img) { imgOut.src = img.getAttribute('src'); imgOut.alt = title + ' 실제 상품 사진'; }
+    if (titleOut) titleOut.textContent = title;
+    if (priceOut) priceOut.textContent = priceEl ? priceEl.textContent.trim() : '';
+    if (subOut) subOut.textContent = subEl ? subEl.textContent.trim() : '';
+    if (specOut) specOut.innerHTML = info.spec.map(x => '<li>' + x + '</li>').join('');
+    if (shipOut) shipOut.textContent = '🚚 ' + info.ship;
+    if (goOut) {
+      goOut.setAttribute('data-gonggu-item', key);
+      goOut.textContent = '💬 카톡으로 바로 신청하기';
     }
-    ggModal.hidden = false;
+    modal.hidden = false;
     document.body.classList.add('gg-modal-open');
     ggLastFocus = document.activeElement;
-    const x = ggModal.querySelector('.gg-modal-x');
+    const x = modal.querySelector('.gg-modal-x');
     if (x && x.focus) { try { x.focus(); } catch (e) {} }
   }
 
-  if (ggModalGo) {
-    ggModalGo.addEventListener('click', () => {
-      const name = ggModalGo.getAttribute('data-gonggu-item') || '';
+  const ggGoBtn = ggEl('gg-modal-go');
+  if (ggGoBtn) {
+    ggGoBtn.addEventListener('click', () => {
+      const name = ggGoBtn.getAttribute('data-gonggu-item') || '';
       if (!name) return;
       const text = '다모여 공구 신청: ' + name;
       let ok = false;
@@ -6213,11 +6218,13 @@
 
   /* 카드가 다시 그려져도(필터·탭 전환) 항상 잡히도록 문서 단위 위임으로 처리합니다. */
   /* 사진·제목에는 인라인 onclick(=ggModalOpen)을 달아 두어 카드가 다시 그려져도 그대로 동작합니다. */
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest || !t.closest('[data-gg-close]')) return;
+    ggModalClose();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ggModalClose(); });
   document.documentElement.setAttribute('data-gg-modal', 'ready');
-  if (ggModal) {
-    ggModal.querySelectorAll('[data-gg-close]').forEach(el => el.addEventListener('click', ggModalClose));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') ggModalClose(); });
-  }
 
   // Per-key localStorage for Food Favorites
   document.querySelectorAll('[data-fav]').forEach(btn => {

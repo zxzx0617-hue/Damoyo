@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo6">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216modal1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -4520,7 +4520,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-1.jpg" alt="도난방지 방수 슬링백·크로스백 실제 상품 사진" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #1</span>
@@ -4540,7 +4540,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-2.jpg" alt="여행용 보스턴백 38L 실제 상품 사진" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #2</span>
@@ -4560,7 +4560,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-3.jpg" alt="여행용 압축·정리 파우치 6종 세트 실제 상품 사진" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #3</span>
@@ -4580,7 +4580,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-4.jpg" alt="RFID 차단 여권지갑 2개 세트 실제 상품 사진" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #4</span>
@@ -4600,7 +4600,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-5.jpg" alt="메모리폼 넥필로우 실제 상품 사진" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #5</span>
@@ -4620,7 +4620,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-6.jpg" alt="휴대용 칫솔케이스 5개 세트 실제 상품 사진" loading="lazy" width="600" height="600">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag dom">추가 상품 #6</span>
@@ -4640,7 +4640,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-7.jpg" alt="방수 세면파우치 실제 상품 사진" loading="lazy" width="638" height="638">
-          <span class="gg-photo-note">실제 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag dom">추가 상품 #7</span>
@@ -4682,7 +4682,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216combo6"></script>
+<script src="assets/damoyo-data.js?v=20261216modal1"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -6110,6 +6110,116 @@
     }
   }
 
+  /* 🎒 공구 상품 상세 팝업 — 카드 사진·제목을 누르면 큰 사진·특징·배송·신청 버튼을 한 번에 보여 준다. */
+  const GG_DETAIL = {
+    '도난방지 방수 슬링백·크로스백': {
+      spec: ['구성: 슬링백 1개 (어깨끈 길이 조절)', '지퍼 잠금 · RFID 포켓 · 생활 방수 원단',
+             '몸 앞으로 메는 크로스 형태 — 여권·폰·지갑을 한 곳에'],
+      ship: '무료배송'
+    },
+    '여행용 보스턴백 38L': {
+      spec: ['구성: 보스턴백 1개 · 38L 기내 반입 크기', '어깨끈 탈착 · 신발·속옷 분리 포켓',
+             '안 쓸 땐 납작하게 접어 보관'],
+      ship: '무료배송'
+    },
+    '여행용 압축·정리 파우치 6종 세트': {
+      spec: ['구성: 압축 파우치 3종 + 메쉬 파우치 2종 + 슈백 1종 = 6종', '부피를 50% 줄여 캐리어 칸 정리',
+             '속옷·충전기·신발 분리 수납'],
+      ship: '무료배송'
+    },
+    'RFID 차단 여권지갑 2개 세트': {
+      spec: ['구성: 여권지갑 2개 (가죽 케이스)', 'RFID 스키밍 차단(안티스키밍) 사양',
+             '여권·카드 슬롯·지폐를 한 곳에 — 부부·가족 여행에 하나씩'],
+      ship: '무료배송'
+    },
+    '메모리폼 넥필로우': {
+      spec: ['구성: 넥필로우 1개 (U자형 메모리폼)', '스냅 버튼으로 가방에 걸어 휴대',
+             '커버 분리 세탁'],
+      ship: '무료배송'
+    },
+    '휴대용 칫솔케이스 5개 세트': {
+      spec: ['구성: 칫솔케이스 5개', '칫솔·치약을 위생적으로 담는 슬림 케이스',
+             '가족·동행 인원만큼 나눠 사용'],
+      ship: '2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원'
+    },
+    '방수 세면파우치 2개 묶음': {
+      spec: ['구성: 방수 파우치 2개', '안쪽 메쉬 포켓에 소분 용기 고정 · 걸이 고리',
+             '젖은 옷·수영복 분리 수납'],
+      ship: '무료배송 (2개 묶음)'
+    }
+  };
+
+  const ggModal = document.getElementById('gg-modal');
+  const ggModalImg = document.getElementById('gg-modal-img');
+  const ggModalTitle = document.getElementById('gg-modal-title');
+  const ggModalPrice = document.getElementById('gg-modal-price');
+  const ggModalSub = document.getElementById('gg-modal-sub');
+  const ggModalSpec = document.getElementById('gg-modal-spec');
+  const ggModalShip = document.getElementById('gg-modal-ship');
+  const ggModalGo = document.getElementById('gg-modal-go');
+  let ggLastFocus = null;
+
+  function ggModalClose() {
+    if (!ggModal || ggModal.hidden) return;
+    ggModal.hidden = true;
+    document.body.classList.remove('gg-modal-open');
+    if (ggLastFocus && ggLastFocus.focus) { try { ggLastFocus.focus(); } catch (e) {} }
+    ggLastFocus = null;
+  }
+
+  function ggModalOpen(card) {
+    if (!ggModal) return;
+    const btn = card.querySelector('[data-gonggu-item]');
+    const key = btn ? btn.getAttribute('data-gonggu-item') : '';
+    const info = GG_DETAIL[key] || { spec: [], ship: '' };
+    const img = card.querySelector('.gg-photo');
+    const titleEl = card.querySelector('.card-title');
+    const priceEl = card.querySelector('.price-main');
+    const subEl = card.querySelector('.price-sub');
+    const title = titleEl ? titleEl.textContent.trim() : key;
+    if (ggModalImg && img) { ggModalImg.src = img.getAttribute('src'); ggModalImg.alt = title + ' 실제 상품 사진'; }
+    if (ggModalTitle) ggModalTitle.textContent = title;
+    if (ggModalPrice) ggModalPrice.textContent = priceEl ? priceEl.textContent.trim() : '';
+    if (ggModalSub) ggModalSub.textContent = subEl ? subEl.textContent.trim() : '';
+    if (ggModalSpec) ggModalSpec.innerHTML = info.spec.map(x => '<li>' + x + '</li>').join('');
+    if (ggModalShip) ggModalShip.textContent = '🚚 ' + info.ship;
+    if (ggModalGo) {
+      ggModalGo.setAttribute('data-gonggu-item', key);
+      ggModalGo.textContent = '💬 카톡으로 바로 신청하기';
+    }
+    ggModal.hidden = false;
+    document.body.classList.add('gg-modal-open');
+    ggLastFocus = document.activeElement;
+    const x = ggModal.querySelector('.gg-modal-x');
+    if (x && x.focus) { try { x.focus(); } catch (e) {} }
+  }
+
+  if (ggModalGo) {
+    ggModalGo.addEventListener('click', () => {
+      const name = ggModalGo.getAttribute('data-gonggu-item') || '';
+      if (!name) return;
+      const text = '다모여 공구 신청: ' + name;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); ok = true; }
+      } catch (e) {}
+      if (window.DAMOYO_TOAST) window.DAMOYO_TOAST(ok ? '신청 문구 복사됨 · 카톡방에 붙여넣기' : '카톡방에서 상품명을 말해 주세요');
+    });
+  }
+
+  document.querySelectorAll('.card[data-store="gonggu"]').forEach(card => {
+    const img = card.querySelector('.gg-photo');
+    const titleEl = card.querySelector('.card-title');
+    [img, titleEl].forEach(el => {
+      if (!el) return;
+      el.addEventListener('click', () => ggModalOpen(card));
+    });
+  });
+  if (ggModal) {
+    ggModal.querySelectorAll('[data-gg-close]').forEach(el => el.addEventListener('click', ggModalClose));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') ggModalClose(); });
+  }
+
   // Per-key localStorage for Food Favorites
   document.querySelectorAll('[data-fav]').forEach(btn => {
     const key = 'fav_' + btn.dataset.fav;
@@ -6126,5 +6236,19 @@
     renderFav();
   });
 </script>
+  <!-- 🎒 공구 상품 상세 팝업 -->
+  <div class="gg-modal" id="gg-modal" hidden>
+    <div class="gg-modal-dim" data-gg-close></div>
+    <div class="gg-modal-card" role="dialog" aria-modal="true" aria-labelledby="gg-modal-title">
+      <button class="gg-modal-x" type="button" data-gg-close aria-label="닫기">✕</button>
+      <img class="gg-modal-img" id="gg-modal-img" src="img/gonggu-1.jpg" alt="" width="760" height="760">
+      <h3 class="gg-modal-title" id="gg-modal-title"></h3>
+      <div class="gg-modal-price"><b id="gg-modal-price"></b><span id="gg-modal-sub"></span></div>
+      <ul class="gg-modal-spec" id="gg-modal-spec"></ul>
+      <p class="gg-modal-ship" id="gg-modal-ship"></p>
+      <a class="btn accent gg-modal-go" id="gg-modal-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">💬 카톡으로 바로 신청하기</a>
+      <p class="gg-modal-foot">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</p>
+    </div>
+  </div>
 </body>
 </html>

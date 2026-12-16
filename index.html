@@ -8,15 +8,20 @@
 <meta name="google-site-verification" content="ezaMkf8AMLjyhBjbRxljdouxNUNq9G1uZFgO8tlQkrw" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>남들과 다른 당신의 모든여행, 다모여</title>
-<meta name="description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 핫딜·환율·맛집을 한 화면에서 비교하는 여행 대시보드 다모여. 2027년 1~3월 실검증 항공권 가격과 내 날짜로 바로 예매하는 링크를 제공합니다.">
+<meta name="description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 여행용품 공구·환율·맛집을 한 화면에서 비교하는 여행 대시보드 다모여. 2027년 1~3월 실검증 항공권 가격, 내 날짜로 바로 예매하는 링크, 여행용품 공동구매 10종까지.">
 <meta property="og:title" content="다모여 · 남들과 다른 당신의 모든여행">
-<meta property="og:description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 핫딜·환율·맛집을 한 화면에서. 2027년 1~3월 실검증 가격과 내 날짜 예매 링크까지.">
+<meta property="og:description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 여행용품 공구·환율·맛집을 한 화면에서. 2027년 1~3월 실검증 가격과 내 날짜 예매 링크까지.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zxzx0617-hue.github.io/Damoyo/">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남들과 다른 당신의 모든여행, 다모여 · 2027 최저가 항공·숙소·맛집·공구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216modal6">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216g10">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -31,7 +36,7 @@
 
   <div class="gonggu-hero">
     <div class="gh-left">
-      <b>🔥 여행 필수품 공구 7종</b>
+      <b>🔥 여행 필수품 공구 10종</b>
       <span>슬링백 · 보스턴백 · 압축파우치 · RFID 여권지갑 · 넥필로우 · 2개↑ 주력상품과 같이 주문 시 배송비 0원</span>
     </div>
     <div class="gh-actions">
@@ -43,7 +48,7 @@
 
   <nav class="nav-tabs" role="tablist">
     <button class="nav-tab active" data-tab="travel"><span class="nt-full">✈️ 항공·숙소·차</span><span class="nt-short">✈️ 항공·숙소</span></button>
-    <button class="nav-tab" data-tab="deals">🔥 핫딜·공구</button>
+    <button class="nav-tab" data-tab="deals">🎒 여행템 공구</button>
     <button class="nav-tab" data-tab="fx">💱 환율·환전</button>
     <button class="nav-tab" data-tab="food">🍜 맛집·스파</button>
   </nav>
@@ -169,7 +174,7 @@
         <a class="btn accent" id="bundle-link-car" href="https://kr.trip.com/carhire/?Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="렌터카·교통패스">🚗 렌터카</a>
       </div>
       <a class="btn esim-btn" id="bundle-link-esim" href="https://kr.trip.com/things-to-do/list?keyword=eSIM&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="트립닷컴 현지 eSIM 상품 보기" hidden>📶 현지 eSIM 보기</a>
-      <!-- 🎒 예매 후 여행용품 안내 — 누르면 핫딜·공구 탭으로 이동 -->
+      <!-- 🎒 예매 후 여행용품 안내 — 누르면 여행템 공구 탭으로 이동 -->
       <div class="bundle-cta" id="bundle-gonggu-cta">
         <p class="bc-q">✈️ 항공권·숙소 예매 후, 필요한 여행용품은 없으세요?</p>
         <button class="btn accent bc-go" type="button" id="bundle-gonggu-go">🎒 공동구매 최저가 바로가기</button>
@@ -215,7 +220,7 @@
         <div class="pack-block">
           <div class="pb-head">
             <span class="pb-title">🎒 이 여행지 맞춤 공구템</span>
-            <button class="pb-link" type="button" id="pack-gonggu-all">공구 7종 전체 →</button>
+            <button class="pb-link" type="button" id="pack-gonggu-all">공구 10종 전체 →</button>
           </div>
         <div class="pack-gonggu" id="pack-gonggu">
           <!-- 공구 신청 링크는 파일에 그대로 적어 둡니다(미니앱은 파일에 적힌 링크만 열립니다). 도시에 맞는 세트 하나만 보입니다. -->
@@ -4447,80 +4452,17 @@
 
   <!-- ==================== TAB 3: DEALS & GONGGU ==================== -->
   <section id="tab-deals" class="hidden">
-    <div class="chips" id="deal-chips">
-      <button class="chip active" data-filter="all">전체</button>
-      <button class="chip" data-filter="ali">알리익스프레스</button>
-      <button class="chip" data-filter="coupang">쿠팡</button>
-      <button class="chip" data-filter="baemin">배달의민족</button>
-      <button class="chip" data-filter="gonggu">🧴 여행템 공구</button>
-    </div>
-
     <div class="cards-grid" id="deal-list">
+      <a class="gg-event" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-store="gonggu">
+        <span class="gg-event-main">🎁 오픈 이벤트 · 다모여에서 항공·숙소 예약 인증 시 공구템 <b>2,000원</b> 추가 할인</span>
+        <span class="gg-event-tag">다모여 자체 이벤트 · 눌러서 오픈채팅</span>
+      </a>
+
       <div class="gg-notice" data-store="gonggu">
-        <b>🚚 배송비</b> — 주력 5종은 <b>무료배송</b>, 추가 상품(칫솔케이스·세면파우치)은 <b>2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원</b>입니다.
+        <b>🚚 배송비</b> — 10종 중 8종은 <b>무료배송</b>, 추가 상품(칫솔케이스·세면파우치)은 <b>2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원</b>입니다.
       </div>
 
-      <article class="card" data-store="ali">
-        <div class="card-top">
-          <span class="tag jp">알리 · 오늘 23:59 마감</span>
-          <div class="price-box">
-            <div class="price-main">최대 $41↓</div>
-            <div class="price-sub">+카카오페이 최대 1.3만↓</div>
-          </div>
-        </div>
-        <h2 class="card-title">알리익스프레스 연말 감사대전</h2>
-        <div class="card-meta">카카오페이 6만↑ 3천원 / 16만↑ 13,000원 즉시할인 중복 적용 여부 결제창 확인. (코드를 길게 눌러 복사하세요)</div>
-        <div class="btn-row">
-          <span class="code-box">$34↑ <code>GONG04</code></span>
-          <span class="code-box">$84↑ <code>GONG10</code></span>
-          <span class="code-box">$149↑ <code>GONG16</code></span>
-          <span class="code-box">$374↑ <code>GONG41</code></span>
-        </div>
-      </article>
-
-      <article class="card" data-store="ali">
-        <div class="card-top">
-          <span class="tag cn">알리 · 12/15~18 예정</span>
-          <div class="price-box">
-            <div class="price-main">최대 $30↓</div>
-            <div class="price-sub">롯데 Visa $100↑ $30</div>
-          </div>
-        </div>
-        <h2 class="card-title">알리 메리 윈터 세일 예고</h2>
-        <div class="card-meta">12월 15일 00시 오픈. 해외직구 롯데 Visa 카드 $100 이상 결제 시 $30 즉시할인!</div>
-        <div class="btn-row">
-          <span class="code-box">$29↑ <code>KLBP03</code></span>
-          <span class="code-box">$38↑ <code>KLBP04</code></span>
-          <span class="code-box">$66↑ <code>KLBP07</code></span>
-          <span class="code-box">$104↑ <code>KLBP11</code></span>
-        </div>
-      </article>
-
-      <article class="card" data-store="baemin">
-        <div class="card-top">
-          <span class="tag dom">배민 · 12월 배짱할인</span>
-          <div class="price-box">
-            <div class="price-main">1+1 / 반값</div>
-            <div class="price-sub">12/14~31 반값 딜</div>
-          </div>
-        </div>
-        <h2 class="card-title">배민 12월 주차별 테마딜</h2>
-        <div class="card-meta">오늘(12/13)까지는 KFC 징거버거·파리바게뜨 소세지빵 1+1. 내일(12/14~31)은 맥도날드·처갓집·노랑통닭·노모어피자 반값 딜, 12/28~30 노브랜드버거 세트 2,026원!</div>
-      </article>
-
-      <article class="card" data-store="coupang">
-        <div class="card-top">
-          <span class="tag">쿠팡 · 12월 기획전</span>
-          <div class="price-box">
-            <div class="price-main">최대 50%↓</div>
-            <div class="price-sub">KB카드 가전 (~12/31)</div>
-          </div>
-        </div>
-        <h2 class="card-title">쿠팡 메가뷰티쇼·펫페어·카드할인</h2>
-        <div class="card-meta">메가뷰티쇼(~12/20 1+1·타임세일), 펫페어(~12/14 와우 최대 2만 쿠폰), KB국민카드 가전/디지털 행사상품 최대 50% 즉시할인(~12/31).</div>
-      </article>
-
-      <!-- TRAVEL ITEM GROUP BUY CARDS (실제 여행 필수템 7종) -->
+      <!-- TRAVEL ITEM GROUP BUY CARDS (실제 여행 필수템 10종) -->
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-1.jpg" alt="도난방지 방수 슬링백·크로스백 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
@@ -4660,6 +4602,86 @@
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
+
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-8.jpg" alt="기내용 캐리어결합 3단 확장 백팩 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag jp">여행템 공구 #8</span>
+          <div class="price-box">
+            <div class="price-main">21,900원</div>
+            <div class="price-sub">22% 할인 · 시중 27,900원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">🎒 기내용 캐리어결합 3단 확장 백팩</h2>
+        <div class="card-meta">캐리어 손잡이에 끼워 끄는 여행 백팩. <b>3단 확장</b>이라 짐이 늘어도 한 가방에 들어가고, 노트북 수납칸과 기내 반입 사이즈로 2박3일 짐이면 충분합니다. <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="기내용 캐리어결합 3단 확장 백팩">💬 오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-9.jpg" alt="접이식 등산스틱 4단 (2개 1세트) 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag sea">효도여행 공구 #9</span>
+          <div class="price-box">
+            <div class="price-main">19,900원</div>
+            <div class="price-sub">20% 할인 · 시중 24,900원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">🥾 접이식 등산스틱 4단 (2개 1세트)</h2>
+        <div class="card-meta">4단으로 접히는 듀랄루민 등산스틱 <b>2개 1세트</b>. 길이 조절과 충격 흡수 스프링이 달려 있고, 접으면 가방에 들어가는 크기입니다. 부모님 효도여행·가벼운 트래킹에 <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="접이식 등산스틱 4단 2개 1세트">💬 오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-10.jpg" alt="회전형 4발 지팡이 10단 높이조절 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag sea">효도여행 공구 #10</span>
+          <div class="price-box">
+            <div class="price-main">24,900원</div>
+            <div class="price-sub">22% 할인 · 시중 31,900원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">👴 회전형 4발 지팡이 10단 높이조절</h2>
+        <div class="card-meta">바닥이 4발 회전형이라 미끄러지지 않고 혼자 세워 둬도 넘어지지 않는 지팡이. <b>10단계 높이 조절</b>로 키에 맞추고, 부모님 산책·효도여행에 든든합니다. <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="회전형 4발 지팡이 10단">💬 오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-1.jpg" alt="여행보안 2종 세트(슬링백·여권지갑) 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag cn">🎁 묶음 세트</span>
+          <div class="price-box">
+            <div class="price-main">26,900원</div>
+            <div class="price-sub">39% 할인 · 시중 44,000원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">🎁 여행보안 2종 세트 (슬링백 + 여권지갑 2개)</h2>
+        <div class="card-meta">도난방지 슬링백과 RFID 차단 여권지갑 2개를 한 번에 담은 세트. 여권·폰·지갑을 몸 앞에 두고, 부부·가족 여행이면 여권지갑까지 나눠 씁니다. 따로 담는 것보다 900원 저렴하고 <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="여행보안 2종 세트">💬 오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -4686,7 +4708,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216modal6"></script>
+<script src="assets/damoyo-data.js?v=20261216g10"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4807,8 +4829,6 @@
   const AFFILIATE_CONFIG = {
     tripComAllianceId: '11714046',
     tripComSid: '338331036',
-    coupangPartnerId: '',
-    aliPromoCode: ''
   };
 
   const ROUTE_BENCHMARK = {
@@ -5364,19 +5384,6 @@
     });
   }
 
-  // Tab 3 Deals Filter
-  const dealChips = document.querySelectorAll('#deal-chips .chip');
-  const dealCards = document.querySelectorAll('#deal-list .card, #deal-list .gg-notice');
-  dealChips.forEach(c => {
-    c.addEventListener('click', () => {
-      const val = c.dataset.filter;
-      dealChips.forEach(x => x.classList.toggle('active', x === c));
-      dealCards.forEach(card => {
-        card.classList.toggle('hidden', val !== 'all' && card.dataset.store !== val);
-      });
-    });
-  });
-
   // 공구 신청: 상품명을 클립보드에 복사한 뒤 카카오톡 오픈채팅방(https://open.kakao.com/o/snUKyo1i)을 연다.
   function copyGongguText(text) {
     try {
@@ -5419,7 +5426,7 @@
     });
   }
 
-  // 상단 공구 스트랩·영수증의 공구 링크 → 핫딜·공구 탭의 여행템 공구로 이동
+  // 상단 공구 스트랩·영수증의 공구 링크 → 여행템 공구 탭으로 이동
   function goDealsGonggu() {
     const dealsTab = document.querySelector('.nav-tab[data-tab="deals"]');
     if (dealsTab) dealsTab.click();
@@ -6033,7 +6040,7 @@
     }
   }
 
-  /* 🎒 예매 버튼 아래 공구 안내 — 누르면 핫딜·공구 탭으로 이동(외부 링크 아님). */
+  /* 🎒 예매 버튼 아래 공구 안내 — 누르면 여행템 공구 탭으로 이동(외부 링크 아님). */
   const bundleCta = document.getElementById('bundle-gonggu-cta');
   const bundleCtaGo = document.getElementById('bundle-gonggu-go');
   if (bundleCtaGo) {
@@ -6150,7 +6157,31 @@
       spec: ['구성: 방수 파우치 2개', '안쪽 메쉬 포켓에 소분 용기 고정 · 걸이 고리',
              '젖은 옷·수영복 분리 수납'],
       ship: '무료배송 (2개 묶음)'
-    }
+    },
+    '기내용 캐리어결합 3단 확장 백팩': {
+      spec: ['구성: 여행 백팩 1개 (노트북 수납칸)',
+             '3단 확장 대용량 — 짐이 늘어도 한 가방',
+             '캐리어 손잡이 결합 스트랩 · 기내 반입 사이즈'],
+      ship: '무료배송'
+    },
+    '접이식 등산스틱 4단 2개 1세트': {
+      spec: ['구성: 등산스틱 2개 1세트',
+             '4단 길이 조절 · 충격 흡수 스프링',
+             '접어서 가방에 넣는 휴대 사이즈 — 효도여행·트래킹 추천'],
+      ship: '무료배송'
+    },
+    '회전형 4발 지팡이 10단': {
+      spec: ['구성: 4발 지팡이 1개',
+             '4발 회전 바닥으로 미끄럼 방지 — 혼자 세워 둬도 자립',
+             '10단계 높이 조절 — 부모님 효도여행 추천'],
+      ship: '무료배송'
+    },
+    '여행보안 2종 세트': {
+      spec: ['구성: 슬링백 1개 + RFID 차단 여권지갑 2개',
+             '지퍼 잠금·RFID 포켓·생활 방수 + 안티스키밍 여권지갑',
+             '따로 담는 것보다 900원 저렴 — 무료배송'],
+      ship: '무료배송'
+    },
   };
 
   let ggLastFocus = null;

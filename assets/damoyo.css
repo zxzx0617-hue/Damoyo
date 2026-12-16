@@ -343,6 +343,35 @@
   .gg-notice b { color: var(--ink); }
   .gg-notice.hidden { display: none !important; }
 
+  /* 공구 오픈 이벤트 배너 (한 줄 띠) */
+  .gg-event {
+    grid-column: 1 / -1;
+    display: block;
+    text-decoration: none;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .gg-event-main {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .gg-event-main b { color: var(--accent); }
+  .gg-event-tag {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
   /* Travel Bundle — 부가 박스를 걷어내고 얇은 줄로 */
   .bundle {
     border-top: 1px dashed var(--line);

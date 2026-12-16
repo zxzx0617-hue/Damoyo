@@ -37,8 +37,9 @@ function report(doc, win) {
     '<br>' + over.slice(0, 6).join(' | ');
 }
 
-f.addEventListener('load', () => {
+function runCheck() {
   const doc = f.contentDocument, win = f.contentWindow;
+  if (!doc || !doc.querySelector('.nav-tab')) { setTimeout(runCheck, 400); return; }
   const tab = doc.querySelector('.nav-tab[data-tab="deals"]');
   if (tab) tab.click();
   const step = () => {
@@ -54,8 +55,10 @@ f.addEventListener('load', () => {
     setTimeout(() => report(doc, win), 700);
   };
   setTimeout(step, 900);
-  setTimeout(() => report(doc, win), 2600);
-});
+  setTimeout(() => report(f.contentDocument, f.contentWindow), 2600);
+  setTimeout(() => report(f.contentDocument, f.contentWindow), 4200);
+}
+setTimeout(runCheck, 1200);
 </script>
 </body>
 </html>

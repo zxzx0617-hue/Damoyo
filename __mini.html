@@ -245,6 +245,11 @@
     }
   }
 
+  /* 맛집·스파 카드: 넓은 화면에서도 2열 — 리뷰 문장이 길게 읽히도록 */
+  @media (min-width: 820px) {
+    .cards-grid.food-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   /* Card */
   .card {
     background: var(--surface);
@@ -2320,7 +2325,7 @@ body.gg-modal-open { overflow: hidden; }
         ➕ 빈자리는 기준을 넘긴 곳으로 새로 채웠습니다 — 광주 일담·지산목·규슈·향촌오리, 서울 대성식당·고봉당·성수담린, 부산 청춘조개·스미스씨네농장·향택, 제주 훈도·용두네해장국·김재훈고사리육개장, 강원 까치칼국수·수빈이네찜, 여수 두꺼비게장·1982서울해장국.<br>
         🆕 <b>2026-12-15 신규 검증 12곳 추가</b> — 제주 금돗 성산흑돼지·옥만이네 제주금능협재점·제주순풍해장국 함덕점 / 부산 고향통닭 본점·맛고 연산시청본점·정짓간 부산역점 / 서울 백랑·홍대 육지·수락이오냉면 노원본점 / 강원 강릉역 옹막·유성상회 강릉중앙시장 본점·장터순대국. 모두 <b>네이버 방문자 평점 4.5↑·리뷰 300↑</b>(실측 최저 4.72·6,054건)이고, 카드마다 대표 메뉴 실가격·영업시간·휴무·웨이팅 팁과 실제 후기에서 뽑은 좋은 점·아쉬운 점을 함께 적었습니다.
       </div>
-      <div class="cards-grid" id="food-dom-list">
+      <div class="cards-grid food-cards" id="food-dom-list">
         <!-- 4. 평화식당 -->
         <article class="card" data-sido="광주광역시" data-sigungu="동구">
           <img class="food-photo" src="img/gwangju-4-pyeonghwa.jpg" alt="평화식당 외관 사진" loading="lazy">
@@ -2343,6 +2348,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>1977년 노포·애호박찌개(11,000) 진하고 고기 듬뿍</li>
                 <li>달달 얼큰+새우 들어가 국물 시원</li>
+                <li>반찬 다 맛있어 소주 먼저 비워짐</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2350,6 +2356,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>주문 지연 응대·주방-홀 소통 불만(사장 사과)</li>
                 <li>찌개에서 벌레(날파리 등) 나온 후기</li>
+                <li>반찬 추가 눈치·환기 아쉬움</li>
               </ul>
             </div>
           </div>
@@ -2386,6 +2393,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>시식 후 고르기 편함·식사빵 수준급</li>
                 <li>아메리카노·에그타르트·통창 인테리어</li>
+                <li>시즌 트리·불멍·조용한 작업 분위기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2393,6 +2401,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>쟁반 부스러기·컵 끈적·저녁 빵 품절</li>
                 <li>주차장 안내·1층 카운터 말투 불친절</li>
+                <li>버터에서 화장품 냄새 느꼈다는 후기</li>
               </ul>
             </div>
           </div>
@@ -2431,6 +2440,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>12월 최근 후기 다수가 "담백하고 맛있다" — 돈카츠·덮밥 모두 무난하다는 평</li>
                 <li>300g 등심돈카츠에 밥·샐러드·우동이 붙어 13,000원 — 충장로 기준 가성비 좋다는 반응</li>
+                <li>"일주일에 한 번씩 온다"는 단골 후기, 숯불직화 부타동·규동도 재주문한다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2438,6 +2448,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>충장로 한복판이라 매장 앞 주차 불가 — 안산주차장 1시간 무료(맞은편 광주은행 건물 지하·건물 뒤 지상), 점심 11~14시는 매장 앞 도로 주차 단속 유예</li>
                 <li>라스트오더 20:30으로 저녁 마감이 이른 편</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 뚜렷한 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2472,6 +2483,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>고기 질이 좋고 양념을 취향대로 골라 먹을 수 있어 만족도가 높다는 후기</li>
                 <li>반찬이 하나하나 맛있다는 평 — 껍데기 쫀득함, 오이무침이 특히 좋다는 후기 다수</li>
+                <li>숯불 화력이 오래 유지되고 판이 넓어 고기 굽기 편하다는 후기, 잔치국수 양도 많음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2479,6 +2491,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>16시 오픈이라 점심 영업은 없음(낮 손님은 불가)</li>
                 <li>한판 단위(72,000~82,000원)라 2인 이하가 가볍게 먹기엔 부담</li>
+                <li>네이버 최근 방문자 리뷰 72건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2513,6 +2526,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>리뉴얼 후 야채 셀프바가 생겨 신선도가 확실히 좋아졌다는 후기 다수</li>
                 <li>"동명동 샤브는 여기"라는 재방문 후기 — 몇 년째 오는 단골이 많음</li>
+                <li>육수가 진하고 칼칼하다는 평, 재료 품질이 좋고 추가 재료를 계속 가져다줌</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2520,6 +2534,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>국내산 2인세트가 57,800원으로 호주산(29,800원)의 두 배 — 고기 선택에 따라 가격 차가 큼</li>
                 <li>점심·저녁 피크 시간대 대기 있음</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2554,6 +2569,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>숯불에 구운 오리고기라 숯향이 좋아 일반 구이보다 맛있다는 후기</li>
                 <li>기본 상차림에 샤브샤브까지 나와 겨울 가족 모임에 좋다는 평</li>
+                <li>셀프바가 있고 테이블이 칸칸이 분리돼 있어 대화하기 편함, 룸도 있음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2561,6 +2577,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>오리 반마리 35,000원대로 1인 식사에는 부담</li>
                 <li>리뷰 626건으로 기준선(300건)은 넘지만 대형 맛집보다 표본은 적은 편</li>
+                <li>네이버 최근 방문자 리뷰 72건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2594,6 +2611,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>기름기 쫙 뺀 담백한 전기구이 통닭 — 껍질이 특히 바삭하다</li>
                 <li>단맛 도는 김치와의 조합이 예술, "김치 맛집"이란 말이 나온다</li>
+                <li>닭 안에 찹쌀밥이 들어 있어 긁어먹는 재미</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2601,6 +2619,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>"혼자 온 손님에게는 맥주 판매를 안 한다고 했다" (2점)</li>
                 <li>"닭 속 찹쌀밥이 설익고 겉이 탄내, 치킨무를 맨손으로 담는 위생" (0.5점)</li>
+                <li>"일부러 찾아갈 정도의 맛은 아니다" (3점)</li>
               </ul>
             </div>
           </div>
@@ -2636,6 +2655,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>등갈비 고기가 야들야들하고 인절미 떡구이와 조합이 좋다는 후기</li>
                 <li>직화쭈꾸미볶음이 불향 좋고 맵기(신라면 기준) 조절이 된다는 평</li>
+                <li>점심특선(12,000원)이 있어 직장인 점심으로 무난하다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2643,6 +2663,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>메뉴가 등갈비·쭈꾸미 중심이라 술 없이 식사만 하기엔 선택지가 좁음</li>
                 <li>주말은 12시 오픈(평일 11:30) — 주말 점심 방문 시 시간 확인 필요</li>
+                <li>네이버 최근 방문자 리뷰 72건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2677,6 +2698,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>낙지·곱창·새우 재료가 신선하고 잡내가 없다는 후기 다수</li>
                 <li>노포 분위기인데 내부는 쾌적하고 직원 응대가 친절하다는 평</li>
+                <li>맵기를 신라면 3단계까지 조절할 수 있어 취향대로 먹을 수 있음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2684,6 +2706,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>메뉴가 낙곱새 하나뿐 — 다른 요리를 기대하면 선택지 없음</li>
                 <li>골목 안이라 지도 확인 필요, 전용 주차 없음(세운상가·종묘 공영주차장 이용)</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2718,6 +2741,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>고등어 감자 솥밥이 가시까지 발라져 나와 먹기 편하고 맛있다는 후기 — "오늘의 1위 메뉴"</li>
                 <li>직원이 솥밥을 직접 비벼줘 더 맛있다는 평</li>
+                <li>트러플 크림 수제비 향이 강하고 크림이 꾸덕하다는 후기, 제육타코도 호평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2725,6 +2749,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>수제비가 살짝 달게 느껴진다는 후기 1건(단맛을 싫어하면 참고)</li>
                 <li>블로그 리뷰 35건으로 아직 표본이 적고, 신생 매장이라 대기가 늘 수 있음</li>
+                <li>네이버 최근 방문자 리뷰 64건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2759,6 +2784,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>조개가 신선하고 백합·가리비 살이 실하다는 후기 다수</li>
                 <li>무한리필 구성인데 품질이 높아 만족스럽다는 평</li>
+                <li>광안리 해변이 내려다보이는 창가 자리 — 여행 온 가족이 만족했다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2766,6 +2792,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>금·토는 새벽 3시까지 영업하지만 주말 저녁 피크엔 대기 발생</li>
                 <li>4층 매장이라 창가석을 원하면 예약 때 요청해야 함</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2800,6 +2827,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>돌문어 스테이크가 노릇하고 부드러워 "스페인에서 먹은 것보다 낫다"는 후기</li>
                 <li>농장 컨셉 인테리어와 식기가 귀여워 분위기가 좋다는 평</li>
+                <li>부모님 모시고 방문해 만족했다는 후기, 단체 모임도 가능한 넓이</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2807,6 +2835,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>뇨끼·샐러드 비중이 높아 고기 메인을 원하면 선택지가 좁음</li>
                 <li>금·토는 24시까지지만 주말 저녁은 예약이 안전</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2841,6 +2870,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>가지된장덮밥이 새콤한 소스·곱창김과 잘 맞는다는 후기</li>
                 <li>매장이 청결하고 조명·분위기가 좋다는 평</li>
+                <li>"특이한데 익숙한 한식"이라는 표현이 나올 만큼 메뉴 구성이 개성 있음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2848,6 +2878,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>20시 마감이라 저녁 늦게는 어려움</li>
                 <li>리뷰 886건으로 기준선은 넘지만 표본은 크지 않음</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -2882,6 +2913,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>흑돼지 지방이 쫄깃하고 명란젓과 곁들이면 맛있다는 후기 다수</li>
                 <li>직접 구워주셔서 편했다는 평</li>
+                <li>흑돼지 삼겹·목살 모두 신선하고 육즙이 좋다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2889,6 +2921,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>"기대보다 평범했다, 리뷰 이벤트로 리뷰가 많은 듯하다, 늦게 온 옆 테이블과 음식이 같이 나왔다"는 후기가 실제로 있음</li>
                 <li>모듬 59,000원·점심한상 52,000원으로 2인 기준 5만원대 후반</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건(위와 같은 3~4점대 아쉬움 후기는 존재)</li>
               </ul>
             </div>
           </div>
@@ -2923,6 +2956,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>공항 도착 후 첫 끼로 딱이라는 후기 다수 — 제주 도착 시간과 잘 맞음</li>
                 <li>국물이 맑고 담백해 "서울에서는 먹어보지 못한 맛"이라는 평</li>
+                <li>아이 손님을 반긴다는 후기("키즈프렌들리")</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2930,6 +2964,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>07:00~17:00 영업이라 저녁 식사는 불가</li>
                 <li>매운맛으로 주문했다가 다음부터는 안 먹겠다는 3점 후기가 있음 — 매운 국물은 신중히</li>
+                <li>네이버 최근 방문자 리뷰 64건 중 3점 이하 8건(같은 내용 중복 포함)</li>
               </ul>
             </div>
           </div>
@@ -2964,6 +2999,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>메밀가루가 들어가 걸죽한 국물 — 아침에 속이 든든하다는 후기</li>
                 <li>제주 향토식 고사리육개장을 처음 먹어도 만족한다는 평</li>
+                <li>몸국도 맛있다는 후기, 11,000원 가격이 합리적이라는 반응</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -2971,6 +3007,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>15:00 마감 — 늦은 점심은 어려움</li>
                 <li>토요일 휴무로 표기돼 있어 주말 방문 전 확인 필요</li>
+                <li>걸죽한 식감이라 물처럼 맑은 국물을 기대하면 호불호가 갈릴 수 있음</li>
               </ul>
             </div>
           </div>
@@ -3005,6 +3042,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>장칼국수가 칼칼하고 바질칼국수는 향이 독특해 "별미"라는 후기</li>
                 <li>블루리본 인증 매장 — 강릉역 근처 맛집으로 소문난 곳</li>
+                <li>매장이 밝고 깔끔하며 직원이 친절하다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3012,6 +3050,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>19:40 마감 — 저녁 늦게는 불가</li>
                 <li>주차 공간이 많지 않다는 후기(주말 오전)</li>
+                <li>네이버 최근 방문자 리뷰 64건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -3046,6 +3085,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>가오리찜 맛에 반했다는 후기 다수 — 양배추·쌈장과 잘 맞음</li>
                 <li>"알·곤이 추가는 무조건" 추천 후기</li>
+                <li>순한맛도 맵지 않아 아이·어른 모두 먹기 좋다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3053,6 +3093,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>찜 요리가 45,000원부터라 2인 이상 식사 전제</li>
                 <li>수요일 휴무로 표기 — 방문 전 확인 필요</li>
+                <li>졸임이 조금 더 됐으면 좋겠다는 아쉬움 후기 1건</li>
               </ul>
             </div>
           </div>
@@ -3087,6 +3128,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>게장에서 비린 맛이 없고 살이 많다는 후기 다수</li>
                 <li>돌게장을 리필해줘 양껏 먹을 수 있다는 평(정식 기준 3회 리필·모듬은 무한리필)</li>
+                <li>직원이 친절하고 음식이 깔끔하다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3094,6 +3136,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>평점 4.69로 기준선(4.5)은 넘지만 여유가 크지 않음</li>
                 <li>여수 게장거리 인기 매장이라 점심·저녁 피크엔 대기 발생</li>
+                <li>1인 정식(18,000원)은 따로 있고, 모듬·꽃게탕 정식은 2인 이상 기준</li>
               </ul>
             </div>
           </div>
@@ -3128,6 +3171,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>3대째 이어온 노포 — 여수에서만 먹는 갓돈찌개가 별미라는 후기</li>
                 <li>장어우거지해장국 국물이 깔끔해 속이 풀린다는 평</li>
+                <li>05시 오픈이라 여수 아침식사로 좋다는 후기(이순신광장 인근)</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3135,6 +3179,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>갓돈찌개·김치찌개는 2인 이상 주문</li>
                 <li>05:00~23:00 장시간 영업이지만 브레이크타임 여부는 방문 전 확인 필요</li>
+                <li>네이버 최근 방문자 리뷰 80건 중 3점 이하 0건 — 불만 후기는 확인되지 않음</li>
               </ul>
             </div>
           </div>
@@ -3173,6 +3218,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>초벌해 나오고 <b>직원이 직접 구워주고 잘라줘</b> 편하다는 평이 가장 많음(키워드 5,824건)</li>
                 <li>고기 질·양 만족(13,445건) — 육즙 좋고 부드럽다는 후기</li>
+                <li>명란젓·와사비·백김치 조합, 깻잎에 파채+명란젓 꿀조합 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3180,6 +3226,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>2명이 600g+400g+음료로 <b>12만원 안팎</b> 나왔다는 가격 부담 후기</li>
                 <li>특수부위가 저녁 8시엔 이미 솔드아웃</li>
+                <li>중국어권 관광객 비중이 높아 <b>붐비고 시끄럽다</b>는 후기</li>
               </ul>
             </div>
           </div>
@@ -3213,6 +3260,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>문어·전복이 통째로 들어간 비주얼과 <b>재료 신선도</b>(13,895건) — 갈비는 부드럽고 문어가 질기지 않다는 후기</li>
                 <li>달짝지근+칼칼한 양념이 졸수록 진해지고 <b>마지막 볶음밥·누룽지</b>가 필수라는 평</li>
+                <li>양 많음(12,495건) · 인원 조절 주문 가능 · 계란후라이 셀프가 재미</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3220,6 +3268,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>"맛있지만 비싸다"</b> — 2인 6.5만원대라는 지적(블로그 제목부터 솔직)</li>
                 <li>기본 상차림이 단촐하다는 후기</li>
+                <li>단체 예약 시 테이블 회전 때문에 입장이 밀림(10분 지연 사례)</li>
               </ul>
             </div>
           </div>
@@ -3253,6 +3302,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>고사리육내탕 특유의 깊고 칼칼한 국물에 고사리·내장 듬뿍</li>
                 <li>양 많음(4,764건) · 재료 신선 · 가성비(2,751건)</li>
+                <li>어린이 메뉴가 따로 있어 가족 단위 만족</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3260,6 +3310,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>화요일 휴무</b>를 모르고 헛걸음했다는 후기</li>
                 <li>점심 피크엔 매장이 시끄럽다는 후기</li>
+                <li>3점 이하 85건 — 맵기가 세다, 내장 호불호</li>
               </ul>
             </div>
           </div>
@@ -3293,6 +3344,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>똥집(땡초간장똥집)이 시그니처</b> — 질기지 않고 소스가 좋다는 후기 다수</li>
                 <li>후라이드가 바삭하고 포장해도 눅눅해지지 않음</li>
+                <li>가성비(3,998건) — 생맥주 4,000원대</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3300,6 +3352,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>주차가 사실상 불가</b> — 차로 가면 곤란</li>
                 <li>피크 시간 배달 주문 폭주로 매장 조리 대기</li>
+                <li>포장 이동 시간이 길면 눅눅해질 수 있다고 매장에서 안내</li>
               </ul>
             </div>
           </div>
@@ -3333,6 +3386,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>고기 질(10,178건)·직원이 구워줌(5,886건) — 늑간살·오겹살 모두 만족</li>
                 <li>늑간살이 가장 맛있다는 평이 많아 부위별로 먹어보고 추가 주문하는 방식 추천</li>
+                <li>오뎅탕·된장찌개 등 곁들임이 좋고 국내산 위주</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3340,6 +3394,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>웨이팅이 기본</b> — 주말·금요일 저녁은 30분 이상</li>
                 <li>주차 무료 지원 없음(공영주차장 유료)</li>
+                <li>고기 값이 부위별 1.5만원대라 2인 식사 시 6만원 이상</li>
               </ul>
             </div>
           </div>
@@ -3373,6 +3428,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>국물이 <b>담백·깔끔</b>(다른 국밥집 대비 잡내 없음)</li>
                 <li>주문 후 5분 내 나올 만큼 빠르고 매장 넓고 청결</li>
+                <li>부산역에서 걸어서 갈 수 있어 KTX 타기 전 마지막 끼로 적합</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3380,6 +3436,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>항상 대기</b> — 오픈 전부터 줄</li>
                 <li>오픈 직후 반찬(배추김치·쌈장)이 비어 있었다는 후기</li>
+                <li>식당 안에 외투 걸 공간이 없음</li>
               </ul>
             </div>
           </div>
@@ -3413,6 +3470,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>국물이 맑고 깔끔해 해장으로 좋다는 평(음식 맛있어요 11,016건)</li>
                 <li><b>만두가 진짜 맛있다</b>는 리뷰가 반복 등장(사이드로 강추)</li>
+                <li>족발덮밥이 의외의 별미, 항정볶음 들기름면 조합 호평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3420,6 +3478,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>기본 반찬이 깍두기·오징어젓 두 가지로 단촐</li>
                 <li><b>주차 불가</b></li>
+                <li>14:30~17:00 브레이크가 길어 애매한 시간대 헛걸음 위험</li>
               </ul>
             </div>
           </div>
@@ -3453,6 +3512,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>고기 질(8,166건) — 두툼하게 썰어 직원이 구워줌</li>
                 <li><b>멜젓+청양고추+명이나물</b> 조합, 계란찜 필수라는 후기</li>
+                <li>기본 찬 구성이 알차고 파무침이 좋음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3460,6 +3520,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>웨이팅 필수</b>(주말 30분+, 금요일 저녁 김)</li>
                 <li>21시 이후 입장 불가·라스트오더 엄수</li>
+                <li>2인 6만원대부터 — 고기 두께 대비 가격 반응</li>
               </ul>
             </div>
           </div>
@@ -3493,6 +3554,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>2021~2026 블루리본 6년 연속</b>, 식약처 위생등급 '매우우수'</li>
                 <li>육수가 맑고 깔끔(9,781건), 면·만두 모두 만족</li>
+                <li>혼밥 창가석·단체석 분리, 아이 동반 편함</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3500,6 +3562,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>3점 이하 99건 + 4점 272건 — 5점 대비 적지 않은 편(맛 호불호·가격)</li>
                 <li>평일 15:00~17:00 브레이크</li>
+                <li>주차 9대뿐이라 주말엔 대기</li>
               </ul>
             </div>
           </div>
@@ -3533,6 +3596,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>감자옹심이가 <b>감자 본연의 아삭한 식감</b>(전분 덩어리가 아님)이라는 평 다수</li>
                 <li>식전 보리비빔밥이 서비스로 나와 만족도 높음</li>
+                <li>명태회막국수 특유의 매콤달콤+시원한 조합 호평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3540,6 +3604,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>평일 16시 마감</b> — 오후 늦게 가면 못 먹음</li>
                 <li><b>목요일 휴무</b></li>
+                <li>주차 공간 협소</li>
               </ul>
             </div>
           </div>
@@ -3573,6 +3638,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>재료 신선(8,263건, 최상위 키워드)·가성비(3,962건)</li>
                 <li><b>대방어를 5만원대에</b> 먹을 수 있다는 겨울 후기 다수</li>
+                <li>사장님이 앞에서 직접 회를 떠 주는 모습에 신뢰</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3580,6 +3646,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>화요일 휴무</b></li>
                 <li>시장 지하에 있어 처음엔 찾기 어려움</li>
+                <li>매장 식사보다 포장 대기가 생김(금요일 저녁)</li>
               </ul>
             </div>
           </div>
@@ -3613,6 +3680,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>국물이 구수하고 <b>순대·머릿고기 양이 많음</b>(아바이순대국은 순대가 계속 나온다는 후기)</li>
                 <li>11,000원 가성비, 매장 넓음</li>
+                <li>오징어순대·순대술국 등 속초 향토 메뉴</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3620,6 +3688,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>1점 리뷰 존재</b> — "기름이 둥둥 뜨고 누린내, 후추를 많이 넣어도 느끼했다"는 실제 1점 후기</li>
                 <li>3점 이하 111건 — 불만 표본이 적지 않음(맛 편차 지적)</li>
+                <li>일반 순대국밥은 다대기(양념)가 빠져 나옴 — 얼큰하게는 얼큰순대국으로</li>
               </ul>
             </div>
           </div>
@@ -3666,7 +3735,7 @@ body.gg-modal-open { overflow: hidden; }
         <button class="sub-chip" data-city="삿포로">삿포로</button>
       </div>
 
-      <div class="cards-grid" id="food-ov-list">
+      <div class="cards-grid food-cards" id="food-ov-list">
 
         <!-- 중국 · 상하이 很久以前羊肉串 南京路第一百货店 · 2026-12-16 다엔핑 기준 -->
         <article class="card" data-country="중국" data-city="상하이">
@@ -3690,6 +3759,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>어린 양만 써서 <b>잡내가 없다</b>는 평이 가장 많음 — 양고기 싫어하던 사람도 먹었다는 후기</li>
                 <li>테이블 불판이 돌아가며 익히고 <b>직원이 다 구워서 꺼내주며</b>, 탄 부분은 새 꼬치로 바꿔줌</li>
+                <li>양꼬치 외 소갈비살·베이컨부추말이·새우·옥수수꼬치 등 꼬치 종류가 다양</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3697,6 +3767,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>본점(제일백화점)은 <b>대기 150~200팀</b>까지 늘어섬 — 웨이팅 없이 먹으려면 818광장·산시난루 지점</li>
                 <li>평일 14:00~17:00 브레이크타임, 조기 마감되는 날이 있음</li>
+                <li>알리페이로 <b>200위안 넘게 결제하면 3% 수수료</b> 붙음 — 분할 결제가 이득이라는 후기</li>
               </ul>
             </div>
           </div>
@@ -3730,6 +3801,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>밤 10시에도 야채가 싱싱할 정도로 <b>재료 신선도</b>가 좋다는 평</li>
                 <li>야채·버섯 종류가 다양해 "하이디라오보다 낫다"는 후기</li>
+                <li>맑은탕·매운탕 <b>반반 주문</b>이 가능해 매운 음식 입문자도 편함</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3737,6 +3809,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>마라탕이 <b>본토 수준으로 매우 매움</b> — '덜 맵게(不太辣)'를 미리 요청해야 함</li>
                 <li>메뉴에 美蛙(개구리)·내장류가 많아 잘못 고르기 쉬움</li>
+                <li>점심 피크엔 만석, 웨이팅 발생</li>
               </ul>
             </div>
           </div>
@@ -3770,6 +3843,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>게살·게알이 <b>면이 안 보일 만큼</b> 올라가고, 비리지 않고 진하다는 평</li>
                 <li>1인 90위안대로 외탄 게 요리 중 가성비가 좋다는 후기</li>
+                <li>면과 잘 비벼지고 게 식초를 <b>마오타이 병</b>에 담아 주는 재미</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3777,6 +3851,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>게 요리는 느끼해서 <b>샤오룽까지 같이 시키면 물린다</b>는 후기</li>
                 <li>외탄 관광지라 11:30~13:30 대기가 길다, 21시 이후가 한산</li>
+                <li>일반 국수(20~30위안)와 비교하면 여전히 비싼 한 끼</li>
               </ul>
             </div>
           </div>
@@ -3810,6 +3885,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>계속 만두를 먹어봤지만 <b>"여기가 제일 맛있다"</b>는 후기 — 속이 알차고 양도 많음</li>
                 <li>4색 만두(흰 삼치·노랑 조기·초록 새우·검정 오징어)가 한 접시에 나와 사진이 잘 나옴</li>
+                <li>2009년 시작한 생선 물만두 전문점으로 《혀끝으로 만나는 중국》·상하이협력기구 만찬에 소개된 브랜드</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3817,6 +3893,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>만두는 괜찮은데 <b>요리는 가격대가 있다</b>는 평(전복·해장 요리 70~90위안)</li>
                 <li>조기 만두엔 고수가 들어가 호불호가 갈림 — 뺄 수 있으니 주문 때 말하기</li>
+                <li>지점마다 맛·응대 편차가 있다는 후기, 구글 평점은 4.1(60건)로 낮은 편</li>
               </ul>
             </div>
           </div>
@@ -3850,6 +3927,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>만두 하나에 <b>통새우</b>가 들어 있어 씹는 맛과 단맛이 살아 있다는 평</li>
                 <li>수조에서 직접 고른 해산물을 조리법까지 지정해 주문하는 재미, 신선도 만족</li>
+                <li>직원이 차를 계속 따라주고 그릇을 바꿔주는 등 응대가 좋다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3857,6 +3935,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>가격이 높다</b> — 2명이 1,000위안 넘게 나온 사례, 인당 200위안 후기도 있음</li>
                 <li>11시 오픈인데 10:50부터 주문이 시작되고 금방 만석 — 웨이팅 각오</li>
+                <li>간판 蝶鱼头 198위안은 "양이 적다"는 불만, 해산물은 시가·무게 확인 필요</li>
               </ul>
             </div>
           </div>
@@ -3890,6 +3969,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>인당 73위안으로 <b>칭다오 만두집 중 가성비</b>가 좋다는 평</li>
                 <li>전가복 만두 20개가 4가지 색·4가지 속(삼치·먹물·조기·성게)으로 나오고 <b>성게 만두가 인기</b></li>
+                <li>대기할 때 팝콘·토마토를 주고, 나갈 때 팝콘을 선물로 챙겨줌</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3897,6 +3977,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>주말 저녁엔 <b>1시간 넘게 대기</b>한다는 후기 — 오픈 시간에 맞춰 가는 편이 나음</li>
                 <li>메뉴가 만두 중심이라 요리 가짓수가 적음</li>
+                <li>잔산·즈취안루 쪽이라 팔대관·중산로 관광지에서는 조금 떨어짐</li>
               </ul>
             </div>
           </div>
@@ -3932,6 +4013,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>새우육수는 감칠맛, 닭육수는 묵직한 깊은 맛 — 취향대로 고르는 재미가 있다는 후기</li>
                 <li>함바그 스프카레가 가장 맛있다는 평, 새우·야채세트 추가 조합도 만족도 높음</li>
+                <li>한국어 메뉴판이 있어 주문이 어렵지 않고 직원이 앞치마에 그림을 그려주는 서비스</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3939,6 +4021,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>점심에는 1시간 안팎 대기한다는 후기 — 오픈런 또는 14시 이후 권장</li>
                 <li>매운맛을 원하면 6단계 이상으로 올려야 한다는 후기(기본은 순한 편)</li>
+                <li>지하상가 안이라 처음엔 입구를 찾기 어려울 수 있음</li>
               </ul>
             </div>
           </div>
@@ -3972,6 +4055,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>모듬에 어린양·어른양·양어깨·양심장이 들어 있어 부위별로 비교해 먹는 재미</li>
                 <li>양안심이 특히 부드럽고 잡내가 적다는 후기, 파밥에 고기를 올려 먹는 조합 추천</li>
+                <li>직원이 친절하고 환기가 잘 돼 옷에 냄새가 덜 밴다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -3979,6 +4063,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>저녁 예약이 필수에 가깝다는 후기 — 주말은 특히 미리 잡는 편이 안전</li>
                 <li>모듬·안심 등 부위에 따라 "가격이 좀 있다"는 반응</li>
+                <li>17시 오픈이라 점심 영업은 없음</li>
               </ul>
             </div>
           </div>
@@ -4035,6 +4120,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>참치가 고소하고 참치 세트만 시켜도 충분하다는 후기</li>
                 <li>초밥 크기가 커서 12피스로 양이 충분하다는 평</li>
+                <li>늦은 밤(밤 10시 전후)에도 퀄리티가 유지된다는 후기 — 츠키지에서 드문 편</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4042,6 +4128,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>자리세(좌석료)가 붙는다는 후기 — 계산서 확인 필요</li>
                 <li>오픈런 또는 18시 이후 방문을 권한다는 후기(그 사이는 대기)</li>
+                <li>12피스 7,000엔대라 가성비형 초밥집은 아님</li>
               </ul>
             </div>
           </div>
@@ -4075,6 +4162,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>쿠시카츠가 바삭하고 기름이 지지 않는다는 후기, 튀김옷이 얇은 편</li>
                 <li>매운 소스에 찍어 먹는 조합을 추천하는 후기 다수</li>
+                <li>가지·치즈 쿠시카츠가 특히 좋다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4082,6 +4170,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>다른 쿠시카츠집보다 가격이 높은 편이라는 후기</li>
                 <li>평일은 17시 오픈 — 낮에는 문을 닫음(주말만 11시)</li>
+                <li>소스가 5종이라 취향에 따라 호불호가 갈릴 수 있음</li>
               </ul>
             </div>
           </div>
@@ -4115,6 +4204,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>야키소바·네기야키·오코노미야키 모두 맛있다는 후기 — "인생 야끼소바"라는 표현도</li>
                 <li>한국어 메뉴가 있고 직원이 친절해 주문이 편하다는 평</li>
+                <li>오이를 꼭 시키라는 팁 후기(느끼함을 잡아줌)</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4122,6 +4212,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>15명 정도 앉는 작은 매장 — 대기 가능성 큼</li>
                 <li>40분 자리 제한이 있고 첫 주문 후 추가 주문이 어렵다는 후기</li>
+                <li>지하 1층이라 입구를 지나치기 쉬움</li>
               </ul>
             </div>
           </div>
@@ -4154,6 +4245,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>된장 국물 고소·대창 잡내 없이 부드러움</li>
                 <li>2~3층 전석 프라이빗 개별 룸</li>
+                <li>1인 모츠나베 주문 가능</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4161,6 +4253,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>먹다 보면 느끼하다는 평</li>
                 <li>육회 양 적고 2인 좌석 협소</li>
+                <li>국물 짜고 양 적다는 의견 다수</li>
               </ul>
             </div>
           </div>
@@ -4197,6 +4290,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>육회를 먼저 시키라는 후기 — 한국 육회와 다른 결</li>
                 <li>상우설이 특히 좋고, 소금·간장 반반 주문으로 부위별로 맛보는 조합 추천</li>
+                <li>프라이빗한 룸 형태라 아이와 함께 가기 좋다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4204,6 +4298,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>4,500엔 코스는 8종 고기가 한 점씩 나와 "양이 적다"고 느낄 수 있다는 후기</li>
                 <li>코스 후식 냉면의 면 식감이 아쉬웠다는 후기</li>
+                <li>지하상가 안이라 처음 방문 시 위치 확인 필요</li>
               </ul>
             </div>
           </div>
@@ -4236,6 +4331,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>도미 회와 달걀 간장소스 조합 신선</li>
                 <li>부모님·60대 일행도 크게 만족</li>
+                <li>자코텐·도고맥주 함께 즐기기 좋음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4243,6 +4339,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>웨이팅 관리 미흡·응대 불친절</li>
                 <li>도미·밥맛이 평범하다는 평</li>
+                <li>주문 지연·음식 제공 느림</li>
               </ul>
             </div>
           </div>
@@ -4278,6 +4375,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>인생 최고 아지프라이·수제 타르타르</li>
                 <li>두껍고 부드러운 등심 돈가스</li>
+                <li>토리텐·난반 수준급·밥 추가 무료</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4285,6 +4383,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>현금 결제만 가능</li>
                 <li>기대 대비 평범하다는 평</li>
+                <li>영어 메뉴판 없음</li>
               </ul>
             </div>
           </div>
@@ -4321,6 +4420,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>야키카레에 반숙란·치즈를 올린 조합이 좋고, 뿌려 먹는 매운 가루도 매력이라는 후기</li>
                 <li>돈카츠·고로케 토핑이 두툼하고 바삭하다는 평</li>
+                <li>카레와 잘 어울리는 디톡스 스파클링 워터를 서비스로 준다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4328,6 +4428,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>수요일 휴무·화요일 저녁 휴무 — 방문 요일 확인 필요</li>
                 <li>점심 피크에는 짧게 대기한다는 후기(2층 대기 공간)</li>
+                <li>가게 공지로 2027-01-02부터 영업시간이 바뀜(평일 저녁 20시까지)</li>
               </ul>
             </div>
           </div>
@@ -4361,6 +4462,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>우설을 처음 먹어봤는데 왜 우설이라 하는지 알겠다는 후기, 갈비살이 특히 좋다는 평</li>
                 <li>소스가 덜 달고 덜 짜서 한국 입맛에도 부담 없다는 후기</li>
+                <li>숯을 성심껏 골라 화로에 올려주고, 로컬 노포 분위기가 좋다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4368,6 +4470,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>한 접시에 세금 포함 1만2천원 정도로 다카마쓰 물가 기준 부담이 있을 수 있음</li>
                 <li>2인 방문 시 카운터석으로 안내될 가능성이 높다는 후기</li>
+                <li>일요일 휴무, 담배 연기·소음이 신경 쓰일 수 있다는 후기</li>
               </ul>
             </div>
           </div>
@@ -4404,6 +4507,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>해산물+돈코츠가 진하고 <b>그릇 아래 고체연료로 끝까지 뜨겁게</b> 먹는다는 후기</li>
                 <li>면이 쫄깃하고 배수 잘 된 상태, 곱빼기 무료라 양 만족</li>
+                <li>아침 시간대 계란비빔면 650엔 가성비 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4411,6 +4515,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>라멘(국물면)이 없고 츠케멘 전문</b> — 호불호</li>
                 <li>"평가대로 무난한 수준"이라는 3점대 후기 다수(타베로그 3.43·250건)</li>
+                <li>현금 위주·좌석 좁음(카운터만), 대기 발생</li>
               </ul>
             </div>
           </div>
@@ -4444,6 +4549,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>재료 신선, 밥 간이 적당 — "일본 현지 초밥의 기본"이라는 2026 블로그 평</li>
                 <li>사장님 응대 친절, 주문 즉시 제작</li>
+                <li>구로몬시장 구경과 묶기 좋은 위치</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4451,6 +4557,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>⚠️ <b>테이블에 구글 리뷰 QR이 붙어 있어 평점이 부풀려졌을 수 있음</b> — 방문 블로거도 지적</li>
                 <li><b>수요일 휴무</b></li>
+                <li>덴푸라 세트가 가격 대비 아쉽다는 평</li>
               </ul>
             </div>
           </div>
@@ -4484,6 +4591,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>A5 흑모와규를 가성비로 — 고기 질 대비 가격 만족 후기 다수</li>
                 <li>파 올린 얇은 설(우설)과 극상 등심 야키샤브가 최고 인기</li>
+                <li>직원이 부위별 굽는 법을 알려주고 한국어 가능 직원 있음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4491,6 +4599,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>⚠️ <b>"만들어진 4.9"</b> — 나갈 때 직원이 리뷰 작성을 부탁한다는 2026-05 블로그 지적</li>
                 <li>타베로그 점수는 3.46·365건 — 구글과 온도차가 큼</li>
+                <li>지하·테이블 간격 좁고 연기·냄새</li>
               </ul>
             </div>
           </div>
@@ -4524,6 +4633,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>돈카츠 백명점 2017~2026 연속 선정</b>(타베로그)</li>
                 <li>저온 튀김으로 육즙 가득·옷이 얇고 바삭, 밥도 맛있다는 후기</li>
+                <li>주방이 보이는 카운터에서 손질부터 조리까지 구경 가능</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4531,6 +4641,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>월·화 휴무 + 14~17시 브레이크</b> — 시간 맞추기 어려움</li>
                 <li><b>현금만</b></li>
+                <li>대기 길고 좌석 적음(34석)</li>
               </ul>
             </div>
           </div>
@@ -4564,6 +4675,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>할랄 2스타 인증 + 글루텐프리</b> — 채식·무슬림 동반 여행에 사실상 유일한 선택지급(새우는 매장에서 손질)</li>
                 <li>관광지 한복판인데 리뷰 1,674건에 4.8, 예약제라 대기 스트레스 적음</li>
+                <li>텐동→약간의 맛변화→다시차즈케까지 3단으로 즐기는 구성</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4571,6 +4683,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>가격이 관광지 수준</b> — 텐동 한 그릇 3,800엔부터, 와규 상 7,000엔</li>
                 <li><b>12시 오픈</b>이라 오전 관광 동선엔 안 맞음</li>
+                <li>코스는 와규 코스 선택 시 테이블 전원 동일 코스 강제</li>
               </ul>
             </div>
           </div>
@@ -4604,6 +4717,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>장탄(비장탄)으로 굽고 부위별 산지를 고르는 전문점 컨셉, 리뷰 3,568건 4.7</li>
                 <li>꼬치가 300엔대라 여러 개 시켜 비교하기 좋고 닭죽·야키오니기리 마무리 평가 좋음</li>
+                <li>타베로그 HOT 레스토랑 2025·2026 연속 선정</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4611,6 +4725,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>좌석료 660엔 + 22시 이후 10%</b> — 계산서가 예상보다 올라감</li>
                 <li><b>2시간제</b>, 늦게 가면 심야요금</li>
+                <li>현금 안 됨</li>
               </ul>
             </div>
           </div>
@@ -4644,6 +4759,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>참치 전문점이라 부위 구성이 남다름 — 4.9·2,897건</li>
                 <li>네기토로동 1,890엔으로 명물을 맛보고 마지막에 <b>참치 백탕</b>을 부어 먹는 2·3단 구성</li>
+                <li>동마다 소채·절임·탕·약미 세트 포함 — 추가 주문 부담이 적음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4651,6 +4767,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>화요일 휴무</b> · 20:30 마감이라 저녁 늦게는 불가</li>
                 <li>특상동은 4,800엔대로 기본동(1,890엔)과 차이가 큼</li>
+                <li>점심엔 대기 발생, 회전이 빨라 여유로운 식사는 어려움</li>
               </ul>
             </div>
           </div>
@@ -4684,6 +4801,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>한입교자 10개 500엔 — 부담 없이 계속 시켜 먹는 구조(예산 2~3천엔)</li>
                 <li>새벽 3시까지 영업, 텐진에서 밤 일정 마무리로 좋음</li>
+                <li>데바사키·교자 조합이 맥주와 잘 맞는다는 평, 리뷰 4,199건 4.8</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4691,6 +4809,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>17시 오픈(저녁만)</b> — 점심 불가</li>
                 <li>이자카야라 흡연·소음 있음</li>
+                <li>야후맵 평점은 4.01(44건) — 구글과 온도차</li>
               </ul>
             </div>
           </div>
@@ -4723,6 +4842,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>타이베이 하면 떠오르는 1위 맛집, 한국 매장보다 현지 맛이 좋음. 예약 불가·웨이팅 필수라 클룩 식사권 활용 (dongho jang)</li>
                 <li>실패 없이 맛있는 식당, 수세미새우 샤오롱바오와 포르치니 버섯탕이 독특하고 맛있음 (gr d)</li>
+                <li>금요일 10시 도착해 10:20 대기표, 45분 만에 입장. 트러플 샤오롱바오는 꼭 먹어야 함 (minjung han)</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4730,6 +4850,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>2시간 웨이팅, 명성에 비해 그저 그럼. 샤오롱바오는 한국 딘타이펑과 큰 차이가 없음 (이재경)</li>
                 <li>한국보다 못한 맛인데 오래 기다려 화가 남, 한국인만 바글바글 (솜솜베리)</li>
+                <li>예약까지 했는데 기다림이 연속, 기대에 못 미치는 맛 (금강정)</li>
               </ul>
             </div>
           </div>          <div class="parking-box">
@@ -4765,6 +4886,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>타이베이 국제 우육면 페스티벌 대상 수상 — 대회 수상 이력이 있는 집</li>
                 <li>MSG를 쓰지 않고 토마토·무 베이스로 우려낸 국물이 깔끔하다는 평</li>
+                <li>힘줄반·소고기반 270 TWD로 그릇이 크고 고기가 두툼하다는 후기</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4772,6 +4894,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>270 TWD로 대만 우육면 기준 비싼 편이라는 후기</li>
                 <li>"엄청 맛있고 그런 건 아니다"는 솔직한 후기 — 새로운 스타일을 기대할 것</li>
+                <li>고기 한 점이 기름진 부위라 씹기 힘들었다는 후기</li>
               </ul>
             </div>
           </div>
@@ -4806,6 +4929,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>720元대에 <b>80여 가지 홍콩식 딤섬+광둥 요리</b> 무제한 — 타이베이 딤섬 뷔페 중 가성비 최상위</li>
                 <li>하가우에 새우 한 마리가 통째로 들어 있고, 鲜虾肠粉은 주방에서 바로 쪄 줌</li>
+                <li>干贝鲍鱼粥·양즈깐루·하겐다즈 등 디저트가 강함</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4813,6 +4937,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>튀김 코너가 미리 튀겨 놓아 기름지고 산패 냄새가 난다는 후기</li>
                 <li>肠粉·奶黄包는 한 번에 한 그릇씩만 받을 수 있어 줄이 길게 생김</li>
+                <li>2시간 제한, 주말엔 760元+10%로 인상</li>
               </ul>
             </div>
           </div>
@@ -4846,6 +4971,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>궁정풍 인테리어·병마용 조형물로 사진 찍기 좋은 매장, 가족·회식 수요 많음</li>
                 <li>마라탕이 맵지만 자극적이지 않고, 노화탕은 20시간 우려내 진함</li>
+                <li>鸭血(오리피)가 부드럽고 잡내 없음 — 리필되는 점이 특히 좋다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4853,6 +4979,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>최저소비 1인 390元 + 10%</b> — 2명이 가볍게 먹어도 1,000元 안팎</li>
                 <li>두부(鸭血 제외)는 맛이 덜 배어 아쉽다는 후기</li>
+                <li>A5 와규·해산물까지 가면 1인 1,000元 훌쩍 넘음</li>
               </ul>
             </div>
           </div>
@@ -4885,6 +5012,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>"방콕에서 먹은 첫 끼가 최고였다"는 후기 — 새우 팟타이와 튀긴면 팟타이가 인기</li>
                 <li>불향·새콤달콤·아삭한 콩나물·땅콩 식감이 다 살아 있다는 평</li>
+                <li>미슐랭 팟타이집보다 맛있다는 후기, 집에서 40분 걸려도 다시 온다는 반응</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4892,6 +5020,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>현금만 받음 — 카드 불가</li>
                 <li>일요일 휴무, 20시 마감이라 저녁 늦게는 어려움</li>
+                <li>가게가 크지 않아 점심 피크엔 대기</li>
               </ul>
             </div>
           </div>
@@ -4925,6 +5054,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>가격이 저렴하고 메뉴 종류가 많다는 후기, 2인 식사가 3만원대</li>
                 <li>옐로우 커리를 자스민밥에 부어 먹는 조합이 중독적이라는 평</li>
+                <li>에어컨이 나오는 실내 매장이라 더운 날 편함</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4932,6 +5062,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>간이 짜다는 후기 — 오징어튀김·오믈렛이 특히 짜서 물을 요청했다는 평</li>
                 <li>옐로우 커리 mild도 꽤 맵다 — 맵찔이는 주의</li>
+                <li>화요일 휴무</li>
               </ul>
             </div>
           </div>
@@ -4965,6 +5096,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>하가우 피가 얇고 새우가 통통 — "이름값 한다"는 평 반복</li>
                 <li>딤섬·구이·밥·국수까지 한 그릇 단위로 주문 가능해 혼밥·소규모에 좋음</li>
+                <li>1인 250밧 이하로 차이나타운에서 앉아 딤섬 먹는 가성비(위층 라오텡 대비 절반 수준)</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -4972,6 +5104,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>1층 무에어컨</b>, 작아서 붐빔</li>
                 <li>웡나이 평점은 4.1(34건) — 구글과 온도차, "무난하다"는 평도 있음</li>
+                <li>만두피가 식으면 굳는다는 지적, 중식 특유의 진한 간 호불호</li>
               </ul>
             </div>
           </div>
@@ -5005,6 +5138,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>방콕에 지점이 여럿인 이산 요리 브랜드 중 와탓포 근처라 관광 동선 최적</li>
                 <li>쏨땀 80밧대부터 시작해 여러 접시 시켜 나눠 먹기 좋은 구성</li>
+                <li>이산 와규 등 다른 쏨땀집에 없는 메뉴가 있다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5012,6 +5146,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>서비스차지 10%+VAT 7%</b> — 표시 가격보다 17% 높게 나옴</li>
                 <li>매운맛이 현지 기준이라 한국 입맛엔 셀 수 있음</li>
+                <li>좌석이 많지 않은 편, 저녁 피크 대기</li>
               </ul>
             </div>
           </div>
@@ -5045,6 +5180,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>살아있는 강새우 수로에서 직접 잡아 굽는 시스템</b> — 이 집 최대 무기</li>
                 <li>생굴 즉석 개각, 회·초밥·숯불구이·태국식 요리까지 20종 이상 해산물</li>
+                <li>강변 노을 좌석, 1인 693밧에 무제한이라는 가성비</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5052,6 +5188,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>웨이팅·혼잡 — 주말엔 대기가 길고 소란스러움</li>
                 <li><b>보충이 느림</b> — 굴은 없어지면 2시간 뒤에 채워진단 후기, 인기 메뉴 품절</li>
+                <li>새우 살 자체의 단맛은 기대만큼 강하지 않다는 솔직 후기</li>
               </ul>
             </div>
           </div>
@@ -5084,6 +5221,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>통로의 흰 목조 저택과 정원 — 방콕에서 손꼽히는 공간미, 커플룸·기념일용으로 좋음</li>
                 <li>2001년부터 이어온 브랜드로 시그니처 오일·제품을 직접 개발해 사용</li>
+                <li>웰컴 보리·판단차, 페어웰 레몬그라스차까지 리추얼이 정돈되어 있음</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5091,6 +5229,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>방콕 최상위 가격 — 시그니처 210분은 8,150~9,900밧(≈31만~38만원)</li>
                 <li>주차 공간이 3대뿐 — BTS 통로역 도보나 툭툭 픽업을 요청해야 함</li>
+                <li>예약 없이는 사실상 이용이 어렵고, 15분 늦으면 노쇼 처리</li>
               </ul>
             </div>
           </div>
@@ -5128,6 +5267,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>핫스톤 2시간을 받고 "몸이 개운해졌다"는 후기 다수 — 마사지사 압이 적절하다는 평</li>
                 <li>룸이 넓어 3인·가족이 함께 받기 좋다는 후기</li>
+                <li>왓츠앱·고와비 바우처로 예약이 수월하고 한국인 방문이 많다는 평</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5135,6 +5275,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>수집한 구글 리뷰 5건에는 불만 후기가 없었음(리뷰 5,030건 중 일부만 확인)</li>
                 <li>인기 시간대는 예약이 빨리 차는 편 — 왓츠앱 사전 예약 권장</li>
+                <li>수쿰빗 중심에서 수라웡로까지 이동이 필요(그랩 10~15분)</li>
               </ul>
             </div>
           </div>
@@ -5168,6 +5309,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>공항 가기 전 마지막 코스로 들렀다는 후기 — 여행 마무리 동선에 좋음</li>
                 <li>2시간 코스에서 마사지사가 온전히 집중해줘 만족도가 높다는 평</li>
+                <li>3명이 함께 받아 모두 만족했다는 후기 다수</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5175,6 +5317,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>예약 없이 가면 1시간 뒤로 안내받았다는 후기 — 사전 예약 권장</li>
                 <li>시암스퀘어원 6층이라 매장 찾기가 번거로울 수 있음</li>
+                <li>수집한 구글 리뷰 5건에는 불만 후기가 없었음</li>
               </ul>
             </div>
           </div>
@@ -5208,6 +5351,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>2024·2025 미슐랭 가이드에 실린 집 — 미꽝 3종을 시켜도 가성비가 좋다는 후기</li>
                 <li>한강변에 있어 분위기가 쾌적하고 매장이 깔끔하다는 평</li>
+                <li>미꽝을 처음 먹어도 맛있게 느껴진다는 후기, 칠리소스를 더하면 더 좋다는 팁</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5215,6 +5359,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>닥비엣 75,000동으로 베트남 국수 기준에서는 비싼 편이라는 후기</li>
                 <li>"다시 오면 재방문은 안 할 것 같다"는 후기 — 기대치가 높으면 실망할 수 있음</li>
+                <li>메뉴판을 잘못 읽으면 개구리 요리가 나올 수 있으니 확인 필요(후기)</li>
               </ul>
             </div>
           </div>
@@ -5248,6 +5393,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>모닝글로리와 새우가 특히 맛있다는 후기, 직원이 새우를 까주기도 함</li>
                 <li>QR 주문과 번역앱으로 소통이 편해 외국인에게 친절한 구조</li>
+                <li>9살 아이도 평소보다 많이 먹었다는 후기 — 한국 입맛에 무난</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5255,6 +5401,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>에어컨이 작동하지 않아 땀을 흘리며 먹었다는 후기(2026년 중반엔 있다는 후기도 있어 확인 필요)</li>
                 <li>반쎄오가 기름지고 반죽이 물컹했다는 혹평 1건</li>
+                <li>게살볶음면의 면이 불어 부서졌다는 후기</li>
               </ul>
             </div>
           </div>
@@ -5288,6 +5435,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>미쉐린 가이드 선정(2025~)</b> — 로컬 식당 중 신뢰도 높음</li>
                 <li>반쎄오가 기름지지 않고 바삭, 주문 후 바로 구워 나옴</li>
+                <li>분짜 숯불향·육즙, 버터갈릭 새우(직원이 껍질 벗겨줌) 만족도 최상위</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5295,6 +5443,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>피크엔 웨이팅 30~40분 — 예약이 사실상 필수</li>
                 <li>관광객 비중이 매우 높아 현지 찐 로컬 느낌은 덜하고 가격도 다낭 로컬보다 높은 편(반쎄오 10만동대)</li>
+                <li>일부 블로그가 식사권(협찬)으로 방문한 후기라 과대평가 가능성</li>
               </ul>
             </div>
           </div>
@@ -5328,6 +5477,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>신선한 해산물을 <b>눈으로 고르고 무게로 계산</b> — 투명한 가격</li>
                 <li>조개죽·공심채볶음·마늘볶음밥이 특히 호평, 직원이 게·새우 껍질을 벗겨줌</li>
+                <li>캐리어 보관 공간, 한국어 메뉴판·소주 판매 — 한국인 맞춤</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5335,6 +5485,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>시끄럽고 정신없다는 후기(단체석 생일 노래 등), 주문까지 대기</li>
                 <li>크레이피시에서 흙내, "갈릭버터 새우 살이 적다"는 불만 후기 존재</li>
+                <li>게 가격은 노량진 기준으로도 비싸다는 지적(0.59kg 2.5만원대)</li>
               </ul>
             </div>
           </div>
@@ -5368,6 +5519,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li><b>아침 7시 오픈</b> — 호텔 조식 전·공항 가기 전 한 끼로 최적</li>
                 <li>바게트가 겉바삭 속 촉촉, 스페셜 반미 구성 알참</li>
+                <li>커피 라인업(연유·코코넛·소금·계란)이 진하고 가격 저렴</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5375,6 +5527,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>좌석 적은 소규모 카페 — 피크엔 대기·포장 이용이 편함</li>
                 <li>반미 가격이 다낭 노점(15,000~20,000동)보다 2배 수준</li>
+                <li>사이트에 따라 스페셜 반미 45,000동 표기 — 가격이 갱신된 듯(현장 확인)</li>
               </ul>
             </div>
           </div>
@@ -5407,6 +5560,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>다낭에서 가장 오래된 스파 — 구글 4.8점·리뷰 2,700여 건, 예약은 카톡·와츠앱으로 한국어 응대</li>
                 <li>시술 전 설문지로 압 강도·집중 부위를 정하고, 중간중간 "괜찮아요?" 물으며 조절</li>
+                <li>대나무·캔들·핫스톤·허브백 등 특색 코스가 많고, 이집트·아랍·열대우림 테마 2인실/가족실 요청 가능</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5414,6 +5568,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>봉사료·팁 규정이 홈페이지에 없음 — "가격에 의무 팁이 포함"이라는 방문 후기도 있어 리셉션에 확인 필요</li>
                 <li>담당 테라피스트에 따라 압이 약하고 전문성이 떨어진다는 후기(핫스톤 시간이 짧았다는 지적)</li>
+                <li>오일 코스는 일회용 팬티까지 갈아입어야 해 첫 방문이면 당황할 수 있음</li>
               </ul>
             </div>
           </div>
@@ -5450,6 +5605,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>구글 4.9점·리뷰 13,000여 건으로 다낭 최다 리뷰, 다낭 대성당에서 도보권</li>
                 <li>카카오톡 채널로 한국어 예약·상담, 한국인 매니저 응대</li>
+                <li>남녀 분리 탈의실·개인 사물함·샤워실을 따로 운영해 위생적으로 깔끔</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5457,6 +5613,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>표시가에 봉사료(서비스차지)가 별도 — 60분 약 7만동·90분 약 10만동이 더 붙어 실제 결제액이 15~20% 높음</li>
                 <li>최대 코스가 90분 — 2시간 이상 받고 싶으면 다른 샵으로 가야 함</li>
+                <li>관광객 비중이 높아 인기 시간대는 예약 필수, 15분 이상 늦으면 노쇼 처리</li>
               </ul>
             </div>
           </div>
@@ -5493,6 +5650,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>구글 4.9점·리뷰 약 8,000건, 미케비치에서 차 4분 거리</li>
                 <li>한국어 설문지·메뉴판에 카톡 예약 — 압 강도, 집중 부위, 팔꿈치·무릎 사용 여부까지 체크</li>
+                <li>베드에 "테라피스트가 마음에 안 들면 바로 교체 요청" 안내문을 두는 시스템이 인상적</li>
               </ul>
             </div>
             <div class="rev-col bad">
@@ -5500,6 +5658,7 @@ body.gg-modal-open { overflow: hidden; }
               <ul>
                 <li>가격대가 로컬 샵의 1.5~2배 — 아로마 60분 63만동(≈32,130원), 90분 86만동(≈43,860원)</li>
                 <li>팁은 의무가 아니지만 별도 — 현금을 준비해 두는 편이 좋음</li>
+                <li>오일 향이 라벤더·코코넛·로즈 등 몇 종류로 한정</li>
               </ul>
             </div>
           </div>
@@ -6280,8 +6439,8 @@ body.gg-modal-open { overflow: hidden; }
     CJU: {
       city: '제주', cityEn: 'Jeju', dep: '청주', flight: 60900, flightNote: '청주→제주 에어로케이 18:35 직항 최저(2027-01-19~21, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '신라스테이 제주', stars: '4', area: '제주 연동', access: '제주공항 차 10분', key: '', perNight: 119460, priceNote: '트립닷컴 실조회(2026-12-15) 스탠다드 트윈룸 2박 238,919원(세금·서비스 포함)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
-        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수'],
-        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기'] },
+        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
+        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
       car: { perDay: 24725, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '트립닷컴 실조회(2026-12-15) 제주공항 소형 최저 24,725원/일' }
     },
     PUS: {
@@ -6293,22 +6452,22 @@ body.gg-modal-open { overflow: hidden; }
     KIX: {
       city: '오사카', cityEn: 'Osaka', dep: '청주', flight: 395000, flightNote: '청주→간사이 에어로케이 16:40 직항 최저(2/23~25, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '소테츠 프레사 인 오사카-난바', stars: '3', area: '난바', access: '난바역 도보 3분', key: '간사이공항 라피트 직결', perNight: 93639, priceNote: '트립닷컴 실조회(2026-12-15) 2박 187,278원(세금·서비스 포함)', rating: '9.3', count: '1,985', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
-        pos: ['난바역·라피트역 도보, 도톤보리 10분', '1층 편의점, 셀프 체크인에 한국어 응대'],
-        neg: ['객실이 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적'] },
+        pos: ['난바역·라피트역 도보, 도톤보리 10분', '1층 편의점, 셀프 체크인에 한국어 응대', '욕실까지 물자국 없이 깔끔하다는 후기'],
+        neg: ['객실이 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적', '지하철 출구에 에스컬레이터 없음'] },
       car: { perDay: 14089, label: '오사카 주유패스(1일권)', kind: 'person', note: '트립닷컴 실조회(2026-12-15) 최저 14,089원 · 지하철 무제한+명소 40곳' }
     },
     TYO: {
       city: '도쿄', cityEn: 'Tokyo', dep: '인천', flight: 426500, flightNote: '인천→나리타 에어프레미아 08:45 직항 최저(2027-03-19~21, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '호텔 에미트 우에노(HOTEL EMIT UENO)', stars: '3', area: '우에노·다이토', access: '이나리초역 도보 3분 · 게이세이우에노역 850m', key: '나리타공항 스카이라이너 직결', perNight: 143532, priceNote: '트립닷컴 실조회(2026-12-16) 더블룸(성인 2인) 2박 287,064원(세금 포함) · 벚꽃 주말 · 옛 그레이서리 346,738/박에서 교체', rating: '8.6', count: '1,506', subs: '위치 8.9 · 청결 8.6 · 서비스 8.7 · 시설 8.1',
-        pos: ['이나리초역 220m·게이세이우에노역 850m — 나리타 스카이라이너로 공항 직결', '아메요코시장 790m·우에노공원 1.0km, 먹거리·쇼핑이 도보권'],
-        neg: ['객실 10~11㎡로 매우 좁아 캐리어 펼치기 빠듯', '시설 8.1로 가장 낮음 — 조식은 1인 JPY1,100 별도(객실가 미포함)'] },
+        pos: ['이나리초역 220m·게이세이우에노역 850m — 나리타 스카이라이너로 공항 직결', '아메요코시장 790m·우에노공원 1.0km, 먹거리·쇼핑이 도보권', '한국어 응대 가능, 얼리 체크인·짐 보관 후기 다수, 최근 2개월 부정 리뷰 없음'],
+        neg: ['객실 10~11㎡로 매우 좁아 캐리어 펼치기 빠듯', '시설 8.1로 가장 낮음 — 조식은 1인 JPY1,100 별도(객실가 미포함)', '도쿄 숙박세 1박 1인 JPY100~200 현장 부과 · 엑스트라베드 불가'] },
       car: { perDay: 5933.33, label: '도쿄 지하철 72시간권', kind: 'person', note: '트립닷컴 실조회(2026-12-15) 72시간권 17,800원÷3일' }
     },
     FUK: {
       city: '후쿠오카', cityEn: 'Fukuoka', dep: '청주', flight: 409800, flightNote: '청주→후쿠오카 트리니티항공 15:35 직항 최저(2027-03-19~21, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '더 비 하카타에키 미나미(구 WBF 그란데 하카타)', stars: '4', area: '하카타역 남쪽', access: '하카타역 지하철 도보 10분(700m)', key: '후쿠오카공항 차 7분', perNight: 149941, priceNote: '트립닷컴 실조회(2026-12-16) 스탠다드 트윈룸(성인 2인) 2박 299,882원(세금 포함) · 벚꽃 주말 · 옛 오리엔탈 익스프레스 187,365/박에서 교체', rating: '8.2', count: '1,929', subs: '청결 8.6 · 시설 8.2 · 서비스 8.2 · 위치 7.9',
-        pos: ['대욕장·마사지실 갖춘 298실 4성 — 청결 8.6, 침구·수건 만족 후기(407개)', '요도바시카메라 580m·한큐 하카타 940m, 하카타역 도보 10분'],
-        neg: ['위치 7.9 — 하카타역에서 도보 10~15분, 비 오면 캐리어 이동 불편', '객실 12~23㎡로 좁고 전 객실 엑스트라베드·유아침대 불가'] },
+        pos: ['대욕장·마사지실 갖춘 298실 4성 — 청결 8.6, 침구·수건 만족 후기(407개)', '요도바시카메라 580m·한큐 하카타 940m, 하카타역 도보 10분', '무료 짐 보관·자동 체크인, 가성비 만족 후기(271개)'],
+        neg: ['위치 7.9 — 하카타역에서 도보 10~15분, 비 오면 캐리어 이동 불편', '객실 12~23㎡로 좁고 전 객실 엑스트라베드·유아침대 불가', '조식 뷔페 1인 JPY2,000 별도 · 청소 상태 지적(127개 리뷰)'] },
       car: { perDay: 6100, label: '후쿠오카 지하철 1일권', kind: 'person', note: '트립닷컴 실조회(2026-12-15) 6,100원' }
     },
     SHA: {
@@ -6326,29 +6485,29 @@ body.gg-modal-open { overflow: hidden; }
     DAD: {
       city: '다낭', cityEn: 'Da Nang', dep: '인천', flight: 433500, flightNote: '인천→다낭 비엣젯 07:00 직항 최저(2027-02-23~25, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '코코리코 다낭 비치 호텔', stars: '4', area: '미케비치', access: '미케비치 도보 4분', key: '다낭공항 차 14분', perNight: 33870.5, priceNote: '트립닷컴 실조회(2026-12-15) 2박 67,741원(세금 포함)', rating: '8.4', count: '537', subs: '위치 9.5 · 직원 8.8 · 가성비 8.8 · 청결 8.4 · 시설 8.1',
-        pos: ['미케비치까지 150m, 주변 식당·편의점·마트가 도보권', '오션뷰 발코니로 무료 업그레이드해 줬다는 후기(한국 이용객)'],
-        neg: ['항목별 점수 중 시설이 8.1로 가장 낮음(직원·가성비 8.8)', '리셉션이 8층 건물의 7층 — 체크인 때 엘리베이터로 올라가야 함'] },
+        pos: ['미케비치까지 150m, 주변 식당·편의점·마트가 도보권', '오션뷰 발코니로 무료 업그레이드해 줬다는 후기(한국 이용객)', '방이 넓고 깨끗하며 가성비가 좋다는 평가 다수'],
+        neg: ['항목별 점수 중 시설이 8.1로 가장 낮음(직원·가성비 8.8)', '리셉션이 8층 건물의 7층 — 체크인 때 엘리베이터로 올라가야 함', '시내 중심(드래곤브리지 2.8km·한시장 3km)까지는 차로 이동해야 함'] },
       car: { perDay: 15000, label: '공항·시내 그랩·택시(예상)', kind: 'vehicle', note: '예상(조회값 아님) · 링크는 다낭공항 픽업 1회 15,637원 상품' }
     },
     BKK: {
       city: '방콕', cityEn: 'Bangkok', dep: '인천', flight: 508700, flightNote: '인천→수완나품 비엣젯 12:10→16:20 직항 최저(2027-01-19~22 3박4일, 트립닷컴 실조회 2026-12-16) · 경유 포함 최저는 417,200원',
       hotel: { name: '바이욕 스카이 호텔(Baiyoke Sky Hotel)', stars: '4', area: '빠뚜남·라차텍위', access: '공항철도 라차프라롭역 도보 5분', key: '수완나품공항 25km', perNight: 93743, priceNote: '트립닷컴 실조회(2026-12-16) 슈페리어 룸 3박 281,229원(세금·서비스 포함 · 객실 1개 기준)', rating: '9.0', count: '3,675', subs: '위치 9.1 · 청결 8.9 · 서비스 9.2 · 시설 8.8',
-        pos: ['공항철도 라차프라롭역 310m·빠뚜남 시장 290m — 수완나품에서 열차 한 번', '83·77층 전망대와 고층 조식 뷔페, 방콕 시내 조망 후기 다수'],
-        neg: ['1998년 준공으로 시설 8.8 — 방음·매트리스 노후 지적', '하수구 냄새·위생 지적 일부(청결 8.9)'] },
+        pos: ['공항철도 라차프라롭역 310m·빠뚜남 시장 290m — 수완나품에서 열차 한 번', '83·77층 전망대와 고층 조식 뷔페, 방콕 시내 조망 후기 다수', '서비스 9.2·위치 9.1 — 직원 응대와 짐 보관 만족 후기'],
+        neg: ['1998년 준공으로 시설 8.8 — 방음·매트리스 노후 지적', '하수구 냄새·위생 지적 일부(청결 8.9)', '프런트가 18층이라 엘리베이터 환승 필요 · 보증금 THB2,000'] },
       car: { perDay: 5924, label: 'BTS 1일 패스(래빗카드)', kind: 'person', note: '트립닷컴 실조회(2026-12-16) 5,924원/일 · 수완나품·돈므앙 공항 카운터 수령' }
     },
     SEL_KIX: {
       city: '오사카', cityEn: 'Osaka', dep: '인천', flight: 303100, flightNote: '인천→간사이 진에어 20:40→22:25 직항 최저(2027-01-19~21, 트립닷컴 실조회 2026-12-16 · 잔여 9석 미만)', airCodes: ['icn', 'kix'],
       hotel: { name: '소테츠 프레사 인 오사카-난바', stars: '3', area: '난바', access: '난바역 도보 3분', key: '간사이공항 라피트 직결', perNight: 93335, priceNote: '트립닷컴 실조회(2026-12-16) 더블룸(성인 2인) 2박 186,670원(세금·서비스 포함)', rating: '9.3', count: '1,990', subs: '위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9',
-        pos: ['난바역·라피트역 도보, 도톤보리 630m', '1층 편의점, 셀프 체크인에 한국어 응대'],
-        neg: ['객실 11~13㎡로 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적'] },
+        pos: ['난바역·라피트역 도보, 도톤보리 630m', '1층 편의점, 셀프 체크인에 한국어 응대', '욕실까지 물자국 없이 깔끔하다는 후기'],
+        neg: ['객실 11~13㎡로 좁아 캐리어 펼 자리가 부족', '에어컨·베개 냄새, 객실 먼지 지적', '지하철 출구에 에스컬레이터 없음'] },
       car: { perDay: 14089, label: '오사카 주유패스(1일권)', kind: 'person', note: '트립닷컴 실조회(2026-12-15) 최저 14,089원 · 지하철 무제한+명소 40곳' }
     },
     KWJ_CJU: {
       city: '제주', cityEn: 'Jeju', dep: '광주', flight: 62300, flightNote: '광주→제주 진에어 20:05 직항 최저(2027-01-19~21, 트립닷컴 실조회 2026-12-15)', airCodes: ['kwj', 'cju'],
       hotel: { name: '신라스테이 제주', stars: '4', area: '제주 연동', access: '제주공항 차 10분', key: '', perNight: 119460, priceNote: '트립닷컴 실조회(2026-12-15) 스탠다드 트윈룸 2박 238,919원(세금·서비스 포함)', rating: '9.0', count: '1,668', subs: '위치 9.2 · 청결 9.2 · 시설 8.8 · 서비스 9.0',
-        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수'],
-        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기'] },
+        pos: ['공항에서 차 10분, 신라면세점·번화가 도보권', '조식 만족도 높고 객실·침구가 깨끗하다는 후기 다수', '얼리 체크인·짐 보관 응대가 빨랐다는 후기'],
+        neg: ['주변 공사 소음, 시설 노후 지적', '프런트 응대가 불친절했다는 후기', '조식 마감이 09:30으로 이르고 침대가 작음'] },
       car: { perDay: 24725, label: '렌터카 경차(24시간)', kind: 'vehicle', note: '트립닷컴 실조회(2026-12-15) 제주공항 소형 최저 24,725원/일' }
     },
     KWJ_GMP: {
@@ -6360,8 +6519,8 @@ body.gg-modal-open { overflow: hidden; }
     TPE: {
       city: '타이베이', cityEn: 'Taipei', dep: '인천', flight: 395700, flightNote: '인천→타오위안 스쿠트 22:55 직항 최저(2027-01-12~15, 트립닷컴 실조회 2026-12-15)',
       hotel: { name: '펀 스테이 인 시먼(Fun Stay Inn Ximen)', stars: '3', area: '시먼딩', access: '시먼역 도보 5분', key: '타이베이역 1.7km', perNight: 70194, priceNote: '트립닷컴 실조회(2026-12-15) 1/12~15 3박 210,581원(세금 포함)', rating: '9.0', count: '742', subs: '위치 9.6 · 청결 8.8 · 서비스 9.0 · 시설 8.5',
-        pos: ['시먼역 380m·시먼딩 야시장 260m, 맛집·쇼핑이 전부 도보권', '직원이 친절하고 한국어로 응대해 준다는 후기 다수'],
-        neg: ['건물·객실 방음이 약하다는 지적', '침대 시트 청결·벌레 등 위생 지적 일부'] },
+        pos: ['시먼역 380m·시먼딩 야시장 260m, 맛집·쇼핑이 전부 도보권', '직원이 친절하고 한국어로 응대해 준다는 후기 다수', '깨끗하고 조용하며 최근 6개월 부정 리뷰가 없음'],
+        neg: ['건물·객실 방음이 약하다는 지적', '침대 시트 청결·벌레 등 위생 지적 일부', '창문 없는 13~16㎡ 좁은 객실이 기본'] },
       car: { perDay: 5000, label: 'MRT·버스(1일)', kind: 'person', note: '이지카드 기준 예상 · 링크는 타오위안 공항 MRT 편도 6,460원 상품' }
     }
   };

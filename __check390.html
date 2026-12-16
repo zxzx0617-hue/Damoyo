@@ -40,7 +40,8 @@ function report(doc, win) {
 function runCheck() {
   const doc = f.contentDocument, win = f.contentWindow;
   if (!doc || !doc.querySelector('.nav-tab')) { setTimeout(runCheck, 400); return; }
-  const tab = doc.querySelector('.nav-tab[data-tab="deals"]');
+  const wantTab = q.get('tab') || 'deals';
+  const tab = doc.querySelector('.nav-tab[data-tab="' + wantTab + '"]');
   if (tab) tab.click();
   const step = () => {
     if (sel) {

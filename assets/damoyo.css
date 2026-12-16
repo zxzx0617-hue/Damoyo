@@ -250,6 +250,11 @@
     }
   }
 
+  /* 맛집·스파 카드: 넓은 화면에서도 2열 — 리뷰 문장이 길게 읽히도록 */
+  @media (min-width: 820px) {
+    .cards-grid.food-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   /* Card */
   .card {
     background: var(--surface);

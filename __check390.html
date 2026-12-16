@@ -44,6 +44,7 @@ function runCheck() {
   const tab = doc.querySelector('.nav-tab[data-tab="' + wantTab + '"]');
   if (tab) tab.click();
   const step = () => {
+    if (openFold) { const d = doc.querySelector(openFold); if (d) d.open = true; }
     if (sel) {
       const el = doc.querySelector(sel);
       if (el) el.scrollIntoView({block: 'start'});

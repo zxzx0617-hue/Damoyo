@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 확인용</title>
+<style>
+  html,body{margin:0;background:#8b8b8b;font:12px/1.4 system-ui,sans-serif;color:#fff}
+  #bar{padding:6px 10px;background:#111}
+  #bar b{color:#4ade80}
+  #f1{width:390px;height:844px;border:0;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div id="bar">390px 미리보기 · <span id="out">측정 중…</span></div>
+<iframe id="f1" src="index.html"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const card = q.has('card') ? parseInt(q.get('card'), 10) : -1;
+const modal = q.get('mode') === 'modal';
+const sel = q.get('sel') || '';
+const f = document.getElementById('f1');
+const out = document.getElementById('out');
+if (q.get('src')) f.src = q.get('src') + (q.get('src').indexOf('?') < 0 ? ('?t=' + Date.now()) : '');
+
+function report(doc, win) {
+  const vw = win.innerWidth;
+  const docW = doc.documentElement.scrollWidth;
+  const over = [];
+  doc.querySelectorAll('body *').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > vw + 1 && getComputedStyle(el).position !== 'fixed') {
+      over.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0] + ' r=' + Math.round(r.right));
+    }
+  });
+  out.innerHTML = 'vw=' + vw + ' doc=' + docW + ' 넘침=' + over.length +
+    '<br>' + over.slice(0, 6).join(' | ');
+}
+
+function runCheck() {
+  const doc = f.contentDocument, win = f.contentWindow;
+  if (!doc || !doc.querySelector('.nav-tab')) { setTimeout(runCheck, 400); return; }
+  const tab = doc.querySelector('.nav-tab[data-tab="deals"]');
+  if (tab) tab.click();
+  const step = () => {
+    if (sel) {
+      const el = doc.querySelector(sel);
+      if (el) el.scrollIntoView({block: 'start'});
+    } else if (card >= 0) {
+      const cards = doc.querySelectorAll('.card[data-store="gonggu"]');
+      const el = cards[card];
+      if (el) el.scrollIntoView({block: 'center'});
+      if (modal && el && win.ggModalOpen) win.ggModalOpen(el);
+    } else {
+      const ev = doc.querySelector('.gg-event');
+      if (ev) ev.scrollIntoView({block: 'center'});
+    }
+    setTimeout(() => report(doc, win), 700);
+  };
+  setTimeout(step, 900);
+  setTimeout(() => report(f.contentDocument, f.contentWindow), 2600);
+}
+setTimeout(runCheck, 1200);
+</script>
+</body>
+</html>

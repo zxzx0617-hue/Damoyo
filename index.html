@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo3">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo4">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -165,6 +165,11 @@
         <a class="btn accent" id="bundle-link-car" href="https://kr.trip.com/carhire/?Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="렌터카·교통패스">🚗 렌터카</a>
       </div>
       <a class="btn esim-btn" id="bundle-link-esim" href="https://kr.trip.com/things-to-do/list?keyword=eSIM&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="트립닷컴 현지 eSIM 상품 보기" hidden>📶 현지 eSIM 보기</a>
+      <!-- 🎒 예매 후 여행용품 안내 — 누르면 핫딜·공구 탭으로 이동 -->
+      <div class="bundle-cta" id="bundle-gonggu-cta">
+        <p class="bc-q">✈️ 항공권·숙소 예매 후, 필요한 여행용품은 없으세요?</p>
+        <button class="btn accent bc-go" type="button" id="bundle-gonggu-go">🎒 공동구매 최저가 바로가기</button>
+      </div>
       <a class="alert-bar" id="price-alert" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">
         <span class="ab-icon" aria-hidden="true">🔔</span>
         <span class="ab-body">
@@ -4515,7 +4520,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-1.jpg" alt="도난방지 방수 슬링백·크로스백 실제 상품 사진(도매꾹 69686584)" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #1</span>
@@ -4535,7 +4540,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-2.jpg" alt="여행용 보스턴백 38L 실제 상품 사진(도매꾹 68385456)" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #2</span>
@@ -4555,7 +4560,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-3.jpg" alt="여행용 압축·정리 파우치 6종 세트 실제 상품 사진(도매꾹 43812516)" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #3</span>
@@ -4575,7 +4580,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-4.jpg" alt="RFID 차단 여권지갑 2개 세트 실제 상품 사진(도매꾹 64754738)" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #4</span>
@@ -4595,7 +4600,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-5.jpg" alt="메모리폼 넥필로우 실제 상품 사진(도매꾹 69069137)" loading="lazy" width="760" height="760">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag jp">여행템 공구 #5</span>
@@ -4615,7 +4620,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-6.jpg" alt="휴대용 칫솔케이스 5개 세트 실제 상품 사진(도매꾹 53705933)" loading="lazy" width="600" height="600">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag dom">합배송 추가템 #6</span>
@@ -4635,7 +4640,7 @@
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
           <img class="gg-photo" src="img/gonggu-7.jpg" alt="방수 세면파우치 실제 상품 사진(도매꾹 59597871)" loading="lazy" width="638" height="638">
-          <span class="gg-photo-note">실제 도매 상품 이미지</span>
+          <span class="gg-photo-note">실제 상품 이미지</span>
         </div>
         <div class="card-top">
           <span class="tag dom">합배송 추가템 #7</span>
@@ -4677,7 +4682,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216combo3"></script>
+<script src="assets/damoyo-data.js?v=20261216combo4"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -6023,6 +6028,31 @@
       });
     }
   }
+
+  /* 🎒 예매 버튼 아래 공구 안내 — 누르면 핫딜·공구 탭으로 이동(외부 링크 아님). */
+  const bundleCta = document.getElementById('bundle-gonggu-cta');
+  const bundleCtaGo = document.getElementById('bundle-gonggu-go');
+  if (bundleCtaGo) {
+    bundleCtaGo.addEventListener('click', () => {
+      const dealsTab = document.querySelector('.nav-tab[data-tab="deals"]');
+      if (dealsTab) dealsTab.click();
+      setTimeout(() => {
+        const first = document.querySelector('#tab-deals [data-store="gonggu"]');
+        if (first) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, 120);
+    });
+  }
+  /* 항공권·호텔 예매는 새 창에서 열리므로, 다모여 탭에는 공구 안내를 띄워 준다. */
+  [bundleAir, bundleHotel].forEach(a => {
+    if (!a) return;
+    a.addEventListener('click', () => {
+      if (!bundleCta) return;
+      bundleCta.classList.add('flash');
+      bundleCta.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(() => bundleCta.classList.remove('flash'), 2600);
+      if (window.DAMOYO_TOAST) window.DAMOYO_TOAST('예매 창이 열렸어요 · 여행용품도 챙겨보세요');
+    });
+  });
 
   if (bundleBox) {
     if (bundlePeopleRow) {

@@ -5504,8 +5504,9 @@
       // 영수증의 교통 항목이 렌터카일 때만 렌터카 목록으로, 나머지는 그 도시 교통패스 검색으로 보냅니다.
       const isTransfer = o.carKind === 'transfer';
       const isCar = !isTransfer && (o.carLabel ? /렌터카/.test(o.carLabel) : BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0);
+      const aff = 'Allianceid=' + window.DAMOYO_AFF.allianceId + '&SID=' + window.DAMOYO_AFF.sid + '&locale=ko-KR&curr=KRW';
       bundleCar.href = isTransfer
-        ? window.DAMOYO_TRIP.tours({ code: o.code, city: (o.city || '') + ' 공항 픽업', cityEn: o.cityEn })
+        ? ('https://kr.trip.com/things-to-do/list?keyword=' + encodeURIComponent((o.city || o.cityEn || '') + ' 공항 픽업') + '&' + aff)
         : (isCar
           ? window.DAMOYO_TRIP.carhire({ code: o.code, outD: o.outD, inD: o.inD })
           : window.DAMOYO_TRIP.tours({ code: o.code, city: o.city, cityEn: o.cityEn }));
@@ -5741,7 +5742,7 @@
       bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${hotelShown.name}</b><span>${hotelShown.subs}</span><span>좋은 점·아쉬운 점 요약은 아직 정리하지 않았어요. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
     }
 
-    bundleApplyLinks({ code: code, hotelName: opt.hotelName, hotelId: opt.hotelId, carLabel: opt.carLabel, carKind: opt.carKind, airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
+    bundleApplyLinks({ code: code, hotelName: opt.hotelName, hotelId: opt.hotelId, carLabel: opt.carLabel, carKind: opt.carKind, airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, hotelPax: opt.hotelPax, arrCode: arrCode });
     renderBundleGonggu(code);
     renderPack(code, outD, inD, c.perPerson);
     trRenderCompare(code, { outD: outD, inD: inD });

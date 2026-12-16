@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216ux1">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216ux2">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -4912,7 +4912,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216ux1"></script>
+<script src="assets/damoyo-data.js?v=20261216ux2"></script>
 <script>
   // Top 4 Tabs — 탭 전환을 history에 남겨, 뒤로가기로 사이트 밖까지 나가지 않게 한다(2026-12-16)
   const tabs = document.querySelectorAll('.nav-tab');
@@ -4952,13 +4952,16 @@
     });
   });
 
-  // 이 문서의 첫 기록에 지금 탭을 붙여 둔다 — 첫 탭에서 팝업도 없을 때만 뒤로가기가 사이트 밖으로 나간다.
+  // 이 문서의 첫 기록은 첫 탭(항공·숙소)으로 둔다 — 뒤로가기가 사이트 밖으로 나가는 건 첫 탭에서 팝업도 없을 때뿐이다.
   (function initTabHistory() {
-    const savedTab = sessionStorage.getItem('active_tab');
-    if (savedTab && sections[savedTab]) activateTab(savedTab);
     try {
-      history.replaceState({ damoyo: true, damoyoTab: activeTabKey, damoyoModal: false }, '', location.href);
+      history.replaceState({ damoyo: true, damoyoTab: FIRST_TAB, damoyoModal: false }, '', location.href);
     } catch (e) { /* 미니앱 등 */ }
+    const savedTab = sessionStorage.getItem('active_tab');
+    if (savedTab && savedTab !== FIRST_TAB && sections[savedTab]) {
+      activateTab(savedTab);        // 새로고침해도 보던 탭은 그대로, 뒤로가기 한 번이면 첫 탭으로
+      pushTabHistory(savedTab);
+    }
   })();
 
   // 뒤로가기: 열린 팝업이 있으면 팝업만 닫고, 다른 탭을 보고 있으면 첫 탭(항공·숙소)으로 돌아온다.
@@ -4974,17 +4977,13 @@
   });
 
   // 바깥(미니앱 맛집 카드 등)에서 #food 로 들어오면 맛집 탭을 바로 연다.
-  function openTabFromHash(opts) {
+  function openTabFromHash() {
     const key = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
     const alias = { food: 'food', restaurant: 'food', restaurants: 'food', fx: 'fx', deals: 'deals', travel: 'travel' };
     const target = alias[key];
     if (!target || !sections[target]) return;
     const btn = document.querySelector(`.nav-tab[data-tab="${target}"]`);
-    if (btn) {
-      tabFromHistory = !!(opts && opts.silent);
-      btn.click();
-      tabFromHistory = false;
-    }
+    if (btn) btn.click();
     if (target === 'food') {
       setTimeout(() => {
         const sec = document.getElementById('tab-food');
@@ -4992,7 +4991,7 @@
       }, 80);
     }
   }
-  openTabFromHash({ silent: true });
+  openTabFromHash();
   window.addEventListener('hashchange', function () { openTabFromHash(); });
 
   // FX Calculator: 원화 기준 양방향 (원화 입력 → 받을 외화 / 외화 입력 → 필요한 원화)

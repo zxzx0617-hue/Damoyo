@@ -6207,14 +6207,16 @@
     });
   }
 
-  document.querySelectorAll('.card[data-store="gonggu"]').forEach(card => {
-    const img = card.querySelector('.gg-photo');
-    const titleEl = card.querySelector('.card-title');
-    [img, titleEl].forEach(el => {
-      if (!el) return;
-      el.addEventListener('click', () => ggModalOpen(card));
-    });
+  /* 카드가 다시 그려져도(필터·탭 전환) 항상 잡히도록 문서 단위 위임으로 처리합니다. */
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('a')) return;                       // 신청 링크·외부 링크는 그대로
+    const card = t.closest('.card[data-store="gonggu"]');
+    if (!card) return;
+    if (t.closest('.gg-photo') || t.closest('.card-title')) ggModalOpen(card);
   });
+  document.documentElement.setAttribute('data-gg-modal', 'ready');
   if (ggModal) {
     ggModal.querySelectorAll('[data-gg-close]').forEach(el => el.addEventListener('click', ggModalClose));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') ggModalClose(); });

@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo2">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo3">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -4677,7 +4677,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216combo2"></script>
+<script src="assets/damoyo-data.js?v=20261216combo3"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -5583,8 +5583,14 @@
   function trRenderCompare(code, c) {
     if (!trPair) return;
     const sides = c ? trSides(code, c) : null;
-    if (!sides) { trPair.innerHTML = ''; trPair.hidden = true; return; }
+    if (!sides) {
+      /* 이 노선은 3종 실검증 데이터가 없어 비교 카드·숙소/차량/맛집 줄을 숨기고 인원만 남긴다. */
+      trPair.innerHTML = ''; trPair.hidden = true;
+      if (trBar) trBar.classList.add('tr-nodata');
+      return;
+    }
     trPair.hidden = false;
+    if (trBar) trBar.classList.remove('tr-nodata');
     trPair.innerHTML = sides.map(s => {
       const on = trIsOn(s.key);
       const name = s.key === 'normal' ? '👨‍👩 일반여행' : '👴 효도여행';

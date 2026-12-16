@@ -1266,3 +1266,5 @@
   .tr-clabel { width: 40px; font-size: 10px; }
   .tr-opts .btn { font-size: 10px; }
 }
+.tr-nodata .tr-crow:not(:first-child) { display: none; }
+.tr-nodata .tr-note { display: none; }

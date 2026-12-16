@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261216rev2">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261216combo">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -28,7 +28,7 @@
   <div class="gonggu-hero">
     <div class="gh-left">
       <b>🔥 여행 필수품 공구 7종</b>
-      <span>슬링백 · 보스턴백 · 압축파우치 · RFID 여권지갑 · 넥필로우 · 2개↑ 합배송 배송비 0원</span>
+      <span>슬링백 · 보스턴백 · 압축파우치 · 여권지갑 · 넥필로우 · 2개↑ 합배송 배송비 0원</span>
     </div>
     <div class="gh-actions">
       <button class="btn" type="button" id="gonggu-hero-go">공구 보기</button>
@@ -118,16 +118,52 @@
         <span>🧾 올인원 3종 영수증</span>
         <span style="font-size:11px;color:var(--teal);font-weight:700;">항공+호텔+차 · 예상 합계</span>
       </div>
-      <div class="people-row">
-        <span class="people-label">👥 인원</span>
-        <div class="people-opts" id="bundle-people" role="group" aria-label="여행 인원 선택">
-          <button class="btn on" type="button" data-people="1" aria-pressed="true">1명</button>
-          <button class="btn" type="button" data-people="2" aria-pressed="false">2명</button>
-          <button class="btn" type="button" data-people="3" aria-pressed="false">3명</button>
-          <button class="btn" type="button" data-people="4" aria-pressed="false">4명</button>
-          <button class="btn" type="button" data-people="5" aria-pressed="false">5명</button>
-          <button class="btn" type="button" data-people="6" aria-pressed="false">6명</button>
+      <!-- 🧭 일반 vs 효도 좌우 비교 + 자유 조합 (2026-12-16) -->
+      <div class="tr-bar" id="tr-bar">
+        <div class="tr-presets" role="group" aria-label="여행 프리셋">
+          <button class="tr-preset on" type="button" data-preset="normal" aria-pressed="true">
+            <b>👨‍👩 일반여행</b><span>2인 기본</span>
+          </button>
+          <button class="tr-preset" type="button" data-preset="parents" aria-pressed="false">
+            <b>👴 효도여행</b><span>3인 기본</span>
+          </button>
         </div>
+        <div class="tr-pair" id="tr-pair"></div>
+        <div class="tr-combo">
+          <div class="tr-crow">
+            <span class="tr-clabel">👥 인원</span>
+            <div class="people-opts" id="bundle-people" role="group" aria-label="여행 인원 선택">
+              <button class="btn on" type="button" data-people="1" aria-pressed="true">1명</button>
+              <button class="btn" type="button" data-people="2" aria-pressed="false">2명</button>
+              <button class="btn" type="button" data-people="3" aria-pressed="false">3명</button>
+              <button class="btn" type="button" data-people="4" aria-pressed="false">4명</button>
+              <button class="btn" type="button" data-people="5" aria-pressed="false">5명</button>
+              <button class="btn" type="button" data-people="6" aria-pressed="false">6명</button>
+            </div>
+          </div>
+          <div class="tr-crow">
+            <span class="tr-clabel">🏨 숙소</span>
+            <div class="tr-opts" data-opt="hotel" role="group" aria-label="숙소 스타일">
+              <button class="btn on" type="button" data-v="mood" aria-pressed="true">✨ 감성 숙소</button>
+              <button class="btn" type="button" data-v="family" aria-pressed="false">🏠 방 2개+</button>
+            </div>
+          </div>
+          <div class="tr-crow">
+            <span class="tr-clabel">🚗 차량</span>
+            <div class="tr-opts" data-opt="car" role="group" aria-label="차량 선택">
+              <button class="btn on" type="button" data-v="standard" aria-pressed="true" id="tr-car-std">🚗 승용</button>
+              <button class="btn" type="button" data-v="big" aria-pressed="false" id="tr-car-big">🚙 SUV·승합</button>
+            </div>
+          </div>
+          <div class="tr-crow">
+            <span class="tr-clabel">🍜 맛집</span>
+            <div class="tr-opts" data-opt="food" role="group" aria-label="맛집 취향">
+              <button class="btn on" type="button" data-v="hot" aria-pressed="true">🔥 일반 핫플</button>
+              <button class="btn" type="button" data-v="parents" aria-pressed="false">🍲 부모님 집</button>
+            </div>
+          </div>
+        </div>
+        <p class="tr-note" id="tr-note">프리셋을 누른 뒤 한 줄만 바꿔 섞어도 됩니다 — 효도로 바꾸고 차량만 승용으로 돌려도 바로 다시 계산해요.</p>
       </div>
       <div id="bundle-receipt" class="vibe-box receipt" style="font-family:'JetBrains Mono','Pretendard',sans-serif;"></div>
       <button class="btn share-btn" type="button" id="bundle-share">💬 카톡으로 견적 공유하기</button>
@@ -162,7 +198,7 @@
 
         <div class="pack-block">
           <div class="pb-head">
-            <span class="pb-title">🍜 이 도시 대표 맛집</span>
+            <span class="pb-title" id="pack-food-title">🍜 이 도시 대표 맛집</span>
             <button class="pb-link" type="button" id="pack-food-go">맛집 탭에서 전체 보기 →</button>
           </div>
           <ul class="pack-food" id="pack-food"></ul>
@@ -184,21 +220,21 @@
           <!-- 공구 신청 링크는 파일에 그대로 적어 둡니다(미니앱은 파일에 적힌 링크만 열립니다). 도시에 맞는 세트 하나만 보입니다. -->
           <div class="pk-gg-set" data-gg-set="jp" hidden>
             <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 인파 많은 도심에서 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">💬 신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 여권·카드 스키밍 차단</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">💬 신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여권지갑 2개 세트</b><small>12,900원 · 여권·카드·현금 한곳에</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여권지갑 2개 세트">💬 신청</a></div>
             <div class="pk-gg"><span class="pk-gg-txt"><b>메모리폼 넥필로우</b><small>9,900원 · 장거리 비행 목 받침</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="메모리폼 넥필로우">💬 신청</a></div>
           </div>
           <div class="pk-gg-set" data-gg-set="cn" hidden>
             <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 와이탄·야시장 인파 대비</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">💬 신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 소매치기·스키밍 차단</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">💬 신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여권지갑 2개 세트</b><small>12,900원 · 여권·카드·현금 한곳에</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여권지갑 2개 세트">💬 신청</a></div>
             <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 짐 부피 50%↓</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">💬 신청</a></div>
           </div>
           <div class="pk-gg-set" data-gg-set="tw" hidden>
             <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 보스턴백 38L</b><small>14,900원 · 2박3일 기내용</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 보스턴백 38L">💬 신청</a></div>
             <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 캐리어 짐 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">💬 신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 시먼·야시장 인파 대비</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">💬 신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여권지갑 2개 세트</b><small>12,900원 · 여권·카드·현금 한곳에</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여권지갑 2개 세트">💬 신청</a></div>
           </div>
           <div class="pk-gg-set" data-gg-set="sea" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>방수 세면파우치</b><small>4,900원 · 젖은 옷·수영복 분리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="방수 세면파우치">💬 신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>방수 세면파우치 2개 묶음</b><small>8,900원 · 젖은 옷·수영복 분리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="방수 세면파우치 2개 묶음">💬 신청</a></div>
             <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 해변·야시장 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">💬 신청</a></div>
             <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 물놀이 후 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">💬 신청</a></div>
           </div>
@@ -4533,7 +4569,7 @@
           <span class="tag jp">여행템 공구 #3</span>
           <div class="price-box">
             <div class="price-main">11,900원</div>
-            <div class="price-sub">시중 15,900원</div>
+            <div class="price-sub">시중 13,300원</div>
           </div>
         </div>
         <h2 class="card-title">🧺 여행용 압축·정리 파우치 6종 세트</h2>
@@ -4546,7 +4582,7 @@
 
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
-          <img class="gg-photo" src="img/gonggu-4.jpg" alt="RFID 차단 여권지갑 2개 세트 예시 사진" loading="lazy" width="960" height="720">
+          <img class="gg-photo" src="img/gonggu-4.jpg" alt="여권지갑 2개 세트 예시 사진" loading="lazy" width="960" height="720">
           <span class="gg-photo-note">예시 이미지 · 실물 입고 시 교체</span>
         </div>
         <div class="card-top">
@@ -4556,10 +4592,10 @@
             <div class="price-sub">1개 6,900원</div>
           </div>
         </div>
-        <h2 class="card-title">🛂 RFID 차단 여권지갑 2개 세트</h2>
-        <div class="card-meta">여권·카드·현금을 한 곳에, RFID 스키밍 차단 소재. 2개 세트라 부부·가족 여행에 하나씩 나눠 씁니다. 1개만 필요하면 6,900원. <b>무료배송</b>.</div>
+        <h2 class="card-title">🛂 여권지갑 2개 세트</h2>
+        <div class="card-meta">여권·카드·현금을 한 곳에 모으는 지퍼형 지갑. 2개 세트라 부부·가족 여행에 하나씩 나눠 씁니다. 1개만 필요하면 6,900원. RFID 차단 모델을 원하시면 도매가 3,700원(도매꾹 64754738) 상품으로 따로 안내드려요. <b>무료배송</b>.</div>
         <div class="btn-row">
-          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="RFID 차단 여권지갑 2개 세트">💬 오픈채팅으로 신청하기</a>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="여권지갑 2개 세트">💬 오픈채팅으로 신청하기</a>
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
@@ -4573,7 +4609,7 @@
           <span class="tag jp">여행템 공구 #5</span>
           <div class="price-box">
             <div class="price-main">9,900원</div>
-            <div class="price-sub">시중 12,800원</div>
+            <div class="price-sub">시중 14,000원</div>
           </div>
         </div>
         <h2 class="card-title">🛏️ 메모리폼 넥필로우</h2>
@@ -4606,20 +4642,20 @@
 
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
-          <img class="gg-photo" src="img/gonggu-7.jpg" alt="방수 세면파우치 예시 사진" loading="lazy" width="960" height="720">
+          <img class="gg-photo" src="img/gonggu-7.jpg" alt="방수 세면파우치 2개 묶음 예시 사진" loading="lazy" width="960" height="720">
           <span class="gg-photo-note">예시 이미지 · 실물 입고 시 교체</span>
         </div>
         <div class="card-top">
           <span class="tag dom">합배송 추가템 #7</span>
           <div class="price-box">
-            <div class="price-main">4,900원</div>
+            <div class="price-main">8,900원</div>
             <div class="price-sub">2개↑ 배송비 0원</div>
           </div>
         </div>
-        <h2 class="card-title">🧴 방수 세면파우치</h2>
-        <div class="card-meta">물기 있는 세면도구를 그대로 담는 방수 파우치. 안쪽 메쉬 포켓에 소분 용기를 고정하고 걸이 고리로 욕실에 걸어 씁니다. <b>2개 이상 또는 주력템과 합배송 시 배송비 0원</b>.</div>
+        <h2 class="card-title">🧴 방수 세면파우치 2개 묶음</h2>
+        <div class="card-meta">물기 있는 세면도구를 그대로 담는 방수 파우치 <b>2개 묶음</b>. 안쪽 메쉬 포켓에 소분 용기를 고정하고 걸이 고리로 욕실에 걸어 씁니다. 1개 4,900원은 시중 최저(4,500원)보다 비싸서 2개 8,900원 <b>무료배송</b>으로만 받습니다.</div>
         <div class="btn-row">
-          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="방수 세면파우치">💬 오픈채팅으로 신청하기</a>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="방수 세면파우치 2개 묶음">💬 오픈채팅으로 신청하기</a>
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
@@ -4649,7 +4685,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="assets/damoyo-data.js?v=20261216rev2"></script>
+<script src="assets/damoyo-data.js?v=20261216combo"></script>
 <script>
   // Top 4 Tabs
   const tabs = document.querySelectorAll('.nav-tab');
@@ -5458,25 +5494,187 @@
      묶음 데이터가 없는 노선(방콕 등)에서도 이 링크들은 사용자가 고른 그대로 열립니다. */
   function bundleApplyLinks(o) {
     const people = Math.max(1, Math.round(Number(o.people) || 1));
-    const rooms = Math.max(1, Math.ceil(people / 2));
+    const rooms = Math.max(1, Math.ceil(people / (Number(o.hotelPax) || 2)));
     if (bundleAir) bundleAir.href = window.DAMOYO_TRIP.flights({ airCodes: o.airCodes, outD: o.outD, inD: o.inD, people: people });
     if (bundleHotel) bundleHotel.href = window.DAMOYO_TRIP.hotels({
-      code: o.code, hotelName: o.hotelName, city: o.city, cityEn: o.cityEn,
+      code: o.code, hotelName: o.hotelName, hotelId: o.hotelId || '', city: o.city, cityEn: o.cityEn,
       outD: o.outD, inD: o.inD, people: people, rooms: rooms
     });
     if (bundleCar) {
       // 영수증의 교통 항목이 렌터카일 때만 렌터카 목록으로, 나머지는 그 도시 교통패스 검색으로 보냅니다.
-      const isCar = o.carLabel ? /렌터카/.test(o.carLabel) : BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0;
-      bundleCar.href = isCar
-        ? window.DAMOYO_TRIP.carhire({ code: o.code, outD: o.outD, inD: o.inD })
-        : window.DAMOYO_TRIP.tours({ code: o.code, city: o.city, cityEn: o.cityEn });
-      bundleCar.textContent = isCar ? '🚗 렌터카' : '🎫 교통패스';
-      bundleCar.title = isCar ? '렌터카 최저가 보기' : '교통패스·투어 보기';
+      const isTransfer = o.carKind === 'transfer';
+      const isCar = !isTransfer && (o.carLabel ? /렌터카/.test(o.carLabel) : BUNDLE_CAR_ARR.indexOf(o.arrCode) >= 0);
+      bundleCar.href = isTransfer
+        ? window.DAMOYO_TRIP.tours({ code: o.code, city: (o.city || '') + ' 공항 픽업', cityEn: o.cityEn })
+        : (isCar
+          ? window.DAMOYO_TRIP.carhire({ code: o.code, outD: o.outD, inD: o.inD })
+          : window.DAMOYO_TRIP.tours({ code: o.code, city: o.city, cityEn: o.cityEn }));
+      bundleCar.textContent = isTransfer ? '🚕 공항 픽업' : (isCar ? '🚗 렌터카' : '🎫 교통패스');
+      bundleCar.title = isTransfer ? '공항 픽업·샌딩 상품 보기' : (isCar ? '렌터카 최저가 보기' : '교통패스·투어 보기');
     }
   }
 
+  /* 🧭 일반 vs 효도 좌우 비교 + 자유 조합 — 2026-12-16
+     왼쪽 카드 = 일반여행(2인·감성 숙소·승용·핫플), 오른쪽 = 효도여행(3인·방 2개+·SUV/공항 픽업·부모님 집).
+     아래 4줄에서 하나씩 바꾸면 그 조합 그대로 영수증이 다시 계산됩니다(프리셋과 섞어도 됨). */
+  const TR_PRESETS = {
+    normal: { people: 2, hotel: 'mood', car: 'standard', food: 'hot' },
+    parents: { people: 3, hotel: 'family', car: 'big', food: 'parents' }
+  };
+  let trCombo = Object.assign({}, TR_PRESETS.normal);
+  let trLast = null;   // 마지막으로 그린 노선·날짜(조합만 바꿀 때 다시 그림)
+  const trFamily = window.DAMOYO_FAMILY || {};
+  const trCarBig = window.DAMOYO_CAR_BIG || {};
+  const trBar = document.getElementById('tr-bar');
+  const trPair = document.getElementById('tr-pair');
+  const trNote = document.getElementById('tr-note');
+
+  function trWon(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  /* 웹은 공용 계산(DAMOYO_PEOPLE_COST), 미니앱은 파일 안 bundleCost를 같은 식으로 씁니다. */
+  function trPeopleCost(o, n) {
+    if (typeof window.DAMOYO_PEOPLE_COST === 'function') return window.DAMOYO_PEOPLE_COST(o, n);
+    if (typeof bundleCost === 'function') return bundleCost(o, n);
+    return { total: 0, perPerson: 0, nights: 1, days: 2, hotelPax: 2, transferCars: 0 };
+  }
+
+  /* 고른 노선·날짜 + 지금 조합으로 영수증 계산 입력을 만든다. */
+  function trBuildOpt(code, c) {
+    const d = BUNDLE[code];
+    if (!d) return null;
+    const fam = trFamily[code] || null;
+    const big = trCarBig[code] || null;
+    const useFam = trCombo.hotel === 'family' && fam;
+    const useBig = trCombo.car === 'big' && big;
+    const h = useFam ? fam : d.hotel;
+    const car = useBig ? big : d.car;
+    return {
+      code: code, dep: c.dep, city: c.city, outD: c.outD, inD: c.inD,
+      flight: d.flight, flightNote: d.flightNote,
+      flightSource: (c.sel && c.sel.depLabel && c.sel.depLabel !== d.dep) ? d.dep : '',
+      hotelPerNight: h.perNight, hotelNote: h.priceNote, hotelName: h.name,
+      hotelStars: h.stars, hotelRating: h.rating, hotelArea: h.area,
+      hotelAccess: h.access, hotelKey: h.key,
+      hotelPax: useFam ? 4 : 2, hotelId: (useFam && fam.id) ? fam.id : '',
+      carPerDay: car.perDay, carLabel: car.label, carNote: car.note, carKind: car.kind,
+      people: trCombo.people,
+      familyOn: !!useFam, bigOn: !!useBig
+    };
+  }
+
+  /* 두 프리셋의 총액·1인당을 같은 계산식으로 구해 좌우 카드에 쓴다. */
+  function trSides(code, c) {
+    const d = BUNDLE[code];
+    if (!d) return null;
+    return ['normal', 'parents'].map(k => {
+      const v = TR_PRESETS[k];
+      const fam = trFamily[code] || null;
+      const big = trCarBig[code] || null;
+      const h = (v.hotel === 'family' && fam) ? fam : d.hotel;
+      const car = (v.car === 'big' && big) ? big : d.car;
+      const opt = {
+        flight: d.flight, hotelPerNight: h.perNight, carPerDay: car.perDay,
+        carKind: car.kind, carLabel: car.label,
+        outD: c.outD, inD: c.inD, hotelPax: (v.hotel === 'family' && fam) ? 4 : 2
+      };
+      const t = trPeopleCost(opt, v.people);
+      return { key: k, v: v, t: t, hotel: h, car: car };
+    });
+  }
+
+  function trIsOn(key) {
+    const v = TR_PRESETS[key];
+    return trCombo.people === v.people && trCombo.hotel === v.hotel &&
+      trCombo.car === v.car && trCombo.food === v.food;
+  }
+
+  function trRenderCompare(code, c) {
+    if (!trPair) return;
+    const sides = c ? trSides(code, c) : null;
+    if (!sides) { trPair.innerHTML = ''; trPair.hidden = true; return; }
+    trPair.hidden = false;
+    trPair.innerHTML = sides.map(s => {
+      const on = trIsOn(s.key);
+      const name = s.key === 'normal' ? '👨‍👩 일반여행' : '👴 효도여행';
+      const optTxt = s.key === 'normal'
+        ? '감성 숙소 · 승용 · 일반 맛집'
+        : ('방 2개+ · ' + (s.car.kind === 'transfer' ? '공항 픽업' : 'SUV·승합') + ' · 부모님 집');
+      return '<button class="tr-card' + (on ? ' on' : '') + '" type="button" data-side="' + s.key +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="tr-card-h"><b>' + name + '</b><i>' + s.v.people + '인</i></span>' +
+        '<span class="tr-card-opt">' + optTxt + '</span>' +
+        '<span class="tr-card-total">' + trWon(s.t.total) + '</span>' +
+        '<span class="tr-card-sub">1인 ' + trWon(s.t.perPerson) + ' · ' + s.t.nights + '박' + s.t.days + '일</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  /* 차량 두 번째 버튼 이름은 도시에 따라 바뀐다(렌터카 지역=SUV·승합 / 대중교통 지역=공항 픽업). */
+  function trSyncLabels(code) {
+    const big = code ? trCarBig[code] : null;
+    const fam = code ? trFamily[code] : null;
+    const stdBtn = document.getElementById('tr-car-std');
+    const bigBtn = document.getElementById('tr-car-big');
+    if (bigBtn) {
+      bigBtn.textContent = (big && big.kind === 'transfer') ? '🚕 프라이빗 픽업' : '🚙 SUV·승합';
+      bigBtn.hidden = !big;
+      const grp = bigBtn.closest('.tr-opts');
+      if (grp) grp.style.gridTemplateColumns = big ? '' : '1fr';
+    }
+    if (stdBtn) stdBtn.textContent = (big && big.kind === 'transfer') ? '🚌 대중교통 패스' : '🚗 승용';
+    const famBtn = trBar ? trBar.querySelector('.tr-opts[data-opt="hotel"] [data-v="family"]') : null;
+    if (famBtn) {
+      famBtn.hidden = !fam;
+      const hgrp = famBtn.closest('.tr-opts');
+      if (hgrp) hgrp.style.gridTemplateColumns = fam ? '' : '1fr';
+    }
+    if (trBar) {
+      trBar.querySelectorAll('.tr-preset').forEach(b => {
+        const on = trIsOn(b.dataset.preset);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      trBar.querySelectorAll('.tr-opts').forEach(g => {
+        const key = g.dataset.opt;
+        g.querySelectorAll('[data-v]').forEach(b => {
+          const on = trCombo[key] === b.dataset.v;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    }
+    if (trNote) {
+      trNote.textContent = trCombo.hotel === 'family'
+        ? '방 2개+ 숙소는 트립닷컴 2베드룸 실조회값(성인 4인 1실)이라 3~4인 가족에 맞습니다. 지도는 감성 숙소 기준이에요.'
+        : '프리셋을 누른 뒤 한 줄만 바꿔 섞어도 됩니다 — 효도로 바꾸고 차량만 승용으로 돌려도 바로 다시 계산해요.';
+    }
+  }
+
+  function trRerender() {
+    if (!trLast) return;
+    renderBundle(trLast.code, trLast.outD, trLast.inD, trCombo.people, trLast.sel);
+  }
+
+  if (trBar) {
+    trBar.addEventListener('click', e => {
+      const t = e.target;
+      const preset = t.closest ? t.closest('[data-preset]') : null;
+      const side = t.closest ? t.closest('[data-side]') : null;
+      const optBtn = t.closest ? t.closest('.tr-opts [data-v]') : null;
+      if (preset) { trCombo = Object.assign({}, TR_PRESETS[preset.dataset.preset]); trRerender(); return; }
+      if (side) { trCombo = Object.assign({}, TR_PRESETS[side.dataset.side]); trRerender(); return; }
+      if (optBtn) {
+        const group = optBtn.closest('.tr-opts').dataset.opt;
+        trCombo[group] = optBtn.dataset.v;
+        trRerender();
+      }
+    });
+  }
+
   function renderBundle(code, outD, inD, people, sel) {
-    if (people !== undefined) bundleSetPeople(people);
+    /* 인원 버튼과 조합 상태를 한 곳에서 맞춘다(조합 줄에서 바꾼 인원이 그대로 영수증에 쓰임). */
+    if (people !== undefined) { bundleSetPeople(people); trCombo = Object.assign({}, trCombo, { people: bundlePeople }); }
+    else { bundlePeople = trCombo.people; bundleSetPeople(bundlePeople); }
+    trLast = { code: code, outD: outD, inD: inD, sel: sel || null };
     const d = BUNDLE[code];
     const depLabel = (sel && sel.depLabel) || (d && d.dep) || '';
     const cityLabel = (sel && sel.arrLabel) || (d && d.city) || '';
@@ -5502,23 +5700,19 @@
       bundleApplyLinks({ code: code, hotelName: '', carLabel: '', airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: bundlePeople, arrCode: arrCode });
       renderBundleGonggu(arrCode);
       renderPack(arrCode, outD, inD, 0);
+      trRenderCompare(code, null);
+      trSyncLabels(code);
       if (window.DAMOYO_MAP) { try { window.DAMOYO_MAP.render(arrCode, { routeLabel: depLabel + ' ↔ ' + cityLabel }); } catch (e) {} }
       return;
     }
     if (priceAlert) priceAlert.classList.remove('hidden');
     if (bundleShareBtn) bundleShareBtn.classList.remove('hidden');
 
-    const opt = {
-      code: code, dep: depLabel, city: cityLabel, outD: outD, inD: inD,
-      flight: d.flight, flightNote: d.flightNote,
-      // 고른 출발 공항이 묶음 기준 출발지와 다르면 그 사실을 항공권 줄에 그대로 적는다.
-      flightSource: (sel && sel.depLabel && sel.depLabel !== d.dep) ? d.dep : '',
-      hotelPerNight: d.hotel.perNight, hotelNote: d.hotel.priceNote, hotelName: d.hotel.name,
-      hotelStars: d.hotel.stars, hotelRating: d.hotel.rating, hotelArea: d.hotel.area,
-      hotelAccess: d.hotel.access, hotelKey: d.hotel.key,
-      carPerDay: d.car.perDay, carLabel: d.car.label, carNote: d.car.note, carKind: d.car.kind,
-      people: bundlePeople
-    };
+    // 지금 고른 조합(숙소 스타일·차량·인원)으로 계산 입력을 만든다. 조합을 바꾸면 이 함수가 다시 불립니다.
+    const opt = trBuildOpt(code, { dep: depLabel, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, sel: sel });
+    opt.people = bundlePeople;
+    // 고른 숙소(감성/방 2개+)의 리뷰 카드를 그린다.
+    const hotelShown = opt.familyOn ? (trFamily[code] || d.hotel) : d.hotel;
     const c = window.DAMOYO_RECEIPT.render(bundleReceipt, opt);
     bundleLast = opt;
     bundleLastKey = { code: code, outD: outD, inD: inD, sel: sel || null };
@@ -5530,26 +5724,28 @@
       priceAlert.dataset.alertText = `다모여 가격알림 신청: ${depLabel}→${cityLabel} ${outD}~${inD} (현재 항공 최저가 ${bundleWon(d.flight)})`;
     }
 
-    if (d.hotel.pos.length || d.hotel.neg.length) {
+    if (hotelShown.pos && (hotelShown.pos.length || hotelShown.neg.length)) {
       bundleHotelCard.classList.remove('hidden');
-      bundleHotelSummary.textContent = `🏨 ${d.hotel.name} — 실제 투숙객 리뷰 보기`;
+      bundleHotelSummary.textContent = `🏨 ${hotelShown.name} — 실제 투숙객 리뷰 보기`;
       bundleHotelBody.innerHTML =
-        `<div class="hotel-head"><b>${d.hotel.name}</b>` +
-        (d.hotel.rating ? `<span class="hotel-score">${d.hotel.rating}/10</span><span>투숙객 리뷰 ${d.hotel.count}개</span>` : '') +
-        `<span>${d.hotel.subs}</span></div>` +
+        `<div class="hotel-head"><b>${hotelShown.name}</b>` +
+        (hotelShown.rating ? `<span class="hotel-score">${hotelShown.rating}/10</span><span>투숙객 리뷰 ${hotelShown.count}개</span>` : '') +
+        `<span>${hotelShown.subs}</span></div>` +
         `<div class="hotel-rev-grid">` +
-        `<div class="h-good"><h5>👍 좋은 점</h5><ul>${d.hotel.pos.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
-        `<div class="h-bad"><h5>👎 아쉬운 점</h5><ul>${d.hotel.neg.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+        `<div class="h-good"><h5>👍 좋은 점</h5><ul>${hotelShown.pos.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+        `<div class="h-bad"><h5>👎 아쉬운 점</h5><ul>${hotelShown.neg.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
         `</div>`;
     } else {
       bundleHotelCard.classList.remove('hidden');
-      bundleHotelSummary.textContent = `🏨 ${d.hotel.name} — 예약 링크로 확인`;
-      bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${d.hotel.name}</b><span>${d.hotel.subs}</span><span>리뷰 요약은 준비 중입니다. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
+      bundleHotelSummary.textContent = `🏨 ${hotelShown.name} — 예약 링크로 확인`;
+      bundleHotelBody.innerHTML = `<div class="hotel-head"><b>${hotelShown.name}</b><span>${hotelShown.subs}</span><span>좋은 점·아쉬운 점 요약은 아직 정리하지 않았어요. 아래 호텔 최저가 버튼에서 실제 후기를 확인하세요.</span></div>`;
     }
 
-    bundleApplyLinks({ code: code, hotelName: d.hotel.name, carLabel: d.car.label, airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
+    bundleApplyLinks({ code: code, hotelName: opt.hotelName, hotelId: opt.hotelId, carLabel: opt.carLabel, carKind: opt.carKind, airCodes: airCodes, city: cityLabel, cityEn: cityEn, outD: outD, inD: inD, people: c.people, arrCode: arrCode });
     renderBundleGonggu(code);
     renderPack(code, outD, inD, c.perPerson);
+    trRenderCompare(code, { outD: outD, inD: inD });
+    trSyncLabels(code);
     if (window.DAMOYO_MAP) {
       try { window.DAMOYO_MAP.render(code, { routeLabel: depLabel + ' ↔ ' + cityLabel }); } catch (e) { console.warn('map', e); }
     }
@@ -5600,7 +5796,7 @@
   }
 
   // 맛집 탭 카드에서 상호·평점·리뷰·대표메뉴 한 줄을 읽는다.
-  function packFoods(cfg) {
+  function packFoods(cfg, taste) {
     const items = [];
     const sel = cfg.domSido ? '#food-dom-list .card' : '#food-ov-list .card';
     document.querySelectorAll(sel).forEach(card => {
@@ -5630,6 +5826,14 @@
         menu: menuEl ? menuEl.textContent.replace(/^[^\n:：]*[:：]\s*/, '').trim() : ''
       });
     });
+    /* 맛집 취향이 '부모님 집'이면 검증해 둔 부모님 적합 목록을 먼저 채운다(없으면 나머지로 채움). */
+    if (taste === 'parents') {
+      const names = (window.DAMOYO_FOOD_PARENTS || {})[cfg.city] || [];
+      const pick = a => names.some(n => a.name.indexOf(n) >= 0);
+      const first = items.filter(pick);
+      const rest = items.filter(it => first.indexOf(it) < 0);
+      return first.concat(rest).slice(0, 3);
+    }
     return items.slice(0, 3);
   }
 
@@ -5696,7 +5900,9 @@
     }
 
     // ② 이 도시 대표 맛집
-    const foods = packFoods(cfg);
+    const foods = packFoods(cfg, trCombo.food);
+    const foodTitle = document.getElementById('pack-food-title');
+    if (foodTitle) foodTitle.textContent = trCombo.food === 'parents' ? '🍲 부모님 모시기 좋은 집' : '🍜 이 도시 대표 맛집';
     const foodBox = document.getElementById('pack-food');
     if (foodBox) {
       foodBox.innerHTML = foods.length
@@ -5823,7 +6029,8 @@
     if (bundlePeopleRow) {
       bundlePeopleRow.querySelectorAll('[data-people]').forEach(b => {
         b.addEventListener('click', () => {
-          bundleSetPeople(b.dataset.people);
+          trCombo = Object.assign({}, trCombo, { people: Number(b.dataset.people) || 1 });
+          bundleSetPeople(trCombo.people);
           if (bundleLastKey) renderBundle(bundleLastKey.code, bundleLastKey.outD, bundleLastKey.inD, undefined, bundleLastKey.sel);
         });
       });

@@ -205,7 +205,7 @@ window.DAMOYO_TRIP = (function () {
     hotels: function (o) {
       var adult = Math.round(Number(o.people) || 1);
       var crn = Math.round(Number(o.rooms) || 1);
-      var id = (window.DAMOYO_HOTEL_ID || {})[o.code] || '';
+      var id = o.hotelId || (window.DAMOYO_HOTEL_ID || {})[o.code] || '';
       if (id) {
         return 'https://kr.trip.com/hotels/detail/?hotelId=' + id +
           '&checkIn=' + enc(o.outD) + '&checkOut=' + enc(o.inD) +
@@ -268,21 +268,30 @@ window.DAMOYO_PEOPLE_COST = function (opt, people) {
   if (!(p >= 1)) p = 1;
   if (p > 10) p = 10;
   var base = window.DAMOYO_CALC(opt);
-  var kind = opt.carKind || (/렌터카|렌트|택시|그랩/.test(opt.carLabel || '') ? 'vehicle' : 'person');
+  var kind = opt.carKind || (/렌터카|렌트|택시|그랩|픽업|샌딩/.test(opt.carLabel || '') ? 'vehicle' : 'person');
+  /* 2베드룸·가족룸은 1실에 4명까지 — 방 스타일이 '방 2개+'면 hotelPax 4로 객실수를 셉니다. */
+  var hotelPax = Math.round(Number(opt.hotelPax) || 2);
+  if (!(hotelPax >= 1)) hotelPax = 2;
+  if (hotelPax > 6) hotelPax = 6;
   /* 렌터카는 트립닷컴이 픽업일 10:00 → 반납일 10:00(24시간 단위)로 견적합니다.
      2박3일이면 3일이 아니라 48시간 = 2일치라서 영수증도 숙박일수만큼만 곱합니다.
      (그랩·택시처럼 하루 단위 예상 경비는 종전대로 여행 일수만큼 곱합니다.) */
   var isRental = kind === 'vehicle' && /렌터카|렌트/.test(opt.carLabel || '');
   var carDays = isRental ? base.nights : base.days;
-  var rooms = Math.ceil(p / 2);
+  var rooms = Math.ceil(p / hotelPax);
   var cars = Math.ceil(p / 4);
+  /* 공항 픽업·샌딩(kind 'transfer')은 하루 요금이 아니라 1회·차량 1대 요금 — 6인 1대로 셉니다. */
+  var transfer = kind === 'transfer';
+  var transferCars = transfer ? Math.ceil(p / 6) : 0;
   var flightTotal = Math.round((opt.flight || 0) * p);
   var hotelTotal = Math.round((opt.hotelPerNight || 0) * base.nights * rooms);
-  var carTotal = Math.round((opt.carPerDay || 0) * carDays * (kind === 'vehicle' ? cars : p));
+  var carTotal = transfer
+    ? Math.round((opt.carPerDay || 0) * transferCars)
+    : Math.round((opt.carPerDay || 0) * carDays * (kind === 'vehicle' ? cars : p));
   var total = flightTotal + hotelTotal + carTotal;
   return {
-    people: p, kind: kind, nights: base.nights, days: base.days, rooms: rooms, carDays: carDays,
-    cars: kind === 'vehicle' ? cars : 0,
+    people: p, kind: kind, nights: base.nights, days: base.days, rooms: rooms, hotelPax: hotelPax, carDays: carDays,
+    cars: kind === 'vehicle' ? cars : 0, transferCars: transferCars,
     flightTotal: flightTotal, hotelTotal: hotelTotal, carTotal: carTotal,
     total: total, perPerson: Math.round(total / p)
   };
@@ -363,9 +372,9 @@ window.DAMOYO_MAP = (function () {
     TYO: {
       route: '인천 ↔ 도쿄',
       airport: { label: '나리타국제공항', lat: 35.77295, lng: 140.38864, note: '제2터미널 기준' },
-      hub: { label: '신주쿠역', lat: 35.69218, lng: 139.6997, note: '스카이라이너 + 야마노테선 환승' },
+      hub: { label: '게이세이우에노역', lat: 35.71177, lng: 139.77518, note: '스카이라이너 종점' },
       hubNote: '',
-      hotel: { lat: 35.69556, lng: 139.70228, note: '가부키초 1-19-1 (호텔 지점)' },
+      hotel: { lat: 35.71196, lng: 139.7806, note: '호텔 에미트 우에노 · 東上野4-1-1 (OSM 지점)' },
       mode: 'transit'
     },
     FUK: {
@@ -785,9 +794,11 @@ window.DAMOYO_RECEIPT = {
         '</span><b>' + won(amount) + '</b></div>';
     };
     var carUnit = c.kind === 'vehicle' ? (' · ' + c.cars + '대') : '';
-    var carBasis = c.kind === 'vehicle'
-      ? (c.people <= 4 ? '렌터카 4인 이하 1대' : '렌터카 4인 1대(' + c.cars + '대)')
-      : '대중교통 인원수×운임';    var refD = (o.refOut && o.refIn) ? [o.refOut, o.refIn]
+    var carBasis = c.kind === 'transfer'
+      ? ('공항 픽업·샌딩 6인 1대(' + c.transferCars + '대)')
+      : (c.kind === 'vehicle'
+        ? (c.people <= 4 ? '렌터카 4인 이하 1대' : '렌터카 4인 1대(' + c.cars + '대)')
+        : '대중교통 인원수×운임');    var refD = (o.refOut && o.refIn) ? [o.refOut, o.refIn]
       : ((o.code && window.DAMOYO_REF_DATE) ? window.DAMOYO_REF_DATE[o.code] : null);
     var refDiffers = !!(refD && (refD[0] !== o.outD || refD[1] !== o.inD));
     var flightNote = refDiffers
@@ -817,11 +828,110 @@ window.DAMOYO_RECEIPT = {
       ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명</div>' +
       row('✈️', '왕복 항공권 ×' + c.people, c.flightTotal, flightNote) +
       row('🏨', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelSub) +
-      row(c.kind === 'vehicle' ? '🚗' : '🚌', (o.carLabel || '렌터카·교통') + ' ' + c.carDays + '일' + carUnit, c.carTotal, carNote) +
+      row(c.kind === 'transfer' ? '🚕' : (c.kind === 'vehicle' ? '🚗' : '🚌'),
+        (o.carLabel || '렌터카·교통') + (c.kind === 'transfer' ? ' · ' + c.transferCars + '대' : ' ' + c.carDays + '일' + carUnit),
+        c.carTotal, carNote) +
       '<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">' + won(c.total) + '</span></div>' +
       '<div class="receipt-perperson"><span>1인당 예상 경비 <small>합계 ÷ ' + c.people + '명</small></span><b>' + won(c.perPerson) + '</b></div>' +
-      '<div class="receipt-foot">계산 기준: 성인 ' + c.people + '명 · 2인 1실(' + c.rooms + '객실) · ' + carBasis +
+      '<div class="receipt-foot">계산 기준: 성인 ' + c.people + '명 · ' + c.hotelPax + '인 1실(' + c.rooms + '객실) · ' + carBasis +
       (o.totalNote ? ' · ' + o.totalNote : '') + '</div>';
     return c;
   }
+};
+
+/* ─────────────────────────────────────────────────────────────────────────
+   👴 일반 vs 효도 · 방 2개+ 숙소와 SUV·승합/공항 픽업 (2026-12-16 트립닷컴 실조회)
+
+   · 숙소: 트립닷컴 숙소 목록에서 '2베드룸' 필터 + 성인 4명·1객실(세금·서비스 포함)로 조회.
+     perNight = 그 1박가, priceNote = 조회한 날짜와 총액 근거. 리뷰 좋은 점/아쉬운 점은
+     이 호텔들의 상세 리뷰를 아직 정리하지 않아 비워 두었습니다(카드가 '리뷰 요약 준비 중'으로 안내).
+   · 차량: 제주는 트립닷컴 렌터카 목록(2027/01/19 10:00~01/21 10:00, 만 30-60세, 면허 대한민국)에서
+     '6~7인승' 필터로 확인한 실제 상품가. 해외는 트립닷컴 투어·티켓의 공항 픽업·샌딩 상품 최저가이며
+     kind:'transfer'는 차량 1대 기준 1회 요금입니다(6인 1대).
+   담당: 방 스타일·차량을 바꾸면 영수증이 이 값으로 다시 계산됩니다.
+   ───────────────────────────────────────────────────────────────────────── */
+window.DAMOYO_FAMILY = {
+  CJU: { id: '6139018', name: '제주 흰수염고래 리조트', stars: '', area: '제주 애월', access: '제주공항 차 25분', key: '애월 해안',
+    perNight: 144500, priceNote: '트립닷컴 실조회(2026-12-16) 2베드룸 패밀리 스위트 83㎡·침실 2·침대 3, 성인 4인 2박 289,000원(세금·서비스 포함)',
+    rating: '8.9', count: '153', subs: '침실 2 · 83㎡ · 침대 3 · 애월', pos: [], neg: [] },
+  PUS: { id: '135486396', name: '더쉼호텔 부산역점', stars: '3', area: '부산역·초량', access: '부산역 도보 2분', key: '김해공항 14km',
+    perNight: 55440, priceNote: '트립닷컴 조회(2026-12-15) 2인 더블룸 기준가 · 부산은 2베드룸 재고가 없어 2객실로 계산합니다',
+    rating: '', count: '', subs: '2객실(2인 1실) 기준 · 부산역 도보 2분', pos: [], neg: [] },
+  KIX: { id: '106650075', name: '촨 하우스 도톤보리', stars: '', area: '도톤보리', access: '도톤보리 도보 8분', key: '난바역 도보 10분',
+    perNight: 114243, priceNote: '트립닷컴 실조회(2026-12-16) 2베드룸 스위트 40㎡·침실 2·침대 3, 성인 4인 2박 228,486원(세금·서비스 포함)',
+    rating: '9.3', count: '475', subs: '침실 2 · 40㎡ · 침대 3 · 난바', pos: [], neg: [] },
+  SEL_KIX: { id: '106650075', name: '촨 하우스 도톤보리', stars: '', area: '도톤보리', access: '도톤보리 도보 8분', key: '난바역 도보 10분',
+    perNight: 114243, priceNote: '트립닷컴 실조회(2026-12-16) 2베드룸 스위트 40㎡·침실 2·침대 3, 성인 4인 2박 228,486원(세금·서비스 포함)',
+    rating: '9.3', count: '475', subs: '침실 2 · 40㎡ · 침대 3 · 난바', pos: [], neg: [] },
+  TYO: { id: '10574477', name: '잇슈쿠 호텔 아사쿠사바시', stars: '', area: '아사쿠사바시', access: '아사쿠사바시역 도보 3분', key: '나리타공항 55km',
+    perNight: 225549, priceNote: '트립닷컴 실조회(2026-12-16) 2베드룸 아파트 61㎡·침실 2, 성인 4인 2박 451,098원(세금 포함) · 벚꽃 주말',
+    rating: '8.6', count: '121', subs: '침실 2 · 61㎡ · 아사쿠사', pos: [], neg: [] },
+  FUK: { id: '132980704', name: '레지던스 호텔 하카타에키미나미', stars: '', area: '하카타역 남쪽', access: '하카타역 도보 12분', key: '후쿠오카공항 차 10분',
+    perNight: 314021, priceNote: '트립닷컴 실조회(2026-12-16) 2베드룸 41㎡·침실 2·침대 3, 성인 4인 2박 628,042원(세금 포함) · 벚꽃 주말',
+    rating: '8.0', count: '62', subs: '침실 2 · 41㎡ · 하카타', pos: [], neg: [] },
+  SHA: { id: '113616578', name: '유에셴 부티크 아파트먼트(난징동루)', stars: '', area: '난징동루', access: '난징동루역 도보 5분', key: '푸동공항 차 45분',
+    perNight: 149432, priceNote: '트립닷컴 실조회(2026-12-16) 이그제큐티브 스위트 60㎡·침실 2, 성인 4인 2박 298,864원(세금 포함)',
+    rating: '9.4', count: '3,028', subs: '침실 2 · 60㎡ · 난징동루', pos: [], neg: [] },
+  TAO: { id: '12252847', name: '칭다오 엘레강스 호텔', stars: '4', area: '라오산', access: '묘령로역 도보 8분', key: '해변 930m',
+    perNight: 10967, priceNote: '트립닷컴 조회(2026-12-15) 3박 32,901원(세금 포함) · 칭다오는 2베드룸 재고가 없어 2객실로 계산합니다',
+    rating: '', count: '', subs: '2객실(2인 1실) 기준 · 라오산', pos: [], neg: [] },
+  DAD: { id: '92373311', name: '세기 호텔(Century Hotel Da Nang)', stars: '', area: '다낭 시내', access: '한강 도보 10분', key: '다낭공항 차 10분',
+    perNight: 78921, priceNote: '트립닷컴 실조회(2026-12-16) 패밀리 스위트 60㎡·침실 2·조식 포함, 성인 4인 2박 157,842원(세금 포함)',
+    rating: '9.0', count: '114', subs: '침실 2 · 60㎡ · 조식 포함', pos: [], neg: [] },
+  BKK: { id: '700877', name: 'BU 플레이스 호텔', stars: '', area: '라차다피섹', access: 'MRT 프라라마9 도보 10분', key: '수완나품공항 25km',
+    perNight: 104796, priceNote: '트립닷컴 실조회(2026-12-16) 패밀리 스위트 85㎡·침실 2·침대 3, 성인 4인 3박 314,388원(세금 포함)',
+    rating: '9.0', count: '647', subs: '침실 2 · 85㎡ · 라차다피섹', pos: [], neg: [] },
+  TPE: { id: '1994003', name: '메인 인 타이베이', stars: '', area: '타이베이역', access: '타이베이역 도보 6분', key: '타오위안공항 MRT 40분',
+    perNight: 98450, priceNote: '트립닷컴 실조회(2026-12-16) 패밀리 4인룸·더블침대 2개·조식 포함, 성인 4인 3박 295,350원(세금 포함) · 타이베이는 2베드룸 재고가 없어 가족룸(침실 1)입니다',
+    rating: '8.5', count: '1,093', subs: '가족룸 · 더블 2 · 조식 포함', pos: [], neg: [] }
+};
+window.DAMOYO_FAMILY.KWJ_CJU = window.DAMOYO_FAMILY.CJU;
+
+window.DAMOYO_CAR_BIG = {
+  CJU: { perDay: 43279, label: '렌터카 카니발 하이리무진(7인승)', kind: 'vehicle',
+    note: '트립닷컴 실조회(2026-12-16) 제주공항 1/19 10:00~1/21 10:00 · 6~7인승 최저 카니발 하이리무진 43,279원/일(총 86,558원) · SUV 최저는 28,284원/일' },
+  KWJ_CJU: { perDay: 43279, label: '렌터카 카니발 하이리무진(7인승)', kind: 'vehicle',
+    note: '트립닷컴 실조회(2026-12-16) 제주공항 1/19 10:00~1/21 10:00 · 6~7인승 최저 43,279원/일' },
+  PUS: { perDay: 46000, label: '렌터카 SUV·승합(1일)', kind: 'vehicle',
+    note: '트립닷컴 실조회(2026-12-15) 김해공항 렌터카 최저 46,000원/일 · 6~7인승 클래스는 조회 시 확인' },
+  KIX: { perDay: 108696, label: '공항 프라이빗 픽업·샌딩(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 간사이공항 전세 차량 픽업 최저 108,696원 · 지하철·주유패스 대비 4인 이상에서 유리' },
+  SEL_KIX: { perDay: 108696, label: '공항 프라이빗 픽업·샌딩(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 간사이공항 전세 차량 픽업 최저 108,696원' },
+  TYO: { perDay: 20000, label: '공항 프라이빗 픽업·샌딩(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 하네다·나리타 전용차 픽업 20,000원부터(5.0점·117명 예약) · 짐 많고 어르신 동반이면 유리' },
+  FUK: { perDay: 19892, label: '공항 프라이빗 픽업·샌딩(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 후쿠오카 포인트 투 포인트 픽업·샌딩 19,892원부터 · 지하철 2정거장이라 1~2인은 패스가 싸요' },
+  SHA: { perDay: 130000, label: '공항 프라이빗 차량(4~8시간)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 상하이 프라이빗 차량 4/8시간·공항 픽업 130,000원부터' },
+  TAO: { perDay: 5000, label: '지하철·버스(1일)', kind: 'person',
+    note: '교통카드 기준 예상 · 칭다오는 공항 픽업 상품 최저가를 확인하지 못했습니다' },
+  DAD: { perDay: 15637, label: '공항 프라이빗 픽업(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-15) 다낭공항 픽업/하차 상품 15,637원 · 그랩보다 조금 비싸지만 새벽 도착에 안전' },
+  BKK: { perDay: 15218, label: '공항 프라이빗 픽업·샌딩(1회)', kind: 'transfer',
+    note: '트립닷컴 실조회(2026-12-16) 수완나품·돈므앙→시내 프라이빗 픽업 15,218원(5.0점) · BTS 패스 5,924원/일보다 3인이면 이득' },
+  TPE: { perDay: 10000, label: '타오위안 공항↔타이베이 국광버스 1819 왕복', kind: 'person',
+    note: '트립닷컴 실조회(2026-12-16) 국광버스 1819 왕복 10,000원 · 타이베이는 전용차 픽업 상품이 없어 공항 MRT(이지카드 3,977원)와 버스를 씁니다' }
+};
+
+/* 🍲 부모님 모시기 좋은 집 — 맛집 탭에 이미 검증해 올린 집 중 좌석·국물·정식·딤섬처럼
+   어르신이 편하게 드실 수 있는 곳만 골랐습니다. 맛집 취향을 '부모님 집'으로 고르면
+   원스톱 여행팩의 이 도시 맛집 목록이 이 순서로 바뀝니다. */
+window.DAMOYO_FOOD_PARENTS = {
+  '제주': ['용두네해장국', '옥만이네', '제주순풍해장국'],
+  '부산': ['정짓간', '향택', '청춘조개'],
+  '서울·김포': ['백랑', '성수 담린', '수락이오냉면'],
+  '오사카': ['스시 구로몬수에히로', '오코노미야키 사카바O', '츠케멘 시라이시'],
+  '도쿄': ['츠키지 이타도리 초밥', '마루고 톤카츠', '텐푸라 아사쿠사 사쿠라'],
+  '후쿠오카': ['하카타 모츠나베 오오야마', '마구로토 고항 쿠로다한', '야키니쿠 보우야'],
+  '상하이': ['게진향', '헌지우이치엔'],
+  '칭다오': ['카이하이 홍다오', '솽허위안'],
+  '타이베이': ['딘타이펑', '딤섬 키친', '반다오 우육면'],
+  '다낭': ['벱꾸온', '미꽝 꼬사우', '목식당'],
+  '방콕': ['HAGOW', '카존', '콧탈레 씨푸드'],
+  '삿포로': ['오쿠시바 쇼텐', '홋카이도 징기스칸 마사진'],
+  '마쓰야마': ['우와지마 타이메시'],
+  '오이타': ['시게노야'],
+  '기타큐슈': ['미츠바치 카레'],
+  '다카마쓰': ['호르몬 야마토']
 };

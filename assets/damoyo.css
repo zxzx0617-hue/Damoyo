@@ -1228,3 +1228,41 @@
   .pk-f-name, .pk-gg-txt b { font-size: 11.5px; }
 }
 .pk-gg-set[hidden] { display: none; }
+
+/* 🧭 일반 vs 효도 좌우 비교 + 자유 조합 (2026-12-16) */
+.tr-bar { margin: 8px 0 10px; }
+.tr-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tr-preset {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 6px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); font-family: inherit; cursor: pointer; min-width: 0;
+}
+.tr-preset b { font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.tr-preset span { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.tr-preset.on { border-color: var(--teal); background: var(--teal-soft); }
+.tr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.tr-card {
+  display: block; width: 100%; min-width: 0; text-align: left; box-sizing: border-box;
+  padding: 8px 8px 7px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--surface); font-family: inherit; cursor: pointer;
+}
+.tr-card.on { border-color: var(--teal); background: var(--teal-soft); }
+.tr-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.tr-card-h b { font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-card-h i { font-style: normal; font-size: 10px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+.tr-card-opt { display: block; font-size: 9.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; word-break: keep-all; }
+.tr-card-total { display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.2px; white-space: nowrap; }
+.tr-card-sub { display: block; font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-combo { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 7px; display: grid; gap: 5px; }
+.tr-crow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tr-clabel { flex: 0 0 auto; width: 44px; font-size: 10.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.tr-crow .people-opts { flex: 1 1 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; min-width: 0; overflow: visible; }
+.tr-crow .people-opts .btn { padding: 4px 0; font-size: 10px; justify-content: center; text-align: center; }
+.tr-opts { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 0; }
+.tr-opts .btn { padding: 5px 4px; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: center; }
+.tr-note { margin: 6px 0 0; font-size: 10px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+@media (max-width: 400px) {
+  .tr-card-total { font-size: 12px; }
+  .tr-clabel { width: 40px; font-size: 10px; }
+  .tr-opts .btn { font-size: 10px; }
+}

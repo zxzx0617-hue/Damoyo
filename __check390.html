@@ -20,6 +20,7 @@ const card = q.has('card') ? parseInt(q.get('card'), 10) : -1;
 const modal = q.get('mode') === 'modal';
 const f = document.getElementById('f1');
 const out = document.getElementById('out');
+if (q.get('src')) f.src = q.get('src');
 
 function report(doc, win) {
   const vw = win.innerWidth;

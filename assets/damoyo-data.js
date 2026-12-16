@@ -311,8 +311,9 @@ window.DAMOYO_SHARE = {
   text: function (o, people) {
     var c = window.DAMOYO_PEOPLE_COST(o, people);
     var won = window.DAMOYO_SHARE.won;
-    var carIcon = c.kind === 'vehicle' ? '🚗' : '🚌';
-    var carUnit = c.kind === 'vehicle' ? (c.cars + '대') : (c.people + '인');
+    var carIcon = c.kind === 'transfer' ? '🚕' : (c.kind === 'vehicle' ? '🚗' : '🚌');
+    var carUnit = c.kind === 'transfer' ? (c.transferCars + '대')
+      : (c.kind === 'vehicle' ? (c.cars + '대') : (c.people + '인'));
     var lines = [
       '[다모여] 여행 경비 견적',
       o.dep + ' ↔ ' + o.city + ' · ' + window.DAMOYO_SHARE.dateText(o.outD, o.inD) +
@@ -320,12 +321,15 @@ window.DAMOYO_SHARE = {
       '✈️ 왕복 항공권 ' + won(c.flightTotal) + ' (1인 ' + won(o.flight) + ')',
       '🏨 호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal) +
         (o.hotelName ? ' · ' + o.hotelName + (o.hotelStars ? '(★' + o.hotelStars + ')' : '') : ''),
-      carIcon + ' ' + (o.carLabel || '렌터카·교통') + ' ' + c.carDays + '일 · ' + carUnit + ' ' + won(c.carTotal),
+      carIcon + ' ' + (o.carLabel || '렌터카·교통') +
+        (c.kind === 'transfer' ? ' 1회 · ' : ' ' + c.carDays + '일 · ') + carUnit + ' ' + won(c.carTotal),
       '합계 ' + won(c.total) + ' · 1인당 ' + won(c.perPerson),
-      '기준: 성인 ' + c.people + '명 · 2인 1실' +
-        (c.kind === 'vehicle'
-          ? (c.people <= 4 ? ' · 렌터카 4인 이하 1대' : ' · 렌터카 4인 1대(' + c.cars + '대)')
-          : ' · 대중교통 인원수×운임'),
+      '기준: 성인 ' + c.people + '명 · ' + c.hotelPax + '인 1실' +
+        (c.kind === 'transfer'
+          ? ' · 공항 픽업·샌딩 6인 1대(' + c.transferCars + '대)'
+          : (c.kind === 'vehicle'
+            ? (c.people <= 4 ? ' · 렌터카 4인 이하 1대' : ' · 렌터카 4인 1대(' + c.cars + '대)')
+            : ' · 대중교통 인원수×운임')),
       '남들과 다른 당신의 모든여행, 다모여',
       window.DAMOYO_SHARE.SITE
     ];

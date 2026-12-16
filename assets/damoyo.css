@@ -602,6 +602,12 @@
   .booking-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
   .booking-row .btn { padding: 8px 4px; font-size: 11.5px; border-radius: 9px; overflow: hidden; text-overflow: ellipsis; }
 
+  /* 해외 노선 eSIM 제휴 버튼 — 3열 예매 버튼 아래 한 줄(390px에서 넘침 없이) */
+  .esim-btn { display: block; width: 100%; margin-top: 6px; padding: 9px 6px; font-size: 12px;
+    border-radius: 9px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: var(--teal-soft); border: 1px solid var(--teal); color: var(--ink); text-decoration: none; }
+  .esim-btn[hidden] { display: none; }
+
   /* 가격 변동 카톡 알림 신청 — 1줄 액션 바 */
   .alert-bar {
     display: flex; align-items: center; gap: 9px;

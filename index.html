@@ -120,14 +120,6 @@
       </div>
       <!-- 🧭 일반 vs 효도 좌우 비교 + 자유 조합 (2026-12-16) -->
       <div class="tr-bar" id="tr-bar">
-        <div class="tr-presets" role="group" aria-label="여행 프리셋">
-          <button class="tr-preset on" type="button" data-preset="normal" aria-pressed="true">
-            <b>👨‍👩 일반여행</b><span>2인 기본</span>
-          </button>
-          <button class="tr-preset" type="button" data-preset="parents" aria-pressed="false">
-            <b>👴 효도여행</b><span>3인 기본</span>
-          </button>
-        </div>
         <div class="tr-pair" id="tr-pair"></div>
         <div class="tr-combo">
           <div class="tr-crow">
@@ -163,7 +155,7 @@
             </div>
           </div>
         </div>
-        <p class="tr-note" id="tr-note">프리셋을 누른 뒤 한 줄만 바꿔 섞어도 됩니다 — 효도로 바꾸고 차량만 승용으로 돌려도 바로 다시 계산해요.</p>
+        <p class="tr-note" id="tr-note">위 카드를 누르면 그 조합이 적용됩니다 — 아래에서 한 줄만 바꿔 섞어도 바로 다시 계산해요.</p>
       </div>
       <div id="bundle-receipt" class="vibe-box receipt" style="font-family:'JetBrains Mono','Pretendard',sans-serif;"></div>
       <button class="btn share-btn" type="button" id="bundle-share">💬 카톡으로 견적 공유하기</button>
@@ -5597,7 +5589,7 @@
       const on = trIsOn(s.key);
       const name = s.key === 'normal' ? '👨‍👩 일반여행' : '👴 효도여행';
       const optTxt = s.key === 'normal'
-        ? '감성 숙소 · 승용 · 일반 맛집'
+        ? ('감성 숙소 · ' + (s.car.kind === 'transfer' ? '대중교통 패스' : '승용') + ' · 일반 맛집')
         : ('방 2개+ · ' + (s.car.kind === 'transfer' ? '공항 픽업' : 'SUV·승합') + ' · 부모님 집');
       return '<button class="tr-card' + (on ? ' on' : '') + '" type="button" data-side="' + s.key +
         '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
@@ -5646,7 +5638,7 @@
     if (trNote) {
       trNote.textContent = trCombo.hotel === 'family'
         ? '방 2개+ 숙소는 트립닷컴 2베드룸 실조회값(성인 4인 1실)이라 3~4인 가족에 맞습니다. 지도는 감성 숙소 기준이에요.'
-        : '프리셋을 누른 뒤 한 줄만 바꿔 섞어도 됩니다 — 효도로 바꾸고 차량만 승용으로 돌려도 바로 다시 계산해요.';
+        : '위 카드를 누르면 그 조합이 적용됩니다 — 아래에서 한 줄만 바꿔 섞어도 바로 다시 계산해요.';
     }
   }
 

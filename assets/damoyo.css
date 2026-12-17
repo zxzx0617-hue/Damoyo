@@ -707,15 +707,27 @@
     background: var(--teal-soft); border: 1px solid var(--teal); color: var(--ink); text-decoration: none; }
   .esim-btn[hidden] { display: none; }
 
-  /* 마이리얼트립 제휴 보조 비교 — 영수증 3열 예매 버튼 아래 소형 링크 1줄(390px에서도 넘침 없이) */
-  .mx-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 5px;
-    font-size: 10.5px; line-height: 1.45; color: var(--muted); }
-  .mx-line .mx-lab { font-weight: 700; }
-  .mx-line .mx-a { color: var(--teal); font-weight: 800; text-decoration: none; white-space: nowrap;
-    border-bottom: 1px solid rgba(15, 118, 110, 0.35); padding-bottom: 1px; }
-  .mx-line .mx-a[hidden] { display: none; }
-  .mx-line .mx-dot { color: var(--line); }
-  .mx-line .mx-pr { margin-left: auto; font-size: 9.5px; letter-spacing: 0.2px; opacity: 0.8; white-space: nowrap; }
+  /* 마이리얼트립 제휴 — 트립닷컴 예매 버튼 아래 손가락으로 누르기 편한 버튼 3개 (2026-12-17) */
+  .mrt-row {
+    margin-top: 10px; padding: 9px 10px 10px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+  }
+  .mrt-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; }
+  .mrt-name { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .mrt-note { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mrt-pr { margin-left: auto; flex: 0 0 auto; font-size: 9.5px; font-weight: 700; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; line-height: 1.4; }
+  .mrt-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mrt-btn {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 4px;
+    border: 1.5px solid var(--blue); border-radius: 10px; background: var(--surface);
+    color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
+    text-align: center; text-decoration: none; white-space: nowrap;
+  }
+  .mrt-btn:hover, .mrt-btn:focus-visible { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .mrt-btn:active { transform: translateY(1px); }
+  .mrt-btn[hidden] { display: none; }
 
   /* 가격 변동 카톡 알림 신청 — 1줄 액션 바 */
   .alert-bar {
@@ -1353,11 +1365,13 @@
 .tr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .tr-card {
   display: block; width: 100%; min-width: 0; text-align: left; box-sizing: border-box;
-  padding: 8px 8px 7px; border: 1px solid var(--line); border-radius: 11px;
+  padding: 7px 7px 6px; border: 2px solid var(--line); border-radius: 11px;
   background: var(--surface); font-family: inherit; cursor: pointer;
+  transition: border-color .12s ease, background-color .12s ease, box-shadow .12s ease;
 }
 .tr-card.on { border-color: var(--teal); background: var(--teal-soft); }
-.tr-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.tr-card:active { transform: translateY(1px); }
+.tr-card-h { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .tr-card-h b { font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr-card-h i { font-style: normal; font-size: 10px; font-weight: 800; color: var(--teal); white-space: nowrap; }
 .tr-card-opt { display: block; font-size: 9.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; word-break: keep-all; }
@@ -1670,10 +1684,11 @@ html, body {
 .alert-bar .ab-sub { color: var(--muted); }
 .alert-bar .ab-go { background: var(--primary); color: #fff; border-radius: 8px; padding: 6px 11px; font-weight: 700; }
 .esim-btn { background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: 10px; font-weight: 700; }
-.mx-line { font-size: 11px; color: var(--muted); }
-.mx-line .mx-a { color: var(--blue); font-weight: 700; border-bottom: 1px solid transparent; }
-.mx-line .mx-dot { color: var(--line); }
-.mx-line .mx-pr { color: var(--muted); }
+.mrt-row { border: 1px solid var(--line); background: var(--surface-2); }
+.mrt-name { color: var(--ink); }
+.mrt-note, .mrt-pr { color: var(--muted); }
+.mrt-btn { border-color: var(--blue); color: var(--blue); background: var(--surface); }
+.mrt-btn:hover, .mrt-btn:focus-visible { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* ---------- 묶음·영수증 ---------- */
 .bundle { border-top: 1px solid var(--line); }
@@ -1707,13 +1722,19 @@ html, body {
 .tr-preset { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .tr-preset.on { border-color: var(--blue); background: var(--blue-soft); }
 .tr-preset span { color: var(--muted); }
-.tr-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.tr-card.on { border-color: var(--blue); background: var(--blue-soft); }
+.tr-card { border: 2px solid var(--line); border-radius: 12px; background: var(--surface); }
+.tr-card.on { border-color: var(--primary); background: var(--blue-soft); box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12); }
 .tr-card-h i { color: var(--blue); }
+.tr-card.on .tr-card-h i { background: var(--primary); color: #fff; border-radius: 999px; padding: 1px 6px; }
 .tr-combo { border-top: 1px solid var(--line); }
 .tr-clabel { color: var(--muted); font-weight: 700; }
 .tr-note { color: var(--muted); }
-.people-opts .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+.people-opts .btn.on,
+.tr-opts .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .people-opts .btn.on, .tr-opts .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tr-card.on { background: var(--blue-soft); }
+}
 
 /* ---------- 접이식·원스톱 여행팩 ---------- */
 .fold { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: none; }
@@ -1863,3 +1884,45 @@ html, body {
 /* 분할 버튼(국내/해외·환율 등) 줄바꿈 다듬기 */
 .seg-btn { word-break: keep-all; line-height: 1.35; }
 @media (max-width: 470px) { .seg-btn { font-size: 12px; padding: 8px 6px; } }
+
+/* ---------- 최저가 가격 알림 신청 (2026-12-17 · 무료 FormSubmit) ---------- */
+.price-alert-box {
+  margin: 14px 0 0; padding: 14px 14px 13px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.pa-head { margin-bottom: 11px; }
+.pa-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+}
+.pa-title { margin: 7px 0 3px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
+.pa-sub { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.pa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pa-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pa-field > span { font-size: 11px; font-weight: 700; color: var(--muted); }
+.pa-field select, .pa-field input {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  padding: 9px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+}
+.pa-field select:focus, .pa-field input:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--blue-soft);
+}
+.pa-field input::placeholder { color: var(--muted); font-weight: 500; }
+.pa-submit {
+  width: 100%; margin-top: 11px; padding: 12px 10px;
+  font-size: 14px; font-weight: 800; border-radius: 12px;
+}
+.pa-submit[disabled] { opacity: 0.65; }
+.pa-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.pa-note.ok { color: var(--primary); font-weight: 800; }
+.pa-note.err { color: var(--accent); font-weight: 700; }
+@media (max-width: 400px) {
+  .price-alert-box { padding: 12px 12px 11px; border-radius: 14px; }
+  .pa-title { font-size: 14px; }
+  .pa-grid { gap: 7px; }
+  .pa-field select, .pa-field input { font-size: 12.5px; padding: 8px; }
+  .pa-submit { font-size: 13.5px; padding: 11px 8px; }
+}

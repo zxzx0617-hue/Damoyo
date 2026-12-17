@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261217logo1">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261217ui3">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -164,15 +164,18 @@
         <a class="btn accent" id="bundle-link-car" href="https://kr.trip.com/carhire/?Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="렌터카·교통패스">렌터카</a>
       </div>
       <a class="btn esim-btn" id="bundle-link-esim" href="https://kr.trip.com/things-to-do/list?keyword=eSIM&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener" title="트립닷컴 현지 eSIM 상품 보기" hidden>현지 eSIM 보기</a>
-      <!-- 마이리얼트립 제휴 — 투어·패스 / eSIM / 항공 보조 비교 (mylink_id=10161806, 트립닷컴 링크는 그대로 유지) -->
-      <div class="mx-line" id="mx-line">
-        <span class="mx-lab">마이리얼트립에서도</span>
-        <a class="mx-a" id="mx-air" href="https://www.myrealtrip.com/main/flights?routeType=oversea&mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">항공권</a>
-        <span class="mx-dot" aria-hidden="true">·</span>
-        <a class="mx-a" id="mx-tour" href="https://www.myrealtrip.com/main/experiences?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">투어·패스</a>
-        <span class="mx-dot" aria-hidden="true">·</span>
-        <a class="mx-a" id="mx-esim" href="https://www.myrealtrip.com/mysim?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">eSIM</a>
-        <span class="mx-pr">제휴</span>
+      <!-- 마이리얼트립 제휴 — 항공권 / 투어·패스 / eSIM (mylink_id=10161806, 트립닷컴 링크는 그대로 유지) -->
+      <div class="mrt-row" id="mx-line">
+        <div class="mrt-head">
+          <span class="mrt-name">마이리얼트립</span>
+          <span class="mrt-note">항공·투어·eSIM 최저가</span>
+          <span class="mrt-pr">제휴</span>
+        </div>
+        <div class="mrt-btns">
+          <a class="mrt-btn" id="mx-air" href="https://www.myrealtrip.com/main/flights?routeType=oversea&mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">항공권</a>
+          <a class="mrt-btn" id="mx-tour" href="https://www.myrealtrip.com/main/experiences?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">투어·패스</a>
+          <a class="mrt-btn" id="mx-esim" href="https://www.myrealtrip.com/mysim?mylink_id=10161806&utm_source=mktpartner&t_scope=604800" target="_blank" rel="noopener sponsored">eSIM</a>
+        </div>
       </div>
       <!-- 트립닷컴 공식 할인쿠폰 (제휴 추적 링크 · 접이식) -->
       <details class="fold coupon-fold" id="coupon-fold">
@@ -308,6 +311,47 @@
       </details>
       <div class="fxcalc-note receipt-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수(렌터카는 24시간 단위라 숙박일수)의 예상치예요. 인원을 바꾸면 항공·객실·차량 대수를 다시 계산해 1인당까지 보여 드리고, 결제 금액은 예약 화면이 기준입니다.</div>
     </div>
+
+    <!-- ==================== 최저가 가격 알림 신청 (2026-12-17 · 무료 FormSubmit) ==================== -->
+    <section class="price-alert-box" id="price-alert-box" aria-labelledby="pa-title">
+      <div class="pa-head">
+        <span class="pa-badge">무료 알림</span>
+        <h3 class="pa-title" id="pa-title">이 노선 최저가, 떨어지면 알려드릴까요?</h3>
+        <p class="pa-sub">보고 있는 노선·날짜와 연락처만 남겨 주세요. 하루 한 번 가격을 확인해서 목표가에 가까워지면 안내해 드려요.</p>
+      </div>
+      <form class="pa-form" id="price-alert-form" novalidate>
+        <div class="pa-grid">
+          <label class="pa-field"><span>출발 공항</span>
+            <select id="pa-dep" name="출발공항">
+              <option value="CJJ|청주">청주 (CJJ)</option>
+              <option value="KWJ|광주">광주 (KWJ)</option>
+              <option value="PUS|김해/부산">김해/부산 (PUS)</option>
+              <option value="SEL|인천·김포">인천·김포 (SEL)</option>
+            </select>
+          </label>
+          <label class="pa-field"><span>도착 도시</span>
+            <select id="pa-arr" name="도착도시">
+              <option value="CJU|제주">제주 (CJU)</option>
+              <option value="GMP|서울·김포">서울·김포 (GMP)</option>
+              <option value="FUK|후쿠오카">후쿠오카 (FUK)</option>
+              <option value="TYO|도쿄">도쿄 (TYO)</option>
+              <option value="KIX|오사카">오사카 (KIX)</option>
+              <option value="SHA|상하이">상하이 (SHA)</option>
+              <option value="TAO|칭다오">칭다오 (TAO)</option>
+              <option value="TPE|타이베이">타이베이 (TPE)</option>
+              <option value="BKK|방콕">방콕 (BKK)</option>
+              <option value="DAD|다낭">다낭 (DAD)</option>
+            </select>
+          </label>
+          <label class="pa-field"><span>가는 날</span><input type="date" id="pa-out" name="가는날" value="2027-01-19" min="2026-12-17"></label>
+          <label class="pa-field"><span>오는 날</span><input type="date" id="pa-in" name="오는날" value="2027-01-21" min="2026-12-17"></label>
+          <label class="pa-field"><span>목표가 (선택)</span><input type="text" inputmode="numeric" id="pa-target" name="목표가" placeholder="예: 250,000원"></label>
+          <label class="pa-field"><span>연락처</span><input type="text" id="pa-contact" name="연락처" placeholder="이메일 또는 카톡 ID" autocomplete="on"></label>
+        </div>
+        <button class="btn primary pa-submit" type="submit" id="pa-submit">가격 알림 신청하기</button>
+        <p class="pa-note" id="pa-msg" role="status" aria-live="polite">연락처는 가격 알림 발송에만 쓰고 다른 곳에 넘기지 않아요.</p>
+      </form>
+    </section>
 
     <details class="fold tips-card" id="tips-fold">
       <summary class="fold-sum">
@@ -5810,6 +5854,7 @@
     parents: { people: 3, hotel: 'family', car: 'big', food: 'parents' }
   };
   let trCombo = Object.assign({}, TR_PRESETS.normal);
+  let trActiveMode = 'normal';   // 지금 영수증에 적용된 카드('normal'·'parents') — 아래 줄에서 조건을 바꿔도 선택 강조가 유지된다
   let trLast = null;   // 마지막으로 그린 노선·날짜(조합만 바꿀 때 다시 그림)
   const trFamily = window.DAMOYO_FAMILY || {};
   const trCarBig = window.DAMOYO_CAR_BIG || {};
@@ -5825,14 +5870,15 @@
     return { total: 0, perPerson: 0, nights: 1, days: 2, hotelPax: 2, transferCars: 0 };
   }
 
-  /* 고른 노선·날짜 + 지금 조합으로 영수증 계산 입력을 만든다. */
-  function trBuildOpt(code, c) {
+  /* 고른 노선·날짜 + 조합(기본은 지금 조합)으로 영수증 계산 입력을 만든다. */
+  function trBuildOpt(code, c, combo) {
     const d = BUNDLE[code];
     if (!d) return null;
+    const cb = combo || trCombo;
     const fam = trFamily[code] || null;
     const big = trCarBig[code] || null;
-    const useFam = trCombo.hotel === 'family' && fam;
-    const useBig = trCombo.car === 'big' && big;
+    const useFam = cb.hotel === 'family' && fam;
+    const useBig = cb.car === 'big' && big;
     const h = useFam ? fam : d.hotel;
     const car = useBig ? big : d.car;
     return {
@@ -5844,35 +5890,47 @@
       hotelAccess: h.access, hotelKey: h.key,
       hotelPax: useFam ? 4 : 2, hotelId: (useFam && fam.id) ? fam.id : '',
       carPerDay: car.perDay, carLabel: car.label, carNote: car.note, carKind: car.kind,
-      people: trCombo.people,
+      people: cb.people,
       familyOn: !!useFam, bigOn: !!useBig
     };
   }
 
-  /* 두 프리셋의 총액·1인당을 같은 계산식으로 구해 좌우 카드에 쓴다. */
+  /* 카드 한 장이 쓸 조합 — 활성 카드는 지금 조합 그대로, 반대편 카드는 그 프리셋(인원만 지금 인원).
+     그래서 인원을 바꾸면 두 카드가 같이 다시 계산되고, 숙소·차량을 바꾸면 활성 카드가 영수증과 같은 값을 보여 준다. */
+  function trSideCombo(key) {
+    const v = TR_PRESETS[key];
+    const active = key === trActiveMode;
+    return {
+      people: trCombo.people,
+      hotel: active ? trCombo.hotel : v.hotel,
+      car: active ? trCombo.car : v.car,
+      food: active ? trCombo.food : v.food
+    };
+  }
+
+  /* 카드에 보여 줄 옵션 요약 — 실제로 적용된 숙소·차량(데이터가 없어 프리셋이 안 먹은 경우 포함)을 그대로 적는다. */
+  function trSideOptText(opt, combo) {
+    const hotelTxt = opt.familyOn ? '방 2개+' : '감성 숙소';
+    const carTxt = opt.carKind === 'transfer'
+      ? (opt.bigOn ? '공항 픽업' : '대중교통 패스')
+      : (opt.bigOn ? 'SUV·승합' : '승용');
+    const foodTxt = combo.food === 'parents' ? '부모님 집' : '일반 맛집';
+    return hotelTxt + ' · ' + carTxt + ' · ' + foodTxt;
+  }
+
+  /* 두 카드의 총액·1인당을 지금 인원수 기준으로 구해 좌우 카드에 쓴다. */
   function trSides(code, c) {
-    const d = BUNDLE[code];
-    if (!d) return null;
+    if (!BUNDLE[code]) return null;
     return ['normal', 'parents'].map(k => {
-      const v = TR_PRESETS[k];
-      const fam = trFamily[code] || null;
-      const big = trCarBig[code] || null;
-      const h = (v.hotel === 'family' && fam) ? fam : d.hotel;
-      const car = (v.car === 'big' && big) ? big : d.car;
-      const opt = {
-        flight: d.flight, hotelPerNight: h.perNight, carPerDay: car.perDay,
-        carKind: car.kind, carLabel: car.label,
-        outD: c.outD, inD: c.inD, hotelPax: (v.hotel === 'family' && fam) ? 4 : 2
-      };
-      const t = trPeopleCost(opt, v.people);
-      return { key: k, v: v, t: t, hotel: h, car: car };
+      const combo = trSideCombo(k);
+      const opt = trBuildOpt(code, c, combo);
+      const t = trPeopleCost(opt, combo.people);
+      return { key: k, combo: combo, opt: opt, t: t };
     });
   }
 
   function trIsOn(key) {
-    const v = TR_PRESETS[key];
-    return trCombo.people === v.people && trCombo.hotel === v.hotel &&
-      trCombo.car === v.car && trCombo.food === v.food;
+    return key === trActiveMode;
   }
 
   function trRenderCompare(code, c) {
@@ -5887,15 +5945,13 @@
     trPair.hidden = false;
     if (trBar) trBar.classList.remove('tr-nodata');
     trPair.innerHTML = sides.map(s => {
-      const on = trIsOn(s.key);
+      const on = s.key === trActiveMode;
       const name = s.key === 'normal' ? '일반여행' : '효도여행';
-      const optTxt = s.key === 'normal'
-        ? ('감성 숙소 · ' + (s.car.kind === 'transfer' ? '대중교통 패스' : '승용') + ' · 일반 맛집')
-        : ('방 2개+ · ' + (s.car.kind === 'transfer' ? '공항 픽업' : 'SUV·승합') + ' · 부모님 집');
+      const badge = s.combo.people + '인' + (on ? ' · 선택' : '');
       return '<button class="tr-card' + (on ? ' on' : '') + '" type="button" data-side="' + s.key +
         '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<span class="tr-card-h"><b>' + name + '</b><i>' + s.v.people + '인</i></span>' +
-        '<span class="tr-card-opt">' + optTxt + '</span>' +
+        '<span class="tr-card-h"><b>' + name + '</b><i>' + badge + '</i></span>' +
+        '<span class="tr-card-opt">' + trSideOptText(s.opt, s.combo) + '</span>' +
         '<span class="tr-card-total">' + trWon(s.t.total) + '</span>' +
         '<span class="tr-card-sub">1인 ' + trWon(s.t.perPerson) + ' · ' + s.t.nights + '박' + s.t.days + '일</span>' +
         '</button>';
@@ -5939,7 +5995,7 @@
     if (trNote) {
       trNote.textContent = trCombo.hotel === 'family'
         ? '방 2개+ 숙소는 트립닷컴 2베드룸 실조회값(성인 4인 1실)이라 3~4인 가족에 맞습니다. 지도는 감성 숙소 기준이에요.'
-        : '위 카드를 누르면 그 조합이 적용됩니다 — 아래에서 한 줄만 바꿔 섞어도 바로 다시 계산해요.';
+        : '위 카드를 누르면 그 조합이 적용돼요 — 아래에서 인원·숙소·차량을 바꾸면 선택된 카드와 영수증이 같이 다시 계산됩니다.';
     }
   }
 
@@ -5954,8 +6010,8 @@
       const preset = t.closest ? t.closest('[data-preset]') : null;
       const side = t.closest ? t.closest('[data-side]') : null;
       const optBtn = t.closest ? t.closest('.tr-opts [data-v]') : null;
-      if (preset) { trCombo = Object.assign({}, TR_PRESETS[preset.dataset.preset]); trRerender(); return; }
-      if (side) { trCombo = Object.assign({}, TR_PRESETS[side.dataset.side]); trRerender(); return; }
+      if (preset) { trActiveMode = preset.dataset.preset; trCombo = Object.assign({}, TR_PRESETS[preset.dataset.preset]); trRerender(); return; }
+      if (side) { trActiveMode = side.dataset.side; trCombo = Object.assign({}, TR_PRESETS[side.dataset.side]); trRerender(); return; }
       if (optBtn) {
         const group = optBtn.closest('.tr-opts').dataset.opt;
         trCombo[group] = optBtn.dataset.v;
@@ -6564,6 +6620,126 @@
     });
     renderFav();
   });
+
+  /* ==================== 최저가 가격 알림 신청 (무료 FormSubmit 전송) ==================== */
+  (function () {
+    const box = document.getElementById('price-alert-box');
+    const form = document.getElementById('price-alert-form');
+    if (!box || !form) return;
+    const dep = document.getElementById('pa-dep');
+    const arr = document.getElementById('pa-arr');
+    const outEl = document.getElementById('pa-out');
+    const inEl = document.getElementById('pa-in');
+    const targetEl = document.getElementById('pa-target');
+    const contactEl = document.getElementById('pa-contact');
+    const msg = document.getElementById('pa-msg');
+    const btn = document.getElementById('pa-submit');
+    const NOTE = '연락처는 가격 알림 발송에만 쓰고 다른 곳에 넘기지 않아요.';
+    const FORM_URL = 'https://formsubmit.co/ajax/zxzx0617@naver.com';
+    let sending = false;
+
+    function setMsg(text, kind) {
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = 'pa-note' + (kind ? ' ' + kind : '');
+    }
+
+    /* 위 검색기에서 고른 노선·날짜를 그대로 채워 둔다(방문자가 다시 고르지 않게). */
+    function syncFromFinder() {
+      const fdep = document.getElementById('f-dep');
+      const farr = document.getElementById('f-arr');
+      const fout = document.getElementById('f-out');
+      const fin = document.getElementById('f-in');
+      if (fdep && dep) dep.value = fdep.value;
+      if (farr && arr) arr.value = farr.value;
+      if (fout && outEl && fout.value) outEl.value = fout.value;
+      if (fin && inEl && fin.value) inEl.value = fin.value;
+    }
+    syncFromFinder();
+    ['f-dep', 'f-arr', 'f-out', 'f-in'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', syncFromFinder);
+    });
+
+    function optLabel(sel) {
+      if (!sel) return '';
+      const o = sel.options[sel.selectedIndex];
+      return o ? o.textContent.trim() : sel.value;
+    }
+    function wonText(text) {
+      const n = String(text || '').replace(/[^0-9]/g, '');
+      return n ? Number(n).toLocaleString('ko-KR') + '원' : '';
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (sending) return;
+      const depTxt = optLabel(dep);
+      const arrTxt = optLabel(arr);
+      const outD = outEl ? outEl.value : '';
+      const inD = inEl ? inEl.value : '';
+      const contact = ((contactEl && contactEl.value) || '').trim();
+      const target = targetEl ? targetEl.value.trim() : '';
+      if (!contact) {
+        setMsg('연락처(이메일 또는 카톡 ID)를 적어 주세요.', 'err');
+        if (contactEl) contactEl.focus();
+        return;
+      }
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+      const isKakao = /^[A-Za-z0-9._-]{3,}$/.test(contact);
+      if (!isEmail && !isKakao) {
+        setMsg('이메일 주소나 카톡 ID를 다시 확인해 주세요.', 'err');
+        if (contactEl) contactEl.focus();
+        return;
+      }
+      if (!outD || !inD) {
+        setMsg('가는 날과 오는 날을 골라 주세요.', 'err');
+        return;
+      }
+      if (inD <= outD) {
+        setMsg('오는 날은 가는 날보다 뒤여야 해요.', 'err');
+        return;
+      }
+
+      const goal = wonText(target);
+      const payload = {
+        _subject: '[다모여 가격알림] ' + depTxt + ' → ' + arrTxt + ' ' + outD + '~' + inD,
+        _captcha: 'false',
+        _template: 'table',
+        '노선': depTxt + ' → ' + arrTxt,
+        '가는 날': outD,
+        '오는 날': inD,
+        '목표가': goal || '미지정',
+        '연락처': contact,
+        '신청 페이지': location.href
+      };
+      if (isEmail) payload._replyto = contact;
+
+      sending = true;
+      if (btn) { btn.disabled = true; btn.textContent = '신청 중…'; }
+      setMsg('신청을 보내고 있어요…', '');
+
+      fetch(FORM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json().catch(() => ({})).then(data => ({ ok: res.ok, data: data })))
+        .then(({ ok, data }) => {
+          const sent = ok && String((data && data.success) || '').toLowerCase() !== 'false';
+          if (!sent) throw new Error((data && data.message) || 'send failed');
+          setMsg('신청이 접수됐어요! 목표가에 가까워지면 안내해 드릴게요.', 'ok');
+          if (btn) btn.textContent = '신청 완료';
+          form.reset();
+          syncFromFinder();
+        })
+        .catch(() => {
+          setMsg('신청을 보내지 못했어요. 잠시 뒤 다시 눌러 주시거나 카톡방 알림 신청을 이용해 주세요.', 'err');
+          if (btn) { btn.disabled = false; btn.textContent = '가격 알림 신청하기'; }
+        })
+        .finally(() => { sending = false; });
+    });
+  })();
 </script>
   <!-- 공구 상품 상세 팝업 -->
   <div class="gg-modal" id="gg-modal" hidden>

@@ -8,7 +8,7 @@
 <meta name="google-site-verification" content="ezaMkf8AMLjyhBjbRxljdouxNUNq9G1uZFgO8tlQkrw" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>남들과 다른 당신의 모든여행, 다모여</title>
-<meta name="description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 여행용품 공구·환율·맛집을 한 화면에서 비교하는 여행 대시보드 다모여. 2027년 1~3월 실검증 항공권 가격, 내 날짜로 바로 예매하는 링크, 여행용품 공동구매 11종까지.">
+<meta name="description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 여행용품 공구·환율·맛집을 한 화면에서 비교하는 여행 대시보드 다모여. 2027년 1~3월 실검증 항공권 가격, 내 날짜로 바로 예매하는 링크, 여행용품 공동구매 16종까지.">
 <meta property="og:title" content="다모여 · 남들과 다른 당신의 모든여행">
 <meta property="og:description" content="청주·김해·인천 출발 항공권 최저가와 숙소·렌터카, 여행용품 공구·환율·맛집을 한 화면에서. 2027년 1~3월 실검증 가격과 내 날짜 예매 링크까지.">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261217ui3b">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261217steps">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -40,7 +40,7 @@
   <div class="gonggu-hero">
     <div class="gh-left">
       <span class="gh-badge">공구</span>
-      <b>여행 필수품 공구 11종</b>
+      <b>여행 필수품 공구 16종</b>
       <span>슬링백 · 보스턴백 · 압축파우치 · RFID 여권지갑 · 넥필로우 · 2개↑ 주력상품과 같이 주문 시 배송비 0원</span>
     </div>
     <div class="gh-actions">
@@ -59,6 +59,14 @@
 
   <!-- ==================== TAB 1: TRAVEL ==================== -->
   <section id="tab-travel">
+    <div class="step-head step-first">
+      <span class="step-badge">STEP 1</span>
+      <div class="step-head-txt">
+        <h2 class="step-title">날짜 · 노선 고르기</h2>
+        <p class="step-sub">내 날짜로 항공·숙소·렌트카 최저가 비교</p>
+      </div>
+    </div>
+
     <div class="finder-box">
       <div class="finder-title">
         <span>내 날짜로 항공·숙소·렌트카 최저가 비교</span>
@@ -112,6 +120,14 @@
     </div>
 
     <!-- ALL-IN-ONE BUNDLE RECEIPT (항공+호텔+렌터카·교통) -->
+    <div class="step-head">
+      <span class="step-badge">STEP 2</span>
+      <div class="step-head-txt">
+        <h2 class="step-title">올인원 3종 영수증 · 바로 예매</h2>
+        <p class="step-sub">일반 vs 효도 · 인원/숙소/차량 조합 · 트립닷컴 · 마이리얼트립 예매</p>
+      </div>
+    </div>
+
     <div class="finder-box" id="bundle-box">
       <div class="finder-title">
         <span>올인원 3종 영수증</span>
@@ -216,78 +232,6 @@
         </span>
         <span class="ab-go">알림 신청</span>
       </a>
-      <!-- 원스톱 여행팩 — 도착 도시를 바꾸면 이 카드가 그 도시 기준으로 바로 바뀝니다 -->
-      <section class="pack" id="trip-pack" aria-live="polite" aria-label="선택한 여행지 원스톱 여행팩">
-        <div class="pack-head">
-          <span class="pk-title"><b id="pack-city">오사카</b> 원스톱 여행팩</span>
-          <span class="pack-flag" id="pack-flag">일본</span>
-        </div>
-
-        <div class="pack-block">
-          <div class="pb-head">
-            <span class="pb-title">현지 통화 · 권장 환전</span>
-            <button class="pb-link" type="button" id="pack-fx-go">환전 계산기 →</button>
-          </div>
-          <div id="pack-fx"></div>
-        </div>
-
-        <div class="pack-block">
-          <div class="pb-head">
-            <span class="pb-title" id="pack-food-title">이 도시 대표 맛집</span>
-            <button class="pb-link" type="button" id="pack-food-go">맛집 탭에서 전체 보기 →</button>
-          </div>
-          <ul class="pack-food" id="pack-food"></ul>
-        </div>
-        <div class="pack-block">
-          <div class="pb-head">
-            <span class="pb-title">이 도시 마사지·스파</span>
-            <button class="pb-link" type="button" id="pack-spa-go">마사지 탭에서 전체 보기 →</button>
-          </div>
-          <ul class="pack-food" id="pack-spa"></ul>
-        </div>
-
-        <div class="pack-block">
-          <div class="pb-head">
-            <span class="pb-title">이 여행지 맞춤 공구템</span>
-            <button class="pb-link" type="button" id="pack-gonggu-all">공구 11종 전체 →</button>
-          </div>
-        <div class="pack-gonggu" id="pack-gonggu">
-          <!-- 공구 신청 링크는 파일에 그대로 적어 둡니다(미니앱은 파일에 적힌 링크만 열립니다). 도시에 맞는 세트 하나만 보입니다. -->
-          <div class="pk-gg-set" data-gg-set="jp" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 인파 많은 도심에서 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>메모리폼 넥필로우</b><small>9,900원 · 장거리 비행 목 받침</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="메모리폼 넥필로우">신청</a></div>
-          </div>
-          <div class="pk-gg-set" data-gg-set="cn" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 와이탄·야시장 인파 대비</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 짐 부피 50%↓</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
-          </div>
-          <div class="pk-gg-set" data-gg-set="tw" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 보스턴백 38L</b><small>14,900원 · 2박3일 기내용</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 보스턴백 38L">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 캐리어 짐 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
-          </div>
-          <div class="pk-gg-set" data-gg-set="sea" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>방수 세면파우치 2개 묶음</b><small>8,900원 · 젖은 옷·수영복 분리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="방수 세면파우치 2개 묶음">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 해변·야시장 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 물놀이 후 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
-          </div>
-          <div class="pk-gg-set" data-gg-set="kr" hidden>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 보스턴백 38L</b><small>14,900원 · 렌터카 트렁크 2박3일</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 보스턴백 38L">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 짐 부피 50%↓</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
-            <div class="pk-gg"><span class="pk-gg-txt"><b>메모리폼 넥필로우</b><small>9,900원 · 장거리 이동 목 받침</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="메모리폼 넥필로우">신청</a></div>
-          </div>
-        </div>
-        </div>
-
-        <div class="pack-block pb-tips">
-          <div class="pb-head"><span class="pb-title">현지 필수 꿀팁</span><span class="pb-tip-badge">놓고 가면 손해</span></div>
-          <ul class="pack-tips" id="pack-tips"></ul>
-        </div>
-
-        <div class="pack-foot" id="pack-total"></div>
-      </section>
       <details id="bundle-hotel-card" class="hotel-card subfold" open>
         <summary id="bundle-hotel-summary">어떤 호텔이길래 이 가격이지? — 리뷰 보기</summary>
         <div id="bundle-hotel-body" class="hotel-body"></div>
@@ -310,6 +254,14 @@
         </div>
       </details>
       <div class="fxcalc-note receipt-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수(렌터카는 24시간 단위라 숙박일수)의 예상치예요. 인원을 바꾸면 항공·객실·차량 대수를 다시 계산해 1인당까지 보여 드리고, 결제 금액은 예약 화면이 기준입니다.</div>
+    </div>
+
+    <div class="step-head">
+      <span class="step-badge">STEP 3</span>
+      <div class="step-head-txt">
+        <h2 class="step-title">최저가 알림 · 여행지 맞춤 팩</h2>
+        <p class="step-sub">가격 알림 신청 + 도착 도시 원스톱 여행팩 (환전·맛집·마사지·공구·꿀팁)</p>
+      </div>
     </div>
 
     <!-- ==================== 최저가 가격 알림 신청 (2026-12-17 · 무료 FormSubmit) ==================== -->
@@ -352,6 +304,88 @@
         <p class="pa-note" id="pa-msg" role="status" aria-live="polite">연락처는 가격 알림 발송에만 쓰고 다른 곳에 넘기지 않아요.</p>
       </form>
     </section>
+
+
+      <!-- 원스톱 여행팩 — 도착 도시를 바꾸면 이 카드가 그 도시 기준으로 바로 바뀝니다 -->
+      <section class="pack" id="trip-pack" aria-live="polite" aria-label="선택한 여행지 원스톱 여행팩">
+        <div class="pack-head">
+          <span class="pk-title"><b id="pack-city">오사카</b> 원스톱 여행팩</span>
+          <span class="pack-flag" id="pack-flag">일본</span>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">현지 통화 · 권장 환전</span>
+            <button class="pb-link" type="button" id="pack-fx-go">환전 계산기 →</button>
+          </div>
+          <div id="pack-fx"></div>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title" id="pack-food-title">이 도시 대표 맛집</span>
+            <button class="pb-link" type="button" id="pack-food-go">맛집 탭에서 전체 보기 →</button>
+          </div>
+          <ul class="pack-food" id="pack-food"></ul>
+        </div>
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">이 도시 마사지·스파</span>
+            <button class="pb-link" type="button" id="pack-spa-go">마사지 탭에서 전체 보기 →</button>
+          </div>
+          <ul class="pack-food" id="pack-spa"></ul>
+        </div>
+
+        <div class="pack-block">
+          <div class="pb-head">
+            <span class="pb-title">이 여행지 맞춤 공구템</span>
+            <button class="pb-link" type="button" id="pack-gonggu-all">공구 16종 전체 →</button>
+          </div>
+        <div class="pack-gonggu" id="pack-gonggu">
+          <!-- 공구 신청 링크는 파일에 그대로 적어 둡니다(미니앱은 파일에 적힌 링크만 열립니다). 도시에 맞는 세트 하나만 보입니다. -->
+          <div class="pk-gg-set" data-gg-set="jp" hidden>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 인파 많은 도심에서 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>메모리폼 넥필로우</b><small>9,900원 · 장거리 비행 목 받침</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="메모리폼 넥필로우">신청</a></div>
+          </div>
+          <div class="pk-gg-set" data-gg-set="cn" hidden>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 와이탄·야시장 인파 대비</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 짐 부피 50%↓</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
+          </div>
+          <div class="pk-gg-set" data-gg-set="tw" hidden>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 보스턴백 38L</b><small>14,900원 · 2박3일 기내용</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 보스턴백 38L">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 캐리어 짐 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>RFID 차단 여권지갑 2개 세트</b><small>12,900원 · 스키밍 차단 가죽 케이스</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="RFID 차단 여권지갑 2개 세트">신청</a></div>
+          </div>
+          <div class="pk-gg-set" data-gg-set="sea" hidden>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>방수 세면파우치 2개 묶음</b><small>8,900원 · 젖은 옷·수영복 분리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="방수 세면파우치 2개 묶음">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>도난방지 방수 슬링백·크로스백</b><small>14,900원 · 해변·야시장 몸 앞 휴대</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="도난방지 방수 슬링백·크로스백">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 물놀이 후 정리</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
+          </div>
+          <div class="pk-gg-set" data-gg-set="kr" hidden>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 보스턴백 38L</b><small>14,900원 · 렌터카 트렁크 2박3일</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 보스턴백 38L">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>여행용 압축·정리 파우치 6종 세트</b><small>11,900원 · 짐 부피 50%↓</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="여행용 압축·정리 파우치 6종 세트">신청</a></div>
+            <div class="pk-gg"><span class="pk-gg-txt"><b>메모리폼 넥필로우</b><small>9,900원 · 장거리 이동 목 받침</small></span><a class="pk-gg-go" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-pack-item="메모리폼 넥필로우">신청</a></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="pack-block pb-tips">
+          <div class="pb-head"><span class="pb-title">현지 필수 꿀팁</span><span class="pb-tip-badge">놓고 가면 손해</span></div>
+          <ul class="pack-tips" id="pack-tips"></ul>
+        </div>
+
+        <div class="pack-foot" id="pack-total"></div>
+      </section>
+
+    <div class="step-head">
+      <span class="step-badge">STEP 4</span>
+      <div class="step-head-txt">
+        <h2 class="step-title">1~3월 실검증 참고 가격표 · 노선 카드</h2>
+        <p class="step-sub">미리 조회해 둔 하단 접이식 참고 영역 — 카드를 누르면 STEP 1·2에 그대로 들어갑니다</p>
+      </div>
+    </div>
 
     <details class="fold tips-card" id="tips-fold">
       <summary class="fold-sum">
@@ -4714,15 +4748,15 @@
       </a>
 
       <div class="gg-notice" data-store="gonggu">
-        <b>배송비</b> — 세트·묶음과 단품 모두 <b>무료배송</b>이 기본이고, 휴대용 칫솔케이스는 <b>2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원</b>입니다.
+        <b>배송비</b> — 세트·묶음과 일반 단품은 <b>무료배송</b>이고, 추가템(여행용 미니 샤워기 정수필터 3P · 모노리빙 압축 일회용 수건 14P)은 <b>주력상품과 같이 주문하시면 배송비 0원</b>입니다.
       </div>
     </div>
 
     <section class="gg-sec gg-sec-set" aria-labelledby="gg-sec-set-h">
       <h3 class="gg-sec-head" id="gg-sec-set-h">
         <span>세트 · 묶음 특가</span>
-        <span class="gg-sec-n">4종</span>
-        <span class="gg-sec-d">2개 이상·묶음으로 담으면 배송비 0원</span>
+        <span class="gg-sec-n">9종</span>
+        <span class="gg-sec-d">묶음으로 담으면 더 쌉니다 · 무료배송</span>
       </h3>
       <div class="cards-grid">
       <article class="card" data-store="gonggu">
@@ -4746,20 +4780,20 @@
       </article>
       <article class="card" data-store="gonggu">
         <div class="gg-photo-wrap">
-          <img class="gg-photo" src="img/gonggu-6.jpg" alt="휴대용 칫솔케이스 5개 세트 실제 상품 사진" loading="lazy" width="600" height="600" onclick="ggModalOpen(this.closest('.card'))">
+          <img class="gg-photo" src="img/gonggu-6.jpg?v=20261217g16" alt="투톤 파스텔 캡슐 칫솔케이스 4개 세트 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
           <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
         </div>
         <div class="card-top">
           <span class="tag dom">세트 #2</span>
           <div class="price-box">
-            <div class="price-main">5,900원</div>
-            <div class="price-sub">2개↑ · 주력상품 동반 시 배송비 0원</div>
+            <div class="price-main">9,900원</div>
+            <div class="price-sub">4개 세트 · 무료배송</div>
           </div>
         </div>
-        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">휴대용 칫솔케이스 5개 세트</h2>
-        <div class="card-meta">칫솔·치약을 위생적으로 담는 슬림 케이스 5개. 가족·동행 인원만큼 나눠 쓰고 기내·욕실 어디서나. <b>2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원</b>.</div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">투톤 파스텔 캡슐 칫솔케이스 4개 세트</h2>
+        <div class="card-meta">칫솔과 치약이 한 번에 들어가는 깔끔한 투톤 캡슐형 4개 세트. 뚜껑을 열면 바로 꺼내 쓰고, 가족·동행 인원만큼 나눠 씁니다. <b>무료배송</b>.</div>
         <div class="btn-row">
-          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="휴대용 칫솔케이스 5개 세트">오픈채팅으로 신청하기</a>
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="투톤 파스텔 캡슐 칫솔케이스 4개 세트">오픈채팅으로 신청하기</a>
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
@@ -4801,6 +4835,63 @@
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-11.jpg" alt="실리콘 여행 소분용기 3종 + 전용파우치 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag cn">세트 #5</span>
+          <div class="price-box">
+            <div class="price-main">6,900원</div>
+            <div class="price-sub">13% 할인 · 시중 7,900원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">실리콘 여행 소분용기 3종 + 전용파우치</h2>
+        <div class="card-meta">실리콘 여행용 공병 3종(60ml·90ml)과 전용 파우치 세트. 샴푸·로션·세럼을 나눠 담아 기내 반입에도 편하고, 다 쓰면 접어 한쪽에 넣어 둡니다. <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="실리콘 여행 소분용기 3종 + 전용파우치">오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-12.jpg" alt="도시형 휴대 아이젠 2켤레 세트 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag sea">세트 #6</span>
+          <div class="price-box">
+            <div class="price-main">7,900원</div>
+            <div class="price-sub">17% 할인 · 시중 9,500원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">도시형 휴대 아이젠 2켤레 세트</h2>
+        <div class="card-meta">운동화·등산화에 착용하는 휴대용 아이젠 <b>2켤레 세트</b>. 눈길·빙판길 미끄럼을 잡아 주고, 벗어서 가방에 넣어 다닙니다. 겨울 여행·등산 필수템, <b>무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="도시형 휴대 아이젠 2켤레 세트">오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-13.jpg" alt="기내 수면·보습 3종 비행용팩 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag dom">세트 #7</span>
+          <div class="price-box">
+            <div class="price-main">6,900원</div>
+            <div class="price-sub">따로 사면 10,375원 · 무료배송</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">기내 수면·보습 3종 비행용팩 (마스크팩 3매+온열안대 3매+압축타월 3매)</h2>
+        <div class="card-meta">마스크팩 3매 + 온열안대 3매 + 압축타월 3매를 한 팩에 담은 기내 3종 세트. 비행기에서 수면·보습·세안을 한 번에 챙기고, 따로 사면 배송비까지 10,375원인데 <b>6,900원 무료배송</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="기내 수면·보습 3종 비행용팩">오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
       </div>
     </section>
 
@@ -4808,7 +4899,7 @@
       <h3 class="gg-sec-head" id="gg-sec-single-h">
         <span>일반 단품 특가</span>
         <span class="gg-sec-n">7종</span>
-        <span class="gg-sec-d">하나만 골라도 무료배송</span>
+        <span class="gg-sec-d">무료배송 · 추가템은 주력상품 동반 시 0원</span>
       </h3>
       <div class="cards-grid">
       <article class="card" data-store="gonggu">
@@ -4941,6 +5032,44 @@
         <div class="card-meta">바닥이 4발 회전형이라 미끄러지지 않고 혼자 세워 둬도 넘어지지 않는 지팡이. <b>10단계 높이 조절</b>로 키에 맞추고, 부모님 산책·효도여행에 든든합니다. <b>무료배송</b>.</div>
         <div class="btn-row">
           <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="회전형 4발 지팡이 10단">오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-14.jpg" alt="여행용 미니 샤워기 정수필터 3P 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag dom">추가템 #8</span>
+          <div class="price-box">
+            <div class="price-main">3,900원</div>
+            <div class="price-sub">시중 4,830원 · 주력상품 동반 시 배송비 0원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">여행용 미니 샤워기 정수필터 3P</h2>
+        <div class="card-meta">여행용 미니 샤워기 정수 필터 카트리지 3P. 호텔·숙소 샤워물이 걱정될 때 챙겨 쓰는 휴대용 필터입니다. <b>주력상품과 같이 주문하시면 배송비 0원</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="여행용 미니 샤워기 정수필터 3P">오픈채팅으로 신청하기</a>
+          <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
+        </div>
+      </article>
+      <article class="card" data-store="gonggu">
+        <div class="gg-photo-wrap">
+          <img class="gg-photo" src="img/gonggu-15.jpg" alt="모노리빙 압축 일회용 수건 14P 실제 상품 사진" loading="lazy" width="760" height="760" onclick="ggModalOpen(this.closest('.card'))">
+          <span class="gg-photo-note">실제 상품 이미지 · 눌러서 자세히 보기</span>
+        </div>
+        <div class="card-top">
+          <span class="tag dom">추가템 #9</span>
+          <div class="price-box">
+            <div class="price-main">2,900원</div>
+            <div class="price-sub">시중 4,080원 · 주력상품 동반 시 배송비 0원</div>
+          </div>
+        </div>
+        <h2 class="card-title" onclick="ggModalOpen(this.closest('.card'))">모노리빙 압축 일회용 수건 14P</h2>
+        <div class="card-meta">물에 불리면 커지는 압축 일회용 수건 14P. 여행·캠핑·운동 가방에 한 개씩 넣어 두고 꺼내 쓰고 버립니다. <b>주력상품과 같이 주문하시면 배송비 0원</b>.</div>
+        <div class="btn-row">
+          <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer" data-gonggu-item="모노리빙 압축 일회용 수건 14P">오픈채팅으로 신청하기</a>
           <span class="gonggu-hint">상품명이 함께 복사돼요 · 채팅방에 붙여넣기</span>
         </div>
       </article>
@@ -6486,10 +6615,41 @@
              '커버 분리 세탁'],
       ship: '무료배송'
     },
-    '휴대용 칫솔케이스 5개 세트': {
-      spec: ['구성: 칫솔케이스 5개', '칫솔·치약을 위생적으로 담는 슬림 케이스',
-             '가족·동행 인원만큼 나눠 사용'],
-      ship: '2개 이상 주문하거나 주력상품과 같이 주문하시면 배송비 0원'
+    '투톤 파스텔 캡슐 칫솔케이스 4개 세트': {
+      spec: ['구성: 캡슐 칫솔케이스 4개 (투톤 파스텔)',
+             '칫솔과 치약을 한 번에 담는 캡슐형',
+             '가족·동행 인원만큼 나눠 쓰는 4개 세트'],
+      ship: '무료배송'
+    },
+    '실리콘 여행 소분용기 3종 + 전용파우치': {
+      spec: ['구성: 실리콘 공병 3종(60ml·90ml) + 전용 파우치',
+             '샴푸·로션·세럼을 나눠 담는 여행용 소분용기',
+             '다 쓰면 접어 보관 — 기내 반입 사이즈'],
+      ship: '무료배송'
+    },
+    '도시형 휴대 아이젠 2켤레 세트': {
+      spec: ['구성: 휴대용 아이젠 2켤레',
+             '운동화·등산화에 착용하는 미끄럼 방지 아이젠',
+             '겨울 여행·등산에 챙기는 2켤레 세트'],
+      ship: '무료배송'
+    },
+    '기내 수면·보습 3종 비행용팩': {
+      spec: ['구성: 마스크팩 3매 + 온열안대 3매 + 압축타월 3매',
+             '비행기에서 수면·보습·세안을 한 번에 챙기는 기내 3종 세트',
+             '따로 사면 배송비까지 10,375원 — 6,900원 무료배송'],
+      ship: '무료배송'
+    },
+    '여행용 미니 샤워기 정수필터 3P': {
+      spec: ['구성: 여행용 미니 샤워기 정수필터 카트리지 3개',
+             '호텔·숙소 샤워기 필터로 쓰는 휴대용 미니 카트리지',
+             '주력상품과 같이 주문하시면 추가 배송비 0원'],
+      ship: '주력상품과 같이 주문 시 배송비 0원'
+    },
+    '모노리빙 압축 일회용 수건 14P': {
+      spec: ['구성: 압축 일회용 수건 14개입',
+             '물에 불리면 커지는 1회용 수건 — 여행·캠핑·운동용',
+             '주력상품과 같이 주문하시면 추가 배송비 0원'],
+      ship: '주력상품과 같이 주문 시 배송비 0원'
     },
     '방수 세면파우치 2개 묶음': {
       spec: ['구성: 방수 파우치 2개', '안쪽 메쉬 포켓에 소분 용기 고정 · 걸이 고리',

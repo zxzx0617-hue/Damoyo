@@ -271,7 +271,13 @@
         <h3 class="pa-title" id="pa-title">이 노선 최저가, 떨어지면 알려드릴까요?</h3>
         <p class="pa-sub">보고 있는 노선·날짜와 연락처만 남겨 주세요. 하루 한 번 가격을 확인해서 목표가에 가까워지면 안내해 드려요.</p>
       </div>
-      <form class="pa-form" id="price-alert-form" novalidate>
+      <!-- 네이티브 POST: 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다(2026-12-17) -->
+      <form class="pa-form" id="price-alert-form" action="https://formsubmit.co/zxzx0617@naver.com" method="POST" target="_blank" novalidate>
+        <input type="hidden" name="_subject" id="pa-h-subject" value="[다모여 가격알림]">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="pa-h-next" value="https://zxzx0617-hue.github.io/Damoyo/?alert=sent#price-alert-box">
+        <input type="hidden" name="신청 페이지" id="pa-h-page" value="">
         <div class="pa-grid">
           <label class="pa-field"><span>출발 공항</span>
             <select id="pa-dep" name="출발공항">
@@ -298,7 +304,7 @@
           <label class="pa-field"><span>가는 날</span><input type="date" id="pa-out" name="가는날" value="2027-01-19" min="2026-12-17"></label>
           <label class="pa-field"><span>오는 날</span><input type="date" id="pa-in" name="오는날" value="2027-01-21" min="2026-12-17"></label>
           <label class="pa-field"><span>목표가 (선택)</span><input type="text" inputmode="numeric" id="pa-target" name="목표가" placeholder="예: 250,000원"></label>
-          <label class="pa-field"><span>연락처</span><input type="text" id="pa-contact" name="연락처" placeholder="이메일 또는 카톡 ID" autocomplete="on"></label>
+          <label class="pa-field"><span>연락처</span><input type="text" id="pa-contact" name="연락처" placeholder="이메일·휴대폰 번호·카톡 ID" autocomplete="on"></label>
         </div>
         <button class="btn primary pa-submit" type="submit" id="pa-submit">가격 알림 신청하기</button>
         <p class="pa-note" id="pa-msg" role="status" aria-live="polite">연락처는 가격 알림 발송에만 쓰고 다른 곳에 넘기지 않아요.</p>
@@ -6795,8 +6801,18 @@
     const msg = document.getElementById('pa-msg');
     const btn = document.getElementById('pa-submit');
     const NOTE = '연락처는 가격 알림 발송에만 쓰고 다른 곳에 넘기지 않아요.';
-    const FORM_URL = 'https://formsubmit.co/ajax/zxzx0617@naver.com';
+    const FORM_ACTION = 'https://formsubmit.co/zxzx0617@naver.com';
+    const NEXT_LIVE = 'https://zxzx0617-hue.github.io/Damoyo/?alert=sent#price-alert-box';
+    /* 라이브에서는 지금 주소로, 미리보기에서는 라이브 주소로 돌려보낸다. */
+    const NEXT_URL = /(^|\.)github\.io$/.test(location.hostname)
+      ? location.origin + location.pathname + '?alert=sent#price-alert-box'
+      : NEXT_LIVE;
     let sending = false;
+
+    /* fetch(ajax)는 Cloudflare 403에 막혀서, 네이티브 form POST로 바꿨다(2026-12-17). */
+    form.setAttribute('action', FORM_ACTION);
+    form.setAttribute('method', 'POST');
+    form.setAttribute('target', '_blank');
 
     function setMsg(text, kind) {
       if (!msg) return;
@@ -6820,6 +6836,18 @@
       const el = document.getElementById(id);
       if (el) el.addEventListener('change', syncFromFinder);
     });
+
+    /* FormSubmit이 _next로 돌려보낸 화면(?alert=sent) — 접수 안내를 띄우고 알림 칸으로 데려온다. */
+    (function showReturnedNotice() {
+      if (!/[?&]alert=sent\b/.test(String(location.search || ''))) return;
+      try { if (typeof activateTab === 'function') activateTab('travel'); } catch (e) {}
+      setMsg('신청이 접수됐어요! 첫 신청이라면 네이버 메일함에서 인증 링크를 확인해 주세요.', 'ok');
+      if (btn) { btn.disabled = false; btn.textContent = '신청 완료'; }
+      setTimeout(() => {
+        try { if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' }); } catch (e) {}
+      }, 80);
+      try { history.replaceState(history.state, '', location.pathname + '#price-alert-box'); } catch (e) {}
+    })();
 
     function optLabel(sel) {
       if (!sel) return '';
@@ -6845,10 +6873,20 @@
         if (contactEl) contactEl.focus();
         return;
       }
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-      const isKakao = /^[A-Za-z0-9._-]{3,}$/.test(contact);
-      if (!isEmail && !isKakao) {
-        setMsg('이메일 주소나 카톡 ID를 다시 확인해 주세요.', 'err');
+      /* 연락처는 이메일·휴대폰 번호·카톡 ID·한글 닉네임 무엇이든 받는다(2026-12-17 완화).
+         010-1234-5678, 010 1234 5678처럼 구분 기호가 섞여도 통과한다. */
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+      const hasAt = contact.indexOf('@') >= 0;
+      const phoneDigits = contact.replace(/[\s\-().]/g, '');
+      const isPhone = /^0\d{8,10}$/.test(phoneDigits);
+      const isKakaoOrName = !hasAt && contact.replace(/\s+/g, '').length >= 2;
+      if (hasAt && !isEmail) {
+        setMsg('이메일 주소를 다시 확인해 주세요 (예: name@example.com).', 'err');
+        if (contactEl) contactEl.focus();
+        return;
+      }
+      if (!isEmail && !isPhone && !isKakaoOrName) {
+        setMsg('연락처를 다시 확인해 주세요. 이메일·휴대폰 번호·카톡 ID 중 무엇이든 괜찮아요.', 'err');
         if (contactEl) contactEl.focus();
         return;
       }
@@ -6862,48 +6900,51 @@
       }
 
       const goal = wonText(target);
-      const payload = {
-        _subject: '[다모여 가격알림] ' + depTxt + ' → ' + arrTxt + ' ' + outD + '~' + inD,
-        _captcha: 'false',
-        _template: 'table',
-        '노선': depTxt + ' → ' + arrTxt,
-        '가는 날': outD,
-        '오는 날': inD,
-        '목표가': goal || '미지정',
-        '연락처': contact,
-        '신청 페이지': location.href
+      const setHidden = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
       };
-      if (isEmail) payload._replyto = contact;
+      setHidden('pa-h-subject', '[다모여 가격알림] ' + depTxt + ' → ' + arrTxt + ' ' + outD + '~' + inD);
+      setHidden('pa-h-next', NEXT_URL);
+      setHidden('pa-h-page', location.href);
+
+      /* 화면 칸의 원시값('CJJ|청주') 대신 읽기 좋은 문장만 메일로 가도록,
+         숨은 칸을 새로 붙이고 화면 칸의 name은 잠시 뗀다. */
+      form.querySelectorAll('[data-pa-dyn]').forEach(n => { if (n.parentNode) n.parentNode.removeChild(n); });
+      const addHidden = (name, value) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        input.setAttribute('data-pa-dyn', '1');
+        form.appendChild(input);
+      };
+      addHidden('노선', depTxt + ' → ' + arrTxt);
+      addHidden('가는 날', outD);
+      addHidden('오는 날', inD);
+      addHidden('목표가', goal || '미지정');
+      addHidden('연락처', contact);
+      if (isEmail) addHidden('_replyto', contact);
+      ['pa-dep', 'pa-arr', 'pa-out', 'pa-in', 'pa-target', 'pa-contact'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.removeAttribute('name');
+      });
 
       sending = true;
-      if (btn) { btn.disabled = true; btn.textContent = '신청 중…'; }
-      setMsg('신청을 보내고 있어요…', '');
-
-      const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
-      const fd = new FormData();
-      Object.keys(payload).forEach(k => fd.append(k, payload[k]));
-
-      fetch(FORM_URL, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: fd,
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(res => res.json().catch(() => ({})).then(data => ({ ok: res.ok, data: data })))
-        .then(({ ok, data }) => {
-          const sent = ok && String((data && data.success) || '').toLowerCase() !== 'false';
-          if (!sent) throw new Error((data && data.message) || 'send failed');
-          setMsg('신청이 접수됐어요! 목표가에 가까워지면 안내해 드릴게요.', 'ok');
-          if (btn) btn.textContent = '신청 완료';
-          form.reset();
-          syncFromFinder();
-        })
-        .catch(() => {
-          setMsg('신청이 바로 안 보내졌어요. 잠시 뒤 다시 눌러 주시거나, 급하면 zxzx0617@naver.com 으로 노선·날짜를 보내주세요.', 'err');
-          if (btn) { btn.disabled = false; btn.textContent = '가격 알림 신청하기'; }
-        })
-        .finally(() => { if (timer) clearTimeout(timer); sending = false; });
+      if (btn) { btn.disabled = true; btn.textContent = '신청 보내는 중…'; }
+      setMsg('신청서를 보내는 중이에요. 새 탭에서 전송이 끝나면 접수 안내가 떠요.', '');
+      try {
+        form.submit();   // 네이티브 POST — fetch와 달리 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다
+        setMsg('새 탭에서 전송 중이에요. 그 탭에 "접수됐어요"가 뜨면 신청이 끝난 거예요. 새 탭이 안 열렸다면 다시 눌러 주세요.', 'ok');
+        if (btn) btn.textContent = '새 탭에서 확인해 주세요';
+      } catch (err) {
+        setMsg('신청서를 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'err');
+        if (btn) btn.textContent = '가격 알림 신청하기';
+      }
+      setTimeout(() => {
+        sending = false;
+        if (btn) { btn.disabled = false; btn.textContent = '가격 알림 신청하기'; }
+      }, 8000);
     });
   })();
 </script>

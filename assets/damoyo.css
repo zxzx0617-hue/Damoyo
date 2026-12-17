@@ -717,7 +717,7 @@
   .mrt-note { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .mrt-pr { margin-left: auto; flex: 0 0 auto; font-size: 9.5px; font-weight: 700; color: var(--muted);
     border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; line-height: 1.4; }
-  .mrt-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mrt-btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
   .mrt-btn {
     display: flex; align-items: center; justify-content: center;
     min-height: 38px; padding: 0 4px;

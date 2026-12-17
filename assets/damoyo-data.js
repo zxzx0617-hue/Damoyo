@@ -33,9 +33,9 @@ window.DAMOYO_BUNDLE = {
     },
     FUK: {
       city: '후쿠오카', cityEn: 'Fukuoka', dep: '청주', flight: 409800, flightNote: '청주→후쿠오카 트리니티항공 15:35 직항 최저(2027-03-19~21, 트립닷컴 실조회 2026-12-15)',
-      hotel: { name: '더 비 하카타에키 미나미(구 WBF 그란데 하카타)', stars: '4', area: '하카타역 남쪽', access: '하카타역 지하철 도보 10분(700m)', key: '후쿠오카공항 차 7분', perNight: 213905, priceNote: '트립닷컴 실조회(2026-12-17) 슈페리어 더블룸(노천탕, 성인 2인) 2박 427,810원(세금·서비스 포함) · 벚꽃 주말 · 스탠다드 트윈은 매진, 남은 객실만(어제 149,941 → +42.7%)', rating: '8.2', count: '1,929', subs: '청결 8.6 · 시설 8.2 · 서비스 8.2 · 위치 7.9',
-        pos: ['대욕장·마사지실 갖춘 298실 4성 — 청결 8.6, 침구·수건 만족 후기(407개)', '요도바시카메라 580m·한큐 하카타 940m, 하카타역 도보 10분', '무료 짐 보관·자동 체크인, 가성비 만족 후기(271개)'],
-        neg: ['위치 7.9 — 하카타역에서 도보 10~15분, 비 오면 캐리어 이동 불편', '객실 12~23㎡로 좁고 전 객실 엑스트라베드·유아침대 불가', '조식 뷔페 1인 JPY2,000 별도 · 청소 상태 지적(127개 리뷰)'] },
+      hotel: { name: '닛세이 호텔 후쿠오카(Nissei Hotel Fukuoka)', stars: '3', area: '아카사카·텐진 인근', access: '아카사카역 도보 4~5분(330m)', key: '후쿠오카공항 지하철 13분', perNight: 130197, priceNote: '트립닷컴 실조회(2026-12-17) 더블룸 B(성인 2인) 2박 260,394원(세금·서비스 포함 · 환불 불가 최저가, 무료 취소 134,324원/박) · 벚꽃 주말 · 3성 8.0점 최저가', rating: '8.0', count: '556', subs: '청결 8.1 · 시설 7.3 · 위치 8.4 · 서비스 8.4',
+        pos: ['아카사카역 도보 4~5분 — 후쿠오카공항에서 지하철 직결(13분), 텐진 1정거장', '가격 대비 객실이 넉넉해 캐리어 3개를 펼 수 있다는 후기 다수(방 크기·수압·와이파이 만족)', '프런트 24시간·무료 짐 보관, 편의점·식당 도보권 — 오호리공원·텐진 도보·지하철'],
+        neg: ['1985년 준공으로 시설 7.3 — 욕실이 좁고 객실 노후·청결 지적(55개 리뷰)', '침대 매트리스가 가라앉는 느낌, 창문이 열리지 않는 객실 있음', '카드키가 아닌 열쇠 · 외출 시 프런트 맡김, 같은 층 호실에 따라 계단 이동'] },
       car: { perDay: 6100, label: '후쿠오카 지하철 1일권', kind: 'person', note: '트립닷컴 실조회(2026-12-15) 6,100원' }
     },
     SHA: {
@@ -114,7 +114,7 @@ window.DAMOYO_AIR_CODE = {
 };
 
 /* 트립닷컴 호텔 ID — 2026-12-15 브라우저로 하나씩 열어 이름·날짜·객실 가격까지 확인한 값.
-   영수증의 🏨 호텔 버튼이 도시 목록이 아니라 '그 호텔' 상세로 바로 열립니다.
+   영수증의 호텔 버튼이 도시 목록이 아니라 '그 호텔' 상세로 바로 열립니다.
    TPE는 레드 캐빈 인이 2027-01-12~15 예약 불가("현재 예약할 수 없는 호텔입니다")로 확인돼
    같은 시먼딩 3성·9.0점인 펀 스테이 인 시먼(122219813)으로 교체했습니다. */
 window.DAMOYO_HOTEL_ID = {
@@ -122,7 +122,7 @@ window.DAMOYO_HOTEL_ID = {
   PUS: '135486396',    /* 더쉼호텔 부산역점 */
   KIX: '35536156',     /* 소테츠 프레사 인 오사카-난바 */
   TYO: '15316575',    /* 호텔 에미트 우에노 — 2026-12-16 교체(벚꽃 주말 143,532/박) */
-  FUK: '15155482',    /* 더 비 하카타에키 미나미(구 WBF 그란데 하카타) — 2026-12-16 교체(트윈 149,941/박) */
+  FUK: '705409',       /* 닛세이 호텔 후쿠오카 — 2026-12-17 교체(벚꽃 주말 더블룸 B 130,197/박, 3성 8.0) */
   BKK: '700948',      /* 바이욕 스카이 호텔 — 2026-12-16 방콕 신규 */
   SEL_KIX: '35536156', /* 소테츠 프레사 인 오사카-난바 — 인천 출발 오사카 */
   TAO: '12252847',     /* 엘레강스 호텔 칭다오 */
@@ -155,7 +155,7 @@ window.DAMOYO_CAR_PICK = {
 };
 
 /* 교통패스·픽업 실제 상품 상세(things-to-do) — 2026-12-15 트립닷컴에서 하나씩 열어 확인한 상품 ID.
-   영수증의 🎫 교통패스 버튼이 검색 목록이 아니라 '그 상품'으로 바로 열립니다. */
+   영수증의 교통패스 버튼이 검색 목록이 아니라 '그 상품'으로 바로 열립니다. */
 window.DAMOYO_TOUR_DETAIL = {
   KIX: '48361291',   /* [공식 티켓] 오사카 주유패스 OSAKA AMAZING PASS */
   TYO: '105043952',  /* [공식 티켓] 도쿄 지하철 24/48/72시간 QR 전자티켓 */
@@ -182,7 +182,7 @@ window.DAMOYO_TOUR_KEYWORD = {
    영수증의 항공권·호텔·렌터카 버튼 3개가 모두 이 파라미터를 답니다. */
 window.DAMOYO_AFF = { allianceId: '11714046', sid: '338331036' };
 /* 현지 eSIM — 트립닷컴 eSIM 상품 검색(2026-12-16 브라우저 확인: 833개 상품, 일본 SoftBank 771원~·아시아 10개 지역 212원~).
-   해외 노선 영수증의 📶 버튼이 이 주소를 씁니다. */
+   해외 노선 영수증의 버튼이 이 주소를 씁니다. */
 window.DAMOYO_ESIM = 'https://kr.trip.com/things-to-do/list?keyword=eSIM&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW';
 window.DAMOYO_TRIP = (function () {
   var A = window.DAMOYO_AFF;
@@ -311,17 +311,16 @@ window.DAMOYO_SHARE = {
   text: function (o, people) {
     var c = window.DAMOYO_PEOPLE_COST(o, people);
     var won = window.DAMOYO_SHARE.won;
-    var carIcon = c.kind === 'transfer' ? '🚕' : (c.kind === 'vehicle' ? '🚗' : '🚌');
     var carUnit = c.kind === 'transfer' ? (c.transferCars + '대')
       : (c.kind === 'vehicle' ? (c.cars + '대') : (c.people + '인'));
     var lines = [
       '[다모여] 여행 경비 견적',
       o.dep + ' ↔ ' + o.city + ' · ' + window.DAMOYO_SHARE.dateText(o.outD, o.inD) +
         ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명',
-      '✈️ 왕복 항공권 ' + won(c.flightTotal) + ' (1인 ' + won(o.flight) + ')',
-      '🏨 호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal) +
+      '왕복 항공권 ' + won(c.flightTotal) + ' (1인 ' + won(o.flight) + ')',
+      '호텔 ' + c.nights + '박 · ' + c.rooms + '객실 ' + won(c.hotelTotal) +
         (o.hotelName ? ' · ' + o.hotelName + (o.hotelStars ? '(★' + o.hotelStars + ')' : '') : ''),
-      carIcon + ' ' + (o.carLabel || '렌터카·교통') +
+      (o.carLabel || '렌터카·교통') +
         (c.kind === 'transfer' ? ' 1회 · ' : ' ' + c.carDays + '일 · ') + carUnit + ' ' + won(c.carTotal),
       '합계 ' + won(c.total) + ' · 1인당 ' + won(c.perPerson),
       '기준: 성인 ' + c.people + '명 · ' + c.hotelPax + '인 1실' +
@@ -386,7 +385,7 @@ window.DAMOYO_MAP = (function () {
       airport: { label: '후쿠오카공항', lat: 33.5859, lng: 130.4506, note: '국제선 터미널' },
       hub: { label: '하카타역', lat: 33.59004, lng: 130.4199, note: '지하철 2정거장' },
       hubNote: '',
-      hotel: { lat: 33.59348, lng: 130.40562, note: '나카스 5-1-1 (주소 기준 지점)' },
+      hotel: { lat: 33.58966, lng: 130.38804, note: '닛세이 호텔 후쿠오카 · 아카사카 1-15-31 (Google Maps 지점)' },
       mode: 'transit'
     },
     SEL_KIX: {
@@ -458,9 +457,9 @@ window.DAMOYO_MAP = (function () {
     var r = ROUTES[code];
     if (!r) return null;
     var pts = [];
-    pts.push({ kind: 'airport', icon: '✈️', label: r.airport.label, lat: r.airport.lat, lng: r.airport.lng, note: r.airport.note });
-    if (r.hub) pts.push({ kind: 'hub', icon: '🚗', label: r.hub.label, lat: r.hub.lat, lng: r.hub.lng, note: r.hub.note });
-    if (r.hotel) pts.push({ kind: 'hotel', icon: '🏨', label: r.hotel.label || bundleName(code) || '추천 호텔', lat: r.hotel.lat, lng: r.hotel.lng, note: r.hotel.note });
+    pts.push({ kind: 'airport', icon: '', label: r.airport.label, lat: r.airport.lat, lng: r.airport.lng, note: r.airport.note });
+    if (r.hub) pts.push({ kind: 'hub', icon: '', label: r.hub.label, lat: r.hub.lat, lng: r.hub.lng, note: r.hub.note });
+    if (r.hotel) pts.push({ kind: 'hotel', icon: '', label: r.hotel.label || bundleName(code) || '추천 호텔', lat: r.hotel.lat, lng: r.hotel.lng, note: r.hotel.note });
     return { route: r.route, pins: pts, mode: r.mode, hubNote: r.hubNote || '' };
   }
 
@@ -603,14 +602,14 @@ window.DAMOYO_MAP = (function () {
   return { render: render, reveal: reveal, data: ROUTES };
 })();
 
-/* ✨ 원스톱 여행팩 — 도착 도시별 현지 통화·맛집·공구·꿀팁을 한 카드에 묶는 설정.
+/* 원스톱 여행팩 — 도착 도시별 현지 통화·맛집·공구·꿀팁을 한 카드에 묶는 설정.
    - 맛집은 맛집 탭에 실제 등록된 카드에서 그때그때 읽습니다(도시별 최대 3곳). 그래서 맛집을 추가하면 팩도 같이 늘어납니다.
    - 환율은 환전 계산기(#fx2-curr)의 오늘 고시(data-rate)를 그대로 씁니다.
    - perDay = 1인 하루 현지 경비(식비·교통·입장료, 숙소 제외). 일정 일수만큼 곱해 반올림해 보여 줍니다.
    - ggSet 은 원스톱 여행팩의 공구 블록 세트(jp·cn·tw·sea·kr)입니다. 신청 링크는 HTML에 적어 둔 그대로 씁니다. */
 window.DAMOYO_PACK = {
   CJU: {
-    city: '제주', flag: '🇰🇷', region: '국내', domSido: '제주특별자치도',
+    city: '제주', flag: '', region: '국내', domSido: '제주특별자치도',
     cur: 'KRW', perDayKrw: 60000,
     ggSet: 'kr',
     tips: [
@@ -619,7 +618,7 @@ window.DAMOYO_PACK = {
     ]
   },
   GMP: {
-    city: '서울·김포', flag: '🇰🇷', region: '국내', domSido: '서울특별시',
+    city: '서울·김포', flag: '', region: '국내', domSido: '서울특별시',
     cur: 'KRW', perDayKrw: 65000,
     ggSet: 'kr',
     tips: [
@@ -628,7 +627,7 @@ window.DAMOYO_PACK = {
     ]
   },
   PUS: {
-    city: '부산', flag: '🇰🇷', region: '국내', domSido: '부산광역시',
+    city: '부산', flag: '', region: '국내', domSido: '부산광역시',
     cur: 'KRW', perDayKrw: 60000,
     ggSet: 'kr',
     tips: [
@@ -637,7 +636,7 @@ window.DAMOYO_PACK = {
     ]
   },
   KIX: {
-    city: '오사카', flag: '🇯🇵', region: '일본',
+    city: '오사카', flag: '', region: '일본',
     cur: 'JPY', unit: '엔', perDay: 10000, step: 1000, rate100: true,
     ggSet: 'jp',
     tips: [
@@ -646,7 +645,7 @@ window.DAMOYO_PACK = {
     ]
   },
   TYO: {
-    city: '도쿄', flag: '🇯🇵', region: '일본',
+    city: '도쿄', flag: '', region: '일본',
     cur: 'JPY', unit: '엔', perDay: 11000, step: 1000, rate100: true,
     ggSet: 'jp',
     tips: [
@@ -655,7 +654,7 @@ window.DAMOYO_PACK = {
     ]
   },
   FUK: {
-    city: '후쿠오카', flag: '🇯🇵', region: '일본',
+    city: '후쿠오카', flag: '', region: '일본',
     cur: 'JPY', unit: '엔', perDay: 9000, step: 1000, rate100: true,
     ggSet: 'jp',
     tips: [
@@ -664,7 +663,7 @@ window.DAMOYO_PACK = {
     ]
   },
   SHA: {
-    city: '상하이', flag: '🇨🇳', region: '중국',
+    city: '상하이', flag: '', region: '중국',
     cur: 'CNY', unit: '위안', perDay: 400, step: 100,
     ggSet: 'cn',
     tips: [
@@ -673,7 +672,7 @@ window.DAMOYO_PACK = {
     ]
   },
   TAO: {
-    city: '칭다오', flag: '🇨🇳', region: '중국',
+    city: '칭다오', flag: '', region: '중국',
     cur: 'CNY', unit: '위안', perDay: 350, step: 100,
     ggSet: 'cn',
     tips: [
@@ -682,7 +681,7 @@ window.DAMOYO_PACK = {
     ]
   },
   TPE: {
-    city: '타이베이', flag: '🇹🇼', region: '대만',
+    city: '타이베이', flag: '', region: '대만',
     cur: 'TWD', unit: '대만달러', perDay: 1200, step: 100,
     ggSet: 'tw',
     tips: [
@@ -691,7 +690,7 @@ window.DAMOYO_PACK = {
     ]
   },
   DAD: {
-    city: '다낭', flag: '🇻🇳', region: '베트남',
+    city: '다낭', flag: '', region: '베트남',
     cur: 'VND', unit: '동', perDay: 1000000, step: 100000, rate100: true,
     ggSet: 'sea',
     tips: [
@@ -700,7 +699,7 @@ window.DAMOYO_PACK = {
     ]
   },
   BKK: {
-    city: '방콕', flag: '🇹🇭', region: '태국',
+    city: '방콕', flag: '', region: '태국',
     cur: 'THB', unit: '바트', perDay: 1500, step: 100,
     ggSet: 'sea',
     tips: [
@@ -728,7 +727,7 @@ window.DAMOYO_MOUNT_PEOPLE = function (rowEl, receiptEl, o) {
   if (!rowEl || !receiptEl || !window.DAMOYO_RECEIPT) return;
   var max = 6;
   var cur = Math.max(1, Math.min(max, Math.round(Number(o.people) || 1)));
-  var html = '<span class="people-label">👥 인원</span><div class="people-opts" role="group" aria-label="여행 인원 선택">';
+  var html = '<span class="people-label">인원</span><div class="people-opts" role="group" aria-label="여행 인원 선택">';
   for (var i = 1; i <= max; i++) {
     html += '<button class="btn' + (i === cur ? ' on' : '') + '" type="button" data-people="' + i +
       '" aria-pressed="' + (i === cur ? 'true' : 'false') + '">' + i + '명</button>';
@@ -793,7 +792,7 @@ window.DAMOYO_RECEIPT = {
     var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
     var short = function (s) { return s ? parseInt(s.slice(5, 7), 10) + '/' + parseInt(s.slice(8, 10), 10) : ''; };
     var row = function (icon, label, amount, note) {
-      return '<div class="receipt-row"><span class="rr-label">' + icon + ' ' + label +
+      return '<div class="receipt-row"><span class="rr-label">' + (icon ? icon + ' ' : '') + label +
         (note ? '<span class="rr-note">' + note + '</span>' : '') +
         '</span><b>' + won(amount) + '</b></div>';
     };
@@ -828,11 +827,11 @@ window.DAMOYO_RECEIPT = {
         (hMeta.length ? '<span class="rr-hotel-meta">' + hMeta.join(' · ') + '</span>' : '');
     }
     el.innerHTML =
-      '<div class="receipt-head">🧾 ' + o.dep + ' ↔ ' + o.city + ' · ' + short(o.outD) + '~' + short(o.inD) +
+      '<div class="receipt-head">' + o.dep + ' ↔ ' + o.city + ' · ' + short(o.outD) + '~' + short(o.inD) +
       ' (' + c.nights + '박 ' + c.days + '일) · 성인 ' + c.people + '명</div>' +
-      row('✈️', '왕복 항공권 ×' + c.people, c.flightTotal, flightNote) +
-      row('🏨', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelSub) +
-      row(c.kind === 'transfer' ? '🚕' : (c.kind === 'vehicle' ? '🚗' : '🚌'),
+      row('', '왕복 항공권 ×' + c.people, c.flightTotal, flightNote) +
+      row('', '호텔 ' + c.nights + '박 · ' + c.rooms + '객실', c.hotelTotal, hotelSub) +
+      row(c.kind === 'transfer' ? '' : (c.kind === 'vehicle' ? '' : ''),
         (o.carLabel || '렌터카·교통') + (c.kind === 'transfer' ? ' · ' + c.transferCars + '대' : ' ' + c.carDays + '일' + carUnit),
         c.carTotal, carNote) +
       '<div class="receipt-total"><span>합계 예상 경비</span><span class="rt-amount">' + won(c.total) + '</span></div>' +
@@ -844,7 +843,7 @@ window.DAMOYO_RECEIPT = {
 };
 
 /* ─────────────────────────────────────────────────────────────────────────
-   👴 일반 vs 효도 · 방 2개+ 숙소와 SUV·승합/공항 픽업 (2026-12-16 트립닷컴 실조회)
+   일반 vs 효도 · 방 2개+ 숙소와 SUV·승합/공항 픽업 (2026-12-16 트립닷컴 실조회)
 
    · 숙소: 트립닷컴 숙소 목록에서 '2베드룸' 필터 + 성인 4명·1객실(세금·서비스 포함)로 조회.
      perNight = 그 1박가, priceNote = 조회한 날짜와 총액 근거. 리뷰 좋은 점/아쉬운 점은
@@ -918,7 +917,7 @@ window.DAMOYO_CAR_BIG = {
     note: '트립닷컴 실조회(2026-12-16) 국광버스 1819 왕복 10,000원 · 타이베이는 전용차 픽업 상품이 없어 공항 MRT(이지카드 3,977원)와 버스를 씁니다' }
 };
 
-/* 🍲 부모님 모시기 좋은 집 — 맛집 탭에 이미 검증해 올린 집 중 좌석·국물·정식·딤섬처럼
+/* 부모님 모시기 좋은 집 — 맛집 탭에 이미 검증해 올린 집 중 좌석·국물·정식·딤섬처럼
    어르신이 편하게 드실 수 있는 곳만 골랐습니다. 맛집 취향을 '부모님 집'으로 고르면
    원스톱 여행팩의 이 도시 맛집 목록이 이 순서로 바뀝니다. */
 window.DAMOYO_FOOD_PARENTS = {

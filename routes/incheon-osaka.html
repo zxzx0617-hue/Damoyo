@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='78' text-anchor='middle' dominant-baseline='central'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/damoyo.css?v=20261216ux3">
+<link rel="stylesheet" href="../assets/damoyo.css?v=20261217ui1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script type="application/ld+json">
 [
@@ -95,7 +95,7 @@
 
   <div class="finder-box" style="margin-top:12px;">
     <div class="finder-title">
-      <span>✈️ 인천(ICN) → 간사이(KIX) 항공권 실검증 가격</span>
+      <span>인천(ICN) → 간사이(KIX) 항공권 실검증 가격</span>
       <span style="font-size:11px;color:var(--muted);font-weight:600;">왕복 총액 · 성인 1인</span>
     </div>
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
@@ -118,39 +118,39 @@
 
   <div class="finder-box" id="receipt-box" style="border-color:var(--teal);">
     <div class="finder-title">
-      <span>🧾 올인원 3종 묶음 영수증 (항공+호텔+주유패스)</span>
+      <span>올인원 3종 묶음 영수증 (항공+호텔+주유패스)</span>
       <span style="font-size:11px;color:var(--teal);font-weight:700;">합계 예상</span>
     </div>
     <div id="route-receipt" class="vibe-box" style="font-family:'JetBrains Mono','Pretendard',sans-serif;">
       <noscript>자바스크립트를 켜면 영수증이 자동 계산됩니다. 항공 341,700원 + 호텔 93,639원×2박 + 주유패스 14,089원×3일 = 571,245원(1인·2박3일).</noscript>
     </div>
     <div class="btn-row" style="margin-top:10px;">
-      <a class="btn accent" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&acity=kix&ddate=2027-02-23&rdate=2027-02-25&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">✈️ 항공권 예매</a>
-      <a class="btn accent" href="https://kr.trip.com/hotels/detail/?hotelId=35536156&checkIn=2027-02-23&checkOut=2027-02-25&adult=1&children=0&crn=1&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">🏨 호텔 최저가</a>
-      <a class="btn accent" href="https://kr.trip.com/things-to-do/list?keyword=%EC%98%A4%EC%82%AC%EC%B9%B4%20%EC%A3%BC%EC%9C%A0%20%ED%8C%A8%EC%8A%A4&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">🎫 오사카 주유패스 보기</a>
+      <a class="btn accent" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&acity=kix&ddate=2027-02-23&rdate=2027-02-25&triptype=rt&class=y&quantity=1&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">항공권 예매</a>
+      <a class="btn accent" href="https://kr.trip.com/hotels/detail/?hotelId=35536156&checkIn=2027-02-23&checkOut=2027-02-25&adult=1&children=0&crn=1&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">호텔 최저가</a>
+      <a class="btn accent" href="https://kr.trip.com/things-to-do/list?keyword=%EC%98%A4%EC%82%AC%EC%B9%B4%20%EC%A3%BC%EC%9C%A0%20%ED%8C%A8%EC%8A%A4&Allianceid=11714046&SID=338331036&locale=ko-KR&curr=KRW" target="_blank" rel="noopener">오사카 주유패스 보기</a>
     </div>
     <div class="fxcalc-note">영수증 = 실검증 항공 최저가 + 호텔 1박가×숙박일 + 주유패스 1일가×일수. 호텔·교통 금액은 조회 시점·객실·차종에 따라 달라지는 예상치이며, 결제 금액은 예약 화면이 기준입니다.</div>
   </div>
 
   <div class="finder-box" id="route-map-card" style="border-color:var(--teal);">
     <div class="finder-title">
-      <span>🗺️ 간사이공항 → 난바역 → 소테츠 프레사 인 오사카-난바</span>
+      <span>간사이공항 → 난바역 → 소테츠 프레사 인 오사카-난바</span>
       <span id="route-map-title" style="font-size:11px;color:var(--teal);font-weight:700;"></span>
     </div>
     <div class="map-shell">
       <div id="route-map" class="damoyo-map" role="img" aria-label="간사이공항 → 난바역 → 소테츠 프레사 인 오사카-난바 지도"></div>
-      <button type="button" class="map-unlock" id="route-map-unlock" hidden>✋ 지도 움직이기</button>
+      <button type="button" class="map-unlock" id="route-map-unlock" hidden>지도 움직이기</button>
     </div>
     <div id="route-map-legs" class="map-legs"></div>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn" id="route-map-gmaps" href="https://www.google.com/maps" target="_blank" rel="noopener">🧭 구글 지도로 길찾기 열기</a>
+      <a class="btn" id="route-map-gmaps" href="https://www.google.com/maps" target="_blank" rel="noopener">구글 지도로 길찾기 열기</a>
     </div>
     <div class="fxcalc-note" id="route-map-note"></div>
   </div>
 
   <div class="finder-box">
     <div class="finder-title">
-      <span>🏨 실제 투숙객 리뷰 — 좋은 점 2 · 아쉬운 점 2</span>
+      <span>실제 투숙객 리뷰 — 좋은 점 2 · 아쉬운 점 2</span>
       <span style="font-size:11px;color:var(--muted);font-weight:600;">트립닷컴 투숙객 리뷰 1,985개</span>
     </div>
     <details class="hotel-card" open>
@@ -162,8 +162,8 @@
           <span>위치 9.7 · 청결 9.3 · 서비스 9.2 · 시설 8.9</span>
         </div>
         <div class="hotel-rev-grid">
-          <div class="h-good"><h5>👍 좋은 점</h5><ul><li>난바역·라피트역 도보, 도톤보리까지 10분</li><li>1층 편의점, 셀프 체크인에 한국어 응대</li></ul></div>
-          <div class="h-bad"><h5>👎 아쉬운 점</h5><ul><li>객실이 좁아 캐리어 펼 자리가 부족</li><li>에어컨·베개 냄새, 객실 먼지 지적</li></ul></div>
+          <div class="h-good"><h5>좋은 점</h5><ul><li>난바역·라피트역 도보, 도톤보리까지 10분</li><li>1층 편의점, 셀프 체크인에 한국어 응대</li></ul></div>
+          <div class="h-bad"><h5>아쉬운 점</h5><ul><li>객실이 좁아 캐리어 펼 자리가 부족</li><li>에어컨·베개 냄새, 객실 먼지 지적</li></ul></div>
         </div>
         <div class="fxcalc-note">리뷰·평점 출처: 트립닷컴 실제 투숙객 리뷰 요약. 1박 93,639원은 2026-12-15 실조회한 2박 187,278원(세금 포함)의 1박 환산가입니다.</div>
       </div>
@@ -172,7 +172,7 @@
 
   <div class="finder-box" id="gonggu">
     <div class="finder-title">
-      <span>🔥 이 노선에 맞는 공구 3종</span>
+      <span>이 노선에 맞는 공구 3종</span>
       <span style="font-size:11px;color:var(--accent);font-weight:700;">시중 최저가 대비 15% 절감 목표</span>
     </div>
           <div class="bundle-gonggu-item">
@@ -181,7 +181,7 @@
           <div class="bi-note">시중 최저가 26,400원 → 공구 목표가 <b>14,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 방수 슬링백 (소매치기 방지)”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수 슬링백 (소매치기 방지)">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수 슬링백 (소매치기 방지)">오픈채팅으로 신청</a>
       </div>
       <div class="bundle-gonggu-item">
         <div>
@@ -189,7 +189,7 @@
           <div class="bi-note">시중 최저가 33,900원 → 공구 목표가 <b>29,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 전세계 멀티어댑터 (PD 45W)”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="전세계 멀티어댑터 (PD 45W)">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="전세계 멀티어댑터 (PD 45W)">오픈채팅으로 신청</a>
       </div>
       <div class="bundle-gonggu-item">
         <div>
@@ -197,13 +197,13 @@
           <div class="bi-note">시중 최저가 10,300원 → 공구 목표가 <b>8,900원</b></div>
           <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: RFID 차단 여권케이스”이 복사돼요</div>
         </div>
-        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="RFID 차단 여권케이스">💬 오픈채팅으로 신청</a>
+        <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="RFID 차단 여권케이스">오픈채팅으로 신청</a>
       </div>
     <div class="fxcalc-note">공구가는 네이버 쇼핑 시중 최저가와 비교해 잡은 목표가입니다. 인원이 모인 뒤 최종 가격이 확정되며, 신청은 카카오톡 오픈채팅방에서 상품명을 말하면 됩니다.</div>
   </div>
 
   <div class="finder-box" id="route-other">
-    <div class="finder-title"><span>🧭 다른 노선도 같이 보기</span></div>
+    <div class="finder-title"><span>다른 노선도 같이 보기</span></div>
     <div class="route-nav-list">
             <a class="route-nav-item" href="incheon-tokyo.html">
         <b>인천 → 도쿄</b>
@@ -238,7 +238,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="../assets/damoyo-data.js?v=20261216ux2"></script>
+<script src="../assets/damoyo-data.js?v=20261217ui1"></script>
 <script>
 (function () {
   var R = {"code": "KIX", "receipt": {"dep": "인천", "city": "오사카", "outD": "2027-02-23", "inD": "2027-02-25", "flight": 341700, "flightNote": "제주항공 직항 (2/23~25)", "hotelPerNight": 93639, "hotelNote": "트립닷컴 실조회(2026-12-15) 2박 187,278원", "hotelName": "소테츠 프레사 인 오사카-난바", "hotelStars": "3", "hotelRating": "9.3", "hotelArea": "난바", "hotelAccess": "난바역 도보 3분", "hotelKey": "간사이공항 라피트 직결", "carPerDay": 14089, "carLabel": "오사카 주유패스(1일권)", "carNote": "트립닷컴 실조회 최저 14,089원", "totalNote": "항공 제주항공 직항 2/23~25, 호텔 소테츠 프레사 난바, 오사카 주유패스 기준"}};

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>FormSubmit 응답 확인(임시)</title></head>
+<body>
+<h1>FormSubmit 응답 확인용 임시 페이지</h1>
+<p>검증 후 삭제합니다.</p>
+
+<h2>A. 다모여 실제 폼과 같은 필드(한글 이름)</h2>
+<form action="https://formsubmit.co/zxzx0617@naver.com" method="POST" target="_self">
+  <input type="hidden" name="_subject" value="[다모여 가격알림] 청주 (CJJ) → 후쿠오카 (FUK) 2027-03-19~2027-03-21">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://zxzx0617-hue.github.io/Damoyo/?alert=sent#price-alert-box">
+  <input type="hidden" name="_replyto" value="zxzx0617@naver.com">
+  <input type="hidden" name="노선" value="청주 (CJJ) → 후쿠오카 (FUK)">
+  <input type="hidden" name="가는 날" value="2027-03-19">
+  <input type="hidden" name="오는 날" value="2027-03-21">
+  <input type="hidden" name="목표가" value="미지정">
+  <input type="hidden" name="연락처" value="zxzx0617@naver.com">
+  <input type="hidden" name="신청 페이지" value="https://zxzx0617-hue.github.io/Damoyo/">
+  <button type="submit">A 전송</button>
+</form>
+
+<h2>B. 영문 필드만(최소)</h2>
+<form action="https://formsubmit.co/zxzx0617@naver.com" method="POST" target="_self">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://zxzx0617-hue.github.io/Damoyo/?alert=sent#price-alert-box">
+  <input type="hidden" name="name" value="damoyo test">
+  <input type="hidden" name="email" value="zxzx0617@naver.com">
+  <input type="hidden" name="message" value="form test">
+  <button type="submit">B 전송</button>
+</form>
+
+<h2>C. _next 없이</h2>
+<form action="https://formsubmit.co/zxzx0617@naver.com" method="POST" target="_self">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="name" value="damoyo test C">
+  <input type="hidden" name="message" value="form test C">
+  <button type="submit">C 전송</button>
+</form>
+</body>
+</html>

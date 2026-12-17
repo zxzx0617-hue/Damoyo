@@ -17,8 +17,9 @@
   var q = new URLSearchParams(location.search);
   var view = q.get('view') || 'steps';
   var to = q.get('to') || '';
+  var page = q.get('page') || 'index.html';
   var f = document.getElementById('f');
-  f.src = './index.html?preview=' + Date.now();
+  f.src = './' + page + '?preview=' + Date.now();
 
   function scrollable(el, de) {
     var p = el.parentElement;

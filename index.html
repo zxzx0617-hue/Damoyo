@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261217steps">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261218pa">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -271,8 +271,9 @@
         <h3 class="pa-title" id="pa-title">이 노선 최저가, 떨어지면 알려드릴까요?</h3>
         <p class="pa-sub">보고 있는 노선·날짜와 연락처만 남겨 주세요. 하루 한 번 가격을 확인해서 목표가에 가까워지면 안내해 드려요.</p>
       </div>
-      <!-- 네이티브 POST: 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다(2026-12-17) -->
-      <form class="pa-form" id="price-alert-form" action="https://formsubmit.co/zxzx0617@naver.com" method="POST" target="_blank" novalidate>
+      <!-- 네이티브 POST: 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다(2026-12-17)
+           target을 두지 않아 현재 창(_self)으로 전송한다 — 새 탭은 폰·인앱 브라우저에서 팝업 차단에 걸린다(2026-12-18) -->
+      <form class="pa-form" id="price-alert-form" action="https://formsubmit.co/zxzx0617@naver.com" method="POST" novalidate>
         <input type="hidden" name="_subject" id="pa-h-subject" value="[다모여 가격알림]">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
@@ -6809,15 +6810,29 @@
       : NEXT_LIVE;
     let sending = false;
 
-    /* fetch(ajax)는 Cloudflare 403에 막혀서, 네이티브 form POST로 바꿨다(2026-12-17). */
+    /* fetch(ajax)는 Cloudflare 403에 막혀서, 네이티브 form POST로 바꿨다(2026-12-17).
+       target은 일부러 두지 않는다: _blank는 폰·인앱(카톡) 브라우저가 팝업으로 보고 막아
+       버튼을 눌러도 아무 일이 없는 것처럼 보였다(2026-12-18). 현재 창으로 바로 POST한다. */
     form.setAttribute('action', FORM_ACTION);
     form.setAttribute('method', 'POST');
-    form.setAttribute('target', '_blank');
+    form.removeAttribute('target');
 
     function setMsg(text, kind) {
       if (!msg) return;
       msg.textContent = text;
       msg.className = 'pa-note' + (kind ? ' ' + kind : '');
+      /* 오류 문구는 폼 아래쪽에 붙어 화면 밖이 되기 쉽다 — 보이는 자리로 끌어온다. */
+      if (kind === 'err') {
+        try { msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        catch (e) { try { msg.scrollIntoView(); } catch (e2) {} }
+      }
+    }
+
+    /* 오류 칸으로 포커스만 옮기고 화면은 문구 쪽에 둔다(키보드가 올라와도 문구가 가려지지 않게). */
+    function focusField(el) {
+      if (!el) return;
+      try { el.focus({ preventScroll: true }); }
+      catch (e) { try { el.focus(); } catch (e2) {} }
     }
 
     /* 위 검색기에서 고른 노선·날짜를 그대로 채워 둔다(방문자가 다시 고르지 않게). */
@@ -6870,7 +6885,7 @@
       const target = targetEl ? targetEl.value.trim() : '';
       if (!contact) {
         setMsg('연락처(이메일 또는 카톡 ID)를 적어 주세요.', 'err');
-        if (contactEl) contactEl.focus();
+        focusField(contactEl);
         return;
       }
       /* 연락처는 이메일·휴대폰 번호·카톡 ID·한글 닉네임 무엇이든 받는다(2026-12-17 완화).
@@ -6882,12 +6897,12 @@
       const isKakaoOrName = !hasAt && contact.replace(/\s+/g, '').length >= 2;
       if (hasAt && !isEmail) {
         setMsg('이메일 주소를 다시 확인해 주세요 (예: name@example.com).', 'err');
-        if (contactEl) contactEl.focus();
+        focusField(contactEl);
         return;
       }
       if (!isEmail && !isPhone && !isKakaoOrName) {
         setMsg('연락처를 다시 확인해 주세요. 이메일·휴대폰 번호·카톡 ID 중 무엇이든 괜찮아요.', 'err');
-        if (contactEl) contactEl.focus();
+        focusField(contactEl);
         return;
       }
       if (!outD || !inD) {
@@ -6932,12 +6947,12 @@
 
       sending = true;
       /* 버튼을 disabled로 만들면 브라우저가 전송을 취소하는 경우가 있어 글자만 바꾼다. */
-      if (btn) btn.textContent = '신청 보내는 중…';
-      setMsg('신청서를 보내는 중이에요. 새 탭에서 접수 안내가 떠요(1~2분 걸릴 수 있어요).', '');
+      if (btn) btn.textContent = '보내는 중…';
+      setMsg('전송 중이에요. 잠시 후 완료 안내가 떠요(1~2분 걸릴 수 있어요).', 'ok');
       try {
-        form.submit();   // 네이티브 POST — fetch와 달리 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다
-        setMsg('새 탭에서 전송 중이에요. 그 탭에 "접수됐어요"가 뜨면 신청이 끝난 거예요. 1~2분쯤 걸릴 수 있고, 새 탭이 안 열렸다면 다시 눌러 주세요.', 'ok');
-        if (btn) btn.textContent = '새 탭에서 확인해 주세요';
+        form.submit();   // 네이티브 POST — 현재 창에서 전송. fetch와 달리 방문자 브라우저가 FormSubmit Cloudflare 확인을 직접 통과한다
+        setMsg('전송 중이에요. 잠시 후 완료 안내가 떠요(1~2분 걸릴 수 있어요).', 'ok');
+        if (btn) btn.textContent = '보내는 중…';
       } catch (err) {
         setMsg('신청서를 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'err');
         if (btn) btn.textContent = '가격 알림 신청하기';

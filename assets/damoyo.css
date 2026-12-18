@@ -1916,9 +1916,14 @@ html, body {
   font-size: 14px; font-weight: 800; border-radius: 12px;
 }
 .pa-submit[disabled] { opacity: 0.65; }
-.pa-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.pa-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; scroll-margin-top: 14px; scroll-margin-bottom: 24px; }
 .pa-note.ok { color: var(--primary); font-weight: 800; }
-.pa-note.err { color: var(--accent); font-weight: 700; }
+/* 입력 오류는 폼 아래쪽에 붙어 화면 밖이 되기 쉽다 — 눈에 띄는 상자로 만든다(2026-12-18) */
+.pa-note.err {
+  padding: 8px 10px; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+  color: var(--accent); font-size: 12px; font-weight: 800; line-height: 1.45;
+}
 @media (max-width: 400px) {
   .price-alert-box { padding: 12px 12px 11px; border-radius: 14px; }
   .pa-title { font-size: 14px; }

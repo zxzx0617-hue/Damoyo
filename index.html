@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261218pa">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261221bp">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -37,16 +37,15 @@
     </div>
   </header>
 
-  <div class="gonggu-hero">
-    <div class="gh-left">
-      <span class="gh-badge">공구</span>
-      <b>여행 필수품 공구 16종</b>
-      <span>슬링백 · 보스턴백 · 압축파우치 · RFID 여권지갑 · 넥필로우 · 2개↑ 주력상품과 같이 주문 시 배송비 0원</span>
+  <div class="bp-banner" role="note" aria-label="본느픽(Bonne Pick) 오픈 기념 쿠폰 안내">
+    <div class="bp-body">
+      <div class="bp-head">
+        <span class="bp-tag">BONNE PICK</span>
+        <b class="bp-title">본느픽(Bonne Pick) × 다모여 오픈 기념 혜택</b>
+      </div>
+      <p class="bp-desc"><b>선착순 30명 500원 할인 쿠폰</b> (12,000원 이상 구매 시) <span class="bp-chunk">+ <b>스토어 알림받기 500원 쿠폰</b></span> · <span class="bp-chunk">85종 전 상품 무료배송</span></p>
     </div>
-    <div class="gh-actions">
-      <button class="btn primary" type="button" id="gonggu-hero-go">공구 보기</button>
-      <a class="btn gh-kakao" href="https://open.kakao.com/o/snUKyo1i" target="_blank" rel="noopener noreferrer">카톡 신청</a>
-    </div>
+    <a class="bp-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽 스토어에서 쿠폰 받기 →</a>
   </div>
 
 
@@ -4755,7 +4754,8 @@
       </a>
 
       <div class="gg-notice" data-store="gonggu">
-        <b>배송비</b> — 세트·묶음과 일반 단품은 <b>무료배송</b>이고, 추가템(여행용 미니 샤워기 정수필터 3P · 모노리빙 압축 일회용 수건 14P)은 <b>주력상품과 같이 주문하시면 배송비 0원</b>입니다.
+        <b>배송비</b> — 세트·묶음과 일반 단품은 <b>무료배송</b>이고, 추가템(여행용 미니 샤워기 정수필터 3P · 모노리빙 압축 일회용 수건 14P)은 <b>주력상품과 같이 주문하시면 배송비 0원</b>입니다.<br>
+        <b>본느픽 스토어</b> — 85종 전 상품 <b>무료배송</b> · <a class="bp-notice-link" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽 스토어에서 쿠폰 받기 →</a>
       </div>
     </div>
 
@@ -5867,7 +5867,7 @@
   document.querySelectorAll('a[data-gonggu-item]').forEach(a => {
     a.addEventListener('click', () => {
       const name = a.dataset.gongguItem;
-      const ok = copyGongguText('다모여 공구 신청: ' + name);
+      const ok = copyGongguText('본느픽 신청: ' + name);
       const hint = document.querySelector('.gg-hint');
       if (hint) hint.textContent = ok ? '신청 문구 복사됨 · 채팅방에 붙여넣기' : '채팅방에서 상품명을 말해 주세요';
     });
@@ -6506,7 +6506,7 @@
       packGgBox.addEventListener('click', (e) => {
         const a = e.target && e.target.closest ? e.target.closest('[data-pack-item]') : null;
         if (!a) return;
-        const ok = copyGongguText('다모여 공구 신청: ' + a.dataset.packItem);
+        const ok = copyGongguText('본느픽 신청: ' + a.dataset.packItem);
         if (window.DAMOYO_TOAST) {
           window.DAMOYO_TOAST(ok ? '공구 신청 문구 복사됨 · 카톡방에 붙여넣기' : '카톡방에서 상품명을 말해 주세요');
         }
@@ -6753,7 +6753,7 @@
     ggGoBtn.addEventListener('click', () => {
       const name = ggGoBtn.getAttribute('data-gonggu-item') || '';
       if (!name) return;
-      const text = '다모여 공구 신청: ' + name;
+      const text = '본느픽 신청: ' + name;
       let ok = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); ok = true; }

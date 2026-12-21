@@ -21,7 +21,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="../assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="../assets/damoyo.css?v=20261217ui3b">
+<link rel="stylesheet" href="../assets/damoyo.css?v=20261221bp">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script type="application/ld+json">
 [
@@ -80,6 +80,17 @@
     </div>
     <span class="updated-badge">2026-12-15 조회</span>
   </header>
+
+  <div class="bp-banner" role="note" aria-label="본느픽(Bonne Pick) 오픈 기념 쿠폰 안내">
+    <div class="bp-body">
+      <div class="bp-head">
+        <span class="bp-tag">BONNE PICK</span>
+        <b class="bp-title">본느픽(Bonne Pick) × 다모여 오픈 기념 혜택</b>
+      </div>
+      <p class="bp-desc"><b>선착순 30명 500원 할인 쿠폰</b> (12,000원 이상 구매 시) <span class="bp-chunk">+ <b>스토어 알림받기 500원 쿠폰</b></span> · <span class="bp-chunk">85종 전 상품 무료배송</span></p>
+    </div>
+    <a class="bp-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽 스토어에서 쿠폰 받기 →</a>
+  </div>
 
   <div class="route-top">
     <a class="route-back" href="../">← 다모여 첫 화면 (항공·숙소·차 한 번에 비교)</a>
@@ -182,7 +193,7 @@
         <div>
           <div class="bi-name">여행용 압축·메쉬 파우치 세트</div>
           <div class="bi-note">시중 최저가 13,300원 → 공구 목표가 <b>11,900원</b></div>
-          <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 여행용 압축·메쉬 파우치 세트”이 복사돼요</div>
+          <div class="bi-copy">버튼을 누르면 “본느픽 신청: 여행용 압축·메쉬 파우치 세트”이 복사돼요</div>
         </div>
         <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="여행용 압축·메쉬 파우치 세트">오픈채팅으로 신청</a>
       </div>
@@ -190,7 +201,7 @@
         <div>
           <div class="bi-name">방수 슬링백 (소매치기 방지)</div>
           <div class="bi-note">시중 최저가 26,400원 → 공구 목표가 <b>14,900원</b></div>
-          <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 방수 슬링백 (소매치기 방지)”이 복사돼요</div>
+          <div class="bi-copy">버튼을 누르면 “본느픽 신청: 방수 슬링백 (소매치기 방지)”이 복사돼요</div>
         </div>
         <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="방수 슬링백 (소매치기 방지)">오픈채팅으로 신청</a>
       </div>
@@ -198,7 +209,7 @@
         <div>
           <div class="bi-name">기내용 세면·어메니티 7종</div>
           <div class="bi-note">시중 최저가 11,650원 → 공구 목표가 <b>9,900원</b></div>
-          <div class="bi-copy">버튼을 누르면 “다모여 공구 신청: 기내용 세면·어메니티 7종”이 복사돼요</div>
+          <div class="bi-copy">버튼을 누르면 “본느픽 신청: 기내용 세면·어메니티 7종”이 복사돼요</div>
         </div>
         <a class="btn accent" href="https://open.kakao.com/o/snUKyo1i" rel="noopener noreferrer" data-gonggu-item="기내용 세면·어메니티 7종">오픈채팅으로 신청</a>
       </div>
@@ -261,7 +272,7 @@
   }
   document.querySelectorAll('a[data-gonggu-item]').forEach(function (a) {
     a.addEventListener('click', function () {
-      var ok = copyText('다모여 공구 신청: ' + a.dataset.gongguItem);
+      var ok = copyText('본느픽 신청: ' + a.dataset.gongguItem);
       var hint = a.parentElement.querySelector('.gonggu-hint');
       if (hint) hint.textContent = ok ? '상품명 복사됨 · 채팅방에 붙여넣기' : '채팅방에서 상품명을 말해 주세요';
     });

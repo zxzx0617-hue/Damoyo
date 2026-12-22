@@ -2021,3 +2021,47 @@ html, body {
   .bp-banner .bp-body { flex: 0 0 auto; }
   .bp-banner .bp-go { width: 100%; }
 }
+
+/* ---------- 여행 준비물 → 본느픽 (2026-12-22) ---------- */
+.tgear {
+  margin: 22px 0 4px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.tgear-head {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px;
+  margin: 0 2px 9px;
+}
+.tgear-title {
+  margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.25; color: var(--ink);
+}
+.tgear-sub { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.tgear-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tgear-card {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  padding: 12px 12px 11px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.tgear-card:hover { border-color: var(--blue); }
+.tgear-name {
+  margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.3; color: var(--ink); word-break: keep-all;
+}
+.tgear-desc {
+  margin: 0; flex: 1 1 auto; font-size: 12px; line-height: 1.5;
+  color: var(--muted); letter-spacing: -0.01em; word-break: keep-all;
+}
+.tgear-go {
+  margin-top: 3px; font-size: 12px; font-weight: 800; color: var(--primary);
+  text-decoration: none; letter-spacing: -0.01em; white-space: nowrap;
+}
+.tgear-go:hover { text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 820px) { .tgear-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 360px) {
+  .tgear-grid { gap: 8px; }
+  .tgear-card { padding: 10px 10px 9px; }
+  .tgear-name { font-size: 13px; }
+  .tgear-desc { font-size: 11.5px; }
+}

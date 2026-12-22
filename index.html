@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://zxzx0617-hue.github.io/Damoyo/assets/og-damoyo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217logo1">
 <link rel="apple-touch-icon" href="assets/damoyo-logo.png?v=20261217logo1">
-<link rel="stylesheet" href="assets/damoyo.css?v=20261221bp">
+<link rel="stylesheet" href="assets/damoyo.css?v=20261222p1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
@@ -254,6 +254,36 @@
       </details>
       <div class="fxcalc-note receipt-note">항공 실검증 최저가 + 호텔 1박가×숙박일 + 렌터카·교통 1일가×일수(렌터카는 24시간 단위라 숙박일수)의 예상치예요. 인원을 바꾸면 항공·객실·차량 대수를 다시 계산해 1인당까지 보여 드리고, 결제 금액은 예약 화면이 기준입니다.</div>
     </div>
+
+    <!-- ==================== 여행 준비물 → 본느픽 (2026-12-22) ==================== -->
+    <section class="tgear" id="trip-gear" aria-labelledby="tgear-title">
+      <div class="tgear-head">
+        <h2 class="tgear-title" id="tgear-title">여행 준비물</h2>
+        <p class="tgear-sub">출발 전에 챙기면 좋은 것 · 본느픽 전 상품 무료배송</p>
+      </div>
+      <div class="tgear-grid">
+        <article class="tgear-card" data-href="https://smartstore.naver.com/hyewonglobal">
+          <h3 class="tgear-name">보스턴백·가방</h3>
+          <p class="tgear-desc">2박 3일 기내용 접이식 보스턴백부터 도난방지 슬링백·확장 백팩까지</p>
+          <a class="tgear-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽에서 보기 →</a>
+        </article>
+        <article class="tgear-card" data-href="https://smartstore.naver.com/hyewonglobal">
+          <h3 class="tgear-name">압축팩·파우치</h3>
+          <p class="tgear-desc">압축·정리 파우치 6종 세트, 방수 세면파우치로 짐 부피를 줄여요</p>
+          <a class="tgear-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽에서 보기 →</a>
+        </article>
+        <article class="tgear-card" data-href="https://smartstore.naver.com/hyewonglobal">
+          <h3 class="tgear-name">목쿠션·수면용품</h3>
+          <p class="tgear-desc">메모리폼 목베개, 수면안대, 소음차단 귀마개 — 비행·야간 이동에</p>
+          <a class="tgear-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽에서 보기 →</a>
+        </article>
+        <article class="tgear-card" data-href="https://smartstore.naver.com/hyewonglobal">
+          <h3 class="tgear-name">캠핑·차박 소품</h3>
+          <p class="tgear-desc">폴딩박스·캠핑 테이블, 랜턴걸이, 차박 매트까지 차에 싣는 소품</p>
+          <a class="tgear-go" href="https://smartstore.naver.com/hyewonglobal" target="_blank" rel="noopener noreferrer">본느픽에서 보기 →</a>
+        </article>
+      </div>
+    </section>
 
     <div class="step-head">
       <span class="step-badge">STEP 3</span>
@@ -5189,6 +5219,13 @@
   }
   openTabFromHash();
   window.addEventListener('hashchange', function () { openTabFromHash(); });
+
+  // 여행 준비물 카드 — 카드의 data-href가 상품 링크로 바뀌면 '본느픽에서 보기' 링크도 따라간다(2026-12-22)
+  document.querySelectorAll('.tgear-card[data-href]').forEach(function (card) {
+    var href = card.getAttribute('data-href');
+    var link = card.querySelector('.tgear-go');
+    if (href && link) link.setAttribute('href', href);
+  });
 
   // FX Calculator: 원화 기준 양방향 (원화 입력 → 받을 외화 / 외화 입력 → 필요한 원화)
   const fx2Curr = document.getElementById('fx2-curr');

@@ -2062,10 +2062,22 @@ html, body {
   text-decoration: none; letter-spacing: -0.01em;
 }
 .tgear-go:hover { text-decoration: underline; text-underline-offset: 2px; }
+.tgear-more {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px;
+  margin: 10px 2px 0; font-size: 12px; line-height: 1.5;
+  color: var(--muted); letter-spacing: -0.01em; word-break: keep-all;
+}
+.tgear-more strong { color: var(--ink); font-weight: 800; }
+.tgear-more-go {
+  font-size: 12px; font-weight: 800; color: var(--primary);
+  text-decoration: none; letter-spacing: -0.01em; white-space: nowrap;
+}
+.tgear-more-go:hover { text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 820px) { .tgear-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 360px) {
   .tgear-grid { gap: 8px; }
   .tgear-card { padding: 10px 10px 9px; }
   .tgear-name { font-size: 13px; }
   .tgear-desc { font-size: 11.5px; }
+  .tgear-more, .tgear-more-go { font-size: 11.5px; }
 }
